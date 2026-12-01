@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekenblad Van middelen naar KPI, BEC-consult week 13</title>
+<style>
+:root{
+  /* HAN-huisstijl, gelijk aan het werkboek MT-pitch en het deck van week 13 */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0; --licht:#C9C9C4;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:.96;letter-spacing:-.03em;font-weight:800;text-transform:uppercase}
+h3{font-size:17px;line-height:1.2;font-weight:800}
+p{margin:0;max-width:78ch}
+
+/* ---------- balken ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 828px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px}
+.logo{flex:none;display:block;height:26px;width:62px}
+.who{font:700 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.num{font:800 13px/1 var(--fm);background:var(--han);color:var(--paper);padding:8px 11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+@media (max-width:640px){.topbar .who{display:none}}
+
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:36px;padding:32px 16px 64px}
+.uitleg{border:var(--bw) solid var(--ink);background:var(--paper);padding:12px 16px;font-size:14px;display:grid;gap:4px}
+.uitleg b{font:700 11px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--han)}
+
+/* ---------- blad = één kant van het A4 ---------- */
+.blad{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:0 0 22px;display:grid;gap:14px;align-content:start}
+.blad>*:not(.bkop){margin-inline:clamp(14px,3vw,26px)}
+.bkop{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:9px clamp(14px,3vw,26px)}
+.bkop .logo{height:18px;width:44px}
+.bkop .num{margin-left:auto}
+.bkop .who{font-size:11px}
+.titel{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:6px}
+.groepveld{display:flex;align-items:flex-end;gap:8px;font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.groepveld i{display:block;width:70px;height:30px;border:var(--bw) solid var(--ink)}
+.lede{font-size:15px;line-height:1.45;font-weight:600}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto}
+
+/* ---------- stap ---------- */
+.act{border:var(--bw) solid var(--ink);display:grid;gap:9px;padding:0 0 12px}
+.act>*:not(.act-kop){margin-inline:14px}
+.act-kop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--wash);border-bottom:2px solid var(--ink);padding:7px 14px}
+.act-kop .nr{font:800 13px/1 var(--fm);color:var(--paper);background:var(--han);padding:5px 7px;letter-spacing:.06em;text-transform:uppercase}
+.act-kop h3{margin-right:auto}
+.act-kop .waar{font:700 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.hint{font-size:13px;color:var(--grey)}
+.vbl{background:var(--wash);border:2px solid var(--ink);padding:7px 11px;font-size:13.5px;display:grid;gap:2px}
+.vbl b{font:700 10.5px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--han)}
+.vbl b.kv{font:800 1em/1.3 var(--f);letter-spacing:0;text-transform:none;color:var(--ink);margin-right:4px}
+
+/* ---------- tabellen ---------- */
+.tab{border:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:6px 9px;border-top:1.5px solid var(--ink);font-size:13.5px}
+th{font:700 11px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-top:0}
+th+th,td+td{border-left:1.5px solid var(--ink)}
+td.leeg{height:34px}
+td.post{width:34%}
+td.ber{width:30%}
+td.bedrag,th.bedrag{width:18%}
+td.bedrag{font:700 13px/1.4 var(--fm);color:var(--grey2)}
+tr.totaal td{border-top:var(--bw) solid var(--ink);font-weight:800;background:var(--wash)}
+td .letter,th .letter{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--han);color:var(--paper);font:800 11px/1 var(--fm);margin-right:6px;vertical-align:-3px}
+.sw{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--paper)}
+.sw.roze{background:var(--han)}
+.sw.zwart{background:var(--ink)}
+.sw.grijs{background:var(--licht);border-color:var(--ink)}
+.inv{display:inline-block;min-width:54px;border-bottom:1.5px solid var(--ink);height:1.15em;vertical-align:-3px}
+td.formule{font:600 12.5px/1.4 var(--fm)}
+table.bc td{height:84px}
+table.bc td:first-child{width:20%}
+table.bc td.formule{width:24%}
+table.bc th:nth-child(n+3){width:28%}
+.kapfig svg{display:block;width:100%;height:auto}
+.kapfig figcaption{font:600 11px/1.3 var(--fm);color:var(--grey2);margin-top:4px}
+.vraagkop{font-size:19px;line-height:1.25;font-weight:800;max-width:none}
+table.kap td{height:62px}
+table.kap td:first-child{width:28%}
+table.kap td b{display:block;font-size:14px}
+table.kap .vb{display:block;font-size:12px;line-height:1.3;color:var(--grey)}
+.formule-rij td{text-align:center;font-size:12.5px}
+.formule-rij td.op{width:26px;border-left:0;font:800 16px/1.6 var(--fm);padding-inline:0}
+.formule-rij td.op+td{border-left:0}
+
+/* ---------- schrijfvelden ---------- */
+.velden{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px}
+.veld{display:grid;gap:0}
+.veld>b{font:700 11px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.veld>i{display:block;height:27px;border-bottom:1.5px solid var(--ink)}
+.veld.breed{grid-column:1/-1}
+.privacy{font:700 11px/1.4 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--grey2);border-top:2px solid var(--ink);padding-top:8px}
+
+/* ---------- print: twee kanten van één A4 ---------- */
+@page{size:A4;margin:11mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12.5px}
+  .topbar,.foot,.uitleg{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .blad{break-before:page;border:0;box-shadow:none;padding:0;display:block}
+  .blad:first-of-type{break-before:auto}
+  .blad>*+*{margin-top:9px}
+  .blad>*:not(.bkop){margin-inline:0}
+  .act,.vbl,.tab tr,.velden{break-inside:avoid}
+  .act{gap:6px;padding-bottom:9px}
+  .act>*:not(.act-kop){margin-inline:11px}
+  h1{font-size:30px}
+  .lede{font-size:12.5px}
+  th,td{font-size:12px;padding:5px 8px}
+  td.leeg{height:30px}
+  table.bc td{height:70px}
+  table.kap td{height:52px}
+  .vraagkop{font-size:16px}
+  .vbl{font-size:12px;padding:5px 9px}
+  .hint{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hanlogo" viewBox="0 0 82 34"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></symbol></svg>
+<div class="topbar"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><a class="pdfknop" href="Rekenblad_BEC_week13.pdf" download><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>Pdf</a><button type="button" class="pdfknop" onclick="afdrukken()"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6V1h8v5M4 12H2V6h12v6h-2M4 9h8v6H4z"/></svg>Print</button></div>
+
+<div class="wrap">
+  <div class="uitleg">
+    <b>Voor de docent</b>
+    <p>Print dubbelzijdig en zwart-wit mag: drie kanten, dus twee vellen per groep. Groepen werken eraan terwijl ze op hun consult wachten (D2, FR-08, FR-09).</p>
+  </div>
+
+<!-- ================= VOORKANT: MIDDELEN EN BATEN ================= -->
+<article class="blad" id="voorkant">
+  <div class="bkop"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Rekenblad · BEC-consult · woensdag 2 december</span><span class="num">Kant 1</span></div>
+  <div class="titel"><h1>Van middelen naar KPI</h1><div class="groepveld">Groep <i></i></div></div>
+  <p class="lede">Wachten jullie op je consult? Vul stap 1 tot en met 4 in, van links naar rechts in de figuur. Kijk daarna in stap 5 verder dan geld. Klaar? Reken stap 3 nog een keer met de helft van de baten. Het voorbeeld in de grijze kaders is verzonnen; het is hetzelfde als op dia 8 en 9.</p>
+  <figure>
+    <svg viewBox="0 0 1000 330" role="img" aria-labelledby="ft fd" xmlns="http://www.w3.org/2000/svg">
+      <title id="ft">Van middelen naar KPI</title>
+      <desc id="fd">Vier vakken van links naar rechts: middelen en budget, baten, business case en financiële KPI. Een gestippelde pijl loopt terug van de KPI naar de baten: na de invoering meten of de baten er komen.</desc>
+      <defs><marker id="pijl61" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#000"/></marker></defs>
+      <g font-family="Avenir Next, Avenir, Nunito Sans, Segoe UI, Helvetica, Arial, sans-serif" fill="#000">
+        <g font-size="13" font-weight="700" letter-spacing="1" fill="#454545">
+          <text x="125" y="30" text-anchor="middle">VAST ONDERDEEL 6</text>
+          <text x="375" y="30" text-anchor="middle">UIT DE QUICK WIN</text>
+          <text x="625" y="30" text-anchor="middle">AANVULLEND ONDERDEEL 1</text>
+          <text x="875" y="30" text-anchor="middle">VAST ONDERDEEL 9</text>
+        </g>
+        <rect x="26" y="48" width="210" height="150" fill="#000"/><rect x="20" y="42" width="210" height="150" fill="#fff" stroke="#000" stroke-width="3"/>
+        <rect x="276" y="48" width="210" height="150" fill="#000"/><rect x="270" y="42" width="210" height="150" fill="#fff" stroke="#000" stroke-width="3"/>
+        <rect x="526" y="48" width="210" height="150" fill="#000"/><rect x="520" y="42" width="210" height="150" fill="#FFE1EC" stroke="#E50056" stroke-width="3"/>
+        <rect x="776" y="48" width="210" height="150" fill="#000"/><rect x="770" y="42" width="210" height="150" fill="#fff" stroke="#000" stroke-width="3"/>
+        <g font-size="23" font-weight="800" text-anchor="middle">
+          <text x="125" y="84">Middelen</text><text x="125" y="110">en budget</text>
+          <text x="375" y="97">Baten</text>
+          <text x="625" y="97">Business case</text>
+          <text x="875" y="84">Financiële</text><text x="875" y="110">KPI</text>
+        </g>
+        <g font-size="17" text-anchor="middle" fill="#454545">
+          <text x="125" y="146">uren × tarief</text><text x="125" y="170">eenmalig + per jaar</text>
+          <text x="375" y="146">gemeten in de quick win</text><text x="375" y="170">omgerekend in euro's</text>
+          <text x="625" y="146">terugverdientijd</text><text x="625" y="170">ROI · gevoeligheid</text>
+          <text x="875" y="146">formule en norm</text><text x="875" y="170">per maand gemeten</text>
+        </g>
+        <line x1="232" y1="117" x2="266" y2="117" stroke="#000" stroke-width="3" marker-end="url(#pijl61)"/>
+        <line x1="482" y1="117" x2="516" y2="117" stroke="#000" stroke-width="3" marker-end="url(#pijl61)"/>
+        <line x1="732" y1="117" x2="766" y2="117" stroke="#000" stroke-width="3" marker-end="url(#pijl61)"/>
+        <path d="M875 204 L875 262 L375 262 L375 206" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#pijl61)"/>
+        <text x="625" y="292" text-anchor="middle" font-size="18" font-weight="700">na de invoering: komen de beloofde baten er echt?</text>
+      </g>
+    </svg>
+  </figure>
+
+  <section class="act">
+    <div class="act-kop"><span class="nr">Stap 1</span><h3>Middelen en budget</h3><span class="waar">Vast onderdeel 6</span></div>
+    <div class="tab"><table>
+      <tr><th>Post</th><th>Berekening</th><th class="bedrag"><span class="sw roze"></span>Eenmalig</th><th class="bedrag"><span class="sw zwart"></span>Per jaar</th></tr>
+      <tr><td class="post leeg">Uren, rol: <span class="inv"></span></td><td class="ber leeg">… uur × € … per uur</td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="post leeg">Uren, rol: <span class="inv"></span></td><td class="ber leeg">… uur × € … per uur</td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="post leeg">Uren, rol: <span class="inv"></span></td><td class="ber leeg">… uur × € … per uur</td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="post leeg">Aanschaf, materiaal, training</td><td class="ber leeg"></td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="post leeg">Licenties, abonnementen, onderhoud</td><td class="ber leeg"></td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="post leeg"><span class="sw grijs"></span>Onvoorzien</td><td class="ber leeg"></td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr class="totaal"><td class="post leeg">Totaal</td><td class="ber leeg"></td><td class="bedrag leeg"><span class="letter">A</span>€</td><td class="bedrag leeg"><span class="letter">B</span>€</td></tr>
+    </table></div>
+    <p class="hint">Rente telt alleen als jullie lenen of in termijnen betalen. Restwaarde is bij een quick win meestal € 0 (dia 5).</p>
+    <div class="vbl"><b>Voorbeeld</b><span>Eenmalig € 6.000 om in te voeren (A), daarna € 1.200 per jaar (B).</span></div>
+  </section>
+
+  <section class="act">
+    <div class="act-kop"><span class="nr">Stap 2</span><h3>Baten, uit de meting van de quick win</h3><span class="waar">Uit de quick win</span></div>
+    <div class="tab"><table class="formule-rij">
+      <tr><th>Meetwaarde per week of maand</th><th class="op"></th><th>€ per eenheid</th><th class="op"></th><th>Weken of maanden per jaar</th><th class="op"></th><th>Baten per jaar</th></tr>
+      <tr><td class="leeg"></td><td class="op">×</td><td class="leeg">€</td><td class="op">×</td><td class="leeg"></td><td class="op">=</td><td class="leeg"><span class="letter">C</span>€</td></tr>
+    </table></div>
+    <p class="hint">Extra omzet per jaar telt alleen mee als jullie die ook gemeten hebben: € <span class="inv"></span> (tel op bij C).</p>
+    <div class="vbl"><b>Voorbeeld</b><span>4 uur per week × € 50 per uur × 46 weken = € 9.200 per jaar (C).</span></div>
+  </section>
+</article>
+
+<!-- ================= ACHTERKANT: BUSINESS CASE EN KPI ================= -->
+<article class="blad" id="achterkant">
+  <div class="bkop"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Rekenblad · BEC-consult · woensdag 2 december</span><span class="num">Kant 2</span></div>
+
+  <section class="act">
+    <div class="act-kop"><span class="nr">Stap 3</span><h3>Business case</h3><span class="waar">Aanvullend onderdeel 1</span></div>
+    <p class="hint">Schrijf de berekening uit, niet alleen de uitkomst.</p>
+    <div class="tab"><table class="bc">
+      <tr><th></th><th>Formule</th><th>Zoals gemeten</th><th>Helft van de baten (C ÷ 2)</th></tr>
+      <tr><td class="leeg"><b>Netto per jaar</b></td><td class="formule">C − B</td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
+      <tr><td class="leeg"><b>Terugverdientijd</b></td><td class="formule">A ÷ netto per jaar<br>× 12 = maanden</td><td class="bedrag leeg">mnd</td><td class="bedrag leeg">mnd</td></tr>
+      <tr><td class="leeg"><b>ROI over drie jaar</b></td><td class="formule">(3 × C − K) ÷ K<br>met K = A + 3 × B</td><td class="bedrag leeg">%</td><td class="bedrag leeg">%</td></tr>
+    </table></div>
+    <div class="velden">
+      <div class="veld breed"><b>Onze zwakste aanname, en waarom</b><i></i><i></i><i></i></div>
+    </div>
+    <div class="vbl"><b>Voorbeeld</b><span>Netto € 9.200 − € 1.200 = € 8.000. Terugverdientijd € 6.000 ÷ € 8.000 = 0,75 jaar = 9 maanden. ROI (€ 27.600 − € 9.600) ÷ € 9.600 ≈ 188%. Met de helft van de baten: € 3.400 netto, 21 maanden, 44%. De zwakste aanname: de 4 uur per week, want die komt uit één meting.</span></div>
+    <p class="hint">Rekent jullie opdrachtgever met de netto contante waarde? Vraag ernaar in jullie consult.</p>
+  </section>
+
+  <section class="act">
+    <div class="act-kop"><span class="nr">Stap 4</span><h3>Eén financiële KPI</h3><span class="waar">Vast onderdeel 9</span></div>
+    <p class="hint">Een KPI is een getal dat je steeds op dezelfde manier meet. Meet na de invoering of de baten uit stap 2 er echt komen.</p>
+    <div class="velden">
+      <div class="veld breed"><b>Formule</b><i></i><i></i></div>
+      <div class="veld"><b>Norm</b><i></i></div>
+      <div class="veld"><b>Hoe vaak gemeten</b><i></i></div>
+      <div class="veld"><b>Databron</b><i></i></div>
+      <div class="veld"><b>Eigenaar (functie)</b><i></i></div>
+    </div>
+    <div class="vbl"><b>Voorbeeld</b><span>Besparing per maand = (uren vóór − uren na) × € 50. Norm: ten minste € 750 per maand. Elke maand, uit de urenregistratie. Eigenaar: de teamleider.</span></div>
+  </section>
+
+  <p class="privacy">De getallen van jullie opdrachtgever blijven bij jullie groep. Dit blad lever je niet in.</p>
+</article>
+
+<!-- ================= KANT 3: MEER DAN GELD ================= -->
+<article class="blad" id="kant3">
+  <div class="bkop"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Rekenblad · BEC-consult · woensdag 2 december</span><span class="num">Kant 3</span></div>
+
+  <section class="act">
+    <div class="act-kop"><span class="nr">Stap 5</span><h3>Meer dan geld</h3><span class="waar">Zes kapitalen · dia 12</span></div>
+    <figure class="kapfig">
+      <svg id="kapitalen" role="img" aria-labelledby="kt kd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 545" font-family="Avenir Next, Avenir, Nunito Sans, Segoe UI, Helvetica, Arial, sans-serif">
+      <title id="kt">Waardecreatie met zes kapitalen</title>
+      <desc id="kd">Links gaan zes kapitalen het businessmodel in: financieel, productie, intellectueel, menselijk, sociaal en relationeel, natuurlijk. In het midden loopt de keten input, bedrijfsactiviteiten, output en uitkomsten door het businessmodel, binnen een ring van governance met missie en visie, risico's en kansen, strategie en middelenallocatie, prestaties en vooruitzichten. Rechts komen dezelfde zes kapitalen eruit. Een lus bovenaan voert de uitkomsten terug naar de input. Onder de figuur: waardecreatie, behoud of afname, in de tijd. Financieel staat in roze; de andere vijf kapitalen in zwart.</desc>
+    <defs><marker id="kap-grijs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#767676"></path></marker><marker id="kap-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"></path></marker><path id="kap-gov" d="M499.59083707151024 161.59083707151026 A142 142 0 0 1 700.4091629284898 161.59083707151024"></path></defs><rect x="8" y="8" width="1184" height="490" rx="22" fill="#F2F2F0" stroke="#767676" stroke-width="2"></rect><text x="600" y="488" text-anchor="middle" font-size="16" font-weight="600" fill="#767676">Externe omgeving</text><path d="M1186 262 V30 H14 V262" fill="none" stroke="#767676" stroke-width="3" marker-end="url(#kap-grijs)"></path><path d="M909 21 L891 30 L909 39 z" fill="#767676"></path><path d="M609 21 L591 30 L609 39 z" fill="#767676"></path><path d="M309 21 L291 30 L309 39 z" fill="#767676"></path><g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,80C289.5,80,289.5,247,338,247" stroke="#E50056"></path><rect class="kap-vak" x="40" y="64" width="202" height="32" fill="#E50056"></rect><text class="kap-tekst" x="52" y="86" font-size="16" font-weight="800" fill="#fff">Financieel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,122C289.5,122,289.5,253,338,253" stroke="#000"></path><rect class="kap-vak" x="40" y="106" width="202" height="32" fill="#000"></rect><text class="kap-tekst" x="52" y="128" font-size="16" font-weight="800" fill="#fff">Productie</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,164C289.5,164,289.5,259,338,259" stroke="#000"></path><rect class="kap-vak" x="40" y="148" width="202" height="32" fill="#000"></rect><text class="kap-tekst" x="52" y="170" font-size="16" font-weight="800" fill="#fff">Intellectueel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,386C289.5,386,289.5,265,338,265" stroke="#000"></path><rect class="kap-vak" x="40" y="370" width="202" height="32" fill="#000"></rect><text class="kap-tekst" x="52" y="392" font-size="16" font-weight="800" fill="#fff">Menselijk</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,428C289.5,428,289.5,271,338,271" stroke="#000"></path><rect class="kap-vak" x="40" y="412" width="202" height="32" fill="#000"></rect><text class="kap-tekst" x="52" y="434" font-size="16" font-weight="800" fill="#fff">Sociaal en relationeel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M241,470C289.5,470,289.5,277,338,277" stroke="#000"></path><rect class="kap-vak" x="40" y="454" width="202" height="32" fill="#000"></rect><text class="kap-tekst" x="52" y="476" font-size="16" font-weight="800" fill="#fff">Natuurlijk</text></g></g><g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,247C910.5,247,910.5,80,959,80" stroke="#E50056"></path><rect class="kap-vak" x="958" y="64" width="202" height="32" fill="#E50056"></rect><path class="kap-vak" d="M1159 64 L1176 80 L1159 96 z" fill="#E50056"></path><text class="kap-tekst" x="1150" y="86" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Financieel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,253C910.5,253,910.5,122,959,122" stroke="#000"></path><rect class="kap-vak" x="958" y="106" width="202" height="32" fill="#000"></rect><path class="kap-vak" d="M1159 106 L1176 122 L1159 138 z" fill="#000"></path><text class="kap-tekst" x="1150" y="128" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Productie</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,259C910.5,259,910.5,164,959,164" stroke="#000"></path><rect class="kap-vak" x="958" y="148" width="202" height="32" fill="#000"></rect><path class="kap-vak" d="M1159 148 L1176 164 L1159 180 z" fill="#000"></path><text class="kap-tekst" x="1150" y="170" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Intellectueel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,265C910.5,265,910.5,386,959,386" stroke="#000"></path><rect class="kap-vak" x="958" y="370" width="202" height="32" fill="#000"></rect><path class="kap-vak" d="M1159 370 L1176 386 L1159 402 z" fill="#000"></path><text class="kap-tekst" x="1150" y="392" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Menselijk</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,271C910.5,271,910.5,428,959,428" stroke="#000"></path><rect class="kap-vak" x="958" y="412" width="202" height="32" fill="#000"></rect><path class="kap-vak" d="M1159 412 L1176 428 L1159 444 z" fill="#000"></path><text class="kap-tekst" x="1150" y="434" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Sociaal en relationeel</text></g><g><path class="kap-band" fill="none" stroke-width="16" d="M862,277C910.5,277,910.5,470,959,470" stroke="#000"></path><rect class="kap-vak" x="958" y="454" width="202" height="32" fill="#000"></rect><path class="kap-vak" d="M1159 454 L1176 470 L1159 486 z" fill="#000"></path><text class="kap-tekst" x="1150" y="476" text-anchor="end" font-size="16" font-weight="800" fill="#fff">Natuurlijk</text></g></g><rect x="380" y="52" width="440" height="406" rx="14" fill="#fff" stroke="#000" stroke-width="3"></rect><text x="600" y="82" text-anchor="middle" font-size="18" font-weight="800">Missie en visie</text><circle cx="600" cy="262" r="142" fill="none" stroke="#C9C9C4" stroke-width="26"></circle><text font-size="14" font-weight="800" letter-spacing="2" dy="5"><textPath href="#kap-gov" startOffset="50%" text-anchor="middle">GOVERNANCE</textPath></text><text x="462" y="122" text-anchor="middle" font-size="15" font-weight="600" fill="#454545"><tspan x="462" dy="0">Risico's en</tspan><tspan x="462" dy="19">kansen</tspan></text><text x="738" y="122" text-anchor="middle" font-size="15" font-weight="600" fill="#454545"><tspan x="738" dy="0">Strategie en</tspan><tspan x="738" dy="19">middelenallocatie</tspan></text><text x="470" y="416" text-anchor="middle" font-size="15" font-weight="600" fill="#454545"><tspan x="470" dy="0">Prestaties</tspan></text><text x="730" y="416" text-anchor="middle" font-size="15" font-weight="600" fill="#454545"><tspan x="730" dy="0">Vooruitzichten</tspan></text><rect x="395" y="192" width="410" height="120" rx="10" fill="#000"></rect><text x="600" y="214" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Businessmodel</text><path d="M428 254 L438 262 L428 270 z" fill="#fff"></path><path d="M441 254 L451 262 L441 270 z" fill="#fff"></path><path d="M454 254 L464 262 L454 270 z" fill="#fff"></path><path d="M582 254 L592 262 L582 270 z" fill="#fff"></path><path d="M596 254 L606 262 L596 270 z" fill="#fff"></path><path d="M610 254 L620 262 L610 270 z" fill="#fff"></path><path d="M733 254 L743 262 L733 270 z" fill="#fff"></path><path d="M746 254 L756 262 L746 270 z" fill="#fff"></path><path d="M759 254 L769 262 L759 270 z" fill="#fff"></path><circle cx="380" cy="262" r="44" fill="#fff" stroke="#000" stroke-width="3"></circle><text x="380" y="267" text-anchor="middle" font-size="15" font-weight="800"><tspan x="380" dy="0">Input</tspan></text><circle cx="515" cy="262" r="46" fill="#fff" stroke="#000" stroke-width="3"></circle><text x="515" y="259" text-anchor="middle" font-size="13" font-weight="800"><tspan x="515" dy="0">Bedrijfs-</tspan><tspan x="515" dy="15">activiteiten</tspan></text><circle cx="685" cy="262" r="44" fill="#fff" stroke="#000" stroke-width="3"></circle><text x="685" y="267" text-anchor="middle" font-size="15" font-weight="800"><tspan x="685" dy="0">Output</tspan></text><circle cx="820" cy="262" r="44" fill="#fff" stroke="#000" stroke-width="3"></circle><text x="820" y="267" text-anchor="middle" font-size="13" font-weight="800"><tspan x="820" dy="0">Uitkomsten</tspan></text><line x1="40" x2="1150" y1="532" y2="532" stroke="#000" stroke-width="3" marker-end="url(#kap-zwart)"></line><text x="600" y="521" text-anchor="middle" font-size="15" font-weight="600" fill="#454545">Waardecreatie (behoud of afname) in de tijd</text></svg>
+      <figcaption>Naar: International Integrated Reporting Council (2013), The International &lt;IR&gt; Framework. Eigen bewerking.</figcaption>
+    </figure>
+    <p class="vraagkop">Welke vorm van waardecreatie – input en output – verwachten jullie nog meer?</p>
+    <p class="hint">Financieel staat al in stap 1 tot en met 3. Vul in wat bij jullie quick win speelt; een kapitaal dat niet verandert, sla je over. Zet een + bij wat toeneemt en een − bij wat afneemt. Neem het belangrijkste over op de consultkaart (vak 4).</p>
+    <div class="tab"><table class="kap">
+      <tr><th>Kapitaal</th><th>Input: wat zetten jullie in of gebruiken jullie?</th><th>Output: wat neemt toe (+) of af (−)?</th></tr>
+      <tr><td><b>Productie</b><span class="vb">machines, gebouwen, IT</span></td><td></td><td></td></tr>
+      <tr><td><b>Intellectueel</b><span class="vb">kennis, procedures, een checklist</span></td><td></td><td></td></tr>
+      <tr><td><b>Menselijk</b><span class="vb">vakmanschap, werkdruk, motivatie</span></td><td></td><td></td></tr>
+      <tr><td><b>Sociaal en relationeel</b><span class="vb">vertrouwen van klanten en leveranciers</span></td><td></td><td></td></tr>
+      <tr><td><b>Natuurlijk</b><span class="vb">energie, materiaal, transport</span></td><td></td><td></td></tr>
+    </table></div>
+    <div class="vbl"><b>Voorbeeld</b><span><b class="kv">Intellectueel</b> Input: tijd om de nieuwe werkwijze op te schrijven. Output: + een werkinstructie die blijft als mensen vertrekken.<br><b class="kv">Menselijk</b> Input: een uur uitleg per medewerker. Output: + minder werkdruk, want het werk kost 4 uur per week minder.</span></div>
+  </section>
+</article>
+
+</div>
+
+<div class="foot"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Hogeschool van Arnhem en Nijmegen</span><span class="sp"></span><span class="num">C-cluster · week 13</span></div>
+<script>
+/* De browser maakt de pdf via het afdrukvenster ("Opslaan als PDF"). */
+function afdrukken(){
+  const titel=document.title;
+  document.title='Rekenblad_BEC_week13';
+  addEventListener('afterprint',()=>{document.title=titel},{once:true});
+  print();
+}
+</script>
+</body>
+</html>

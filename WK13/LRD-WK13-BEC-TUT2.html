@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRD Week 13 BEC en TUT2</title>
+<style>
+:root{
+  /* HAN-huisstijl, overgenomen uit docs/LRD-ELEARNING-A3.html */
+  --han:#E50056; --ink:#000000; --paper:#FFFFFF; --grey:#454545; --grey2:#767676;
+  --wash:#F2F2F0; --panel2:#E6E6E3; --line2:#C9C9C4;
+  --blijft:#0038FF;   --blijft2:#DCE4FF;
+  --schuift:#8A6A00;  --schuift2:#FFE875;
+  --weg:#E50056;      --weg2:#FFE1EC;
+  --extern:#6B21D9;   --extern2:#E9DBFF;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:70ch;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--wash);color:var(--ink);font:18px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--han);outline-offset:3px}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(28px,4vw,42px)}
+h2 em{font-style:normal;color:var(--han)}
+h3{font-size:23px;margin-block:28px 10px}
+h4{font-size:19px;margin-block:18px 6px}
+p{margin:0 0 1em;max-inline-size:var(--measure)}
+strong,b{font-weight:700}
+.page{max-inline-size:1140px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 90px}
+section{padding-block:50px;border-block-start:var(--bw) solid var(--ink)}
+section:first-of-type{border-block-start:none}
+.eyebrow{display:inline-flex;flex-wrap:wrap;max-inline-size:100%;align-items:center;gap:9px;margin:0 0 16px;background:var(--ink);color:var(--paper);padding:7px 13px 6px;font:700 13px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase}
+.eyebrow b{color:var(--han)}
+header.mast{background:var(--ink);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.22);margin-block:40px 0;padding:clamp(28px,5vw,56px)}
+header.mast .eyebrow{background:var(--han);color:var(--paper)}
+header.mast h1{font-size:clamp(38px,6.5vw,80px);text-transform:uppercase;line-height:.94;letter-spacing:-.035em;max-inline-size:16ch}
+header.mast h1 em{font-style:normal;color:var(--han)}
+header.mast .lead{font-size:clamp(19px,2.3vw,24px);line-height:1.34;font-weight:600;max-inline-size:60ch;margin:22px 0 0}
+header.mast blockquote{margin:26px 0 0;padding:0 0 0 18px;border-inline-start:6px solid var(--han);font-size:20px;font-weight:600;max-inline-size:60ch}
+header.mast blockquote cite{display:block;font:600 13px/1.3 var(--fm);font-style:normal;opacity:.8;margin-block-start:6px}
+.hdr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:3px solid var(--paper);margin-block-start:28px}
+.hdr div{padding:10px 14px;border:1.5px solid var(--paper)}
+.hdr dt{font:700 11px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-block-end:4px}
+.hdr dd{margin:0;font-size:15.5px;line-height:1.35}
+.tw{overflow-x:auto;margin:16px 0 24px;border:var(--bw) solid var(--ink);background:var(--paper);box-shadow:var(--sh)}
+table.t{inline-size:100%;border-collapse:collapse;font-size:16px;background:var(--paper);min-inline-size:720px}
+table.t th{text-align:left;font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:9px 12px;vertical-align:bottom}
+table.t td{padding:10px 12px;border-block-start:2px solid var(--ink);vertical-align:top;line-height:1.38}
+table.t tr:first-child td{border-block-start:none}
+table.t td.n{font:700 14px/1.3 var(--fm);white-space:nowrap}
+table.t td.m{font:600 14px/1.35 var(--fm);font-variant-numeric:tabular-nums}
+table.t td.q{color:var(--grey)}
+table.t tr.sub td{background:var(--panel2);font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+.chip{display:inline-block;font:800 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px 5px;border:2px solid var(--ink);white-space:nowrap}
+.chip.script{background:var(--blijft2);border-color:var(--blijft)}
+.chip.rev{background:var(--schuift2);border-color:var(--schuift)}
+.chip.later{background:var(--extern2);border-color:var(--extern)}
+.chip.weg{background:var(--weg2);border-color:var(--weg)}
+.chip.tag{background:var(--panel2);border-color:var(--grey2)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--paper);border:var(--bw) solid var(--ink);padding:16px 18px;box-shadow:var(--sh)}
+.card>b{display:block;font-size:20px;line-height:1.16;margin-block-end:6px;font-weight:800}
+.card>p{font-size:16.5px;line-height:1.42;margin:0 0 .6em;max-inline-size:none}
+.card.k{border-block-start:9px solid var(--kc,var(--ink));background:var(--kbg,var(--paper))}
+.k-script{--kc:var(--blijft);--kbg:var(--blijft2)}
+.k-weg{--kc:var(--weg);--kbg:var(--weg2)}
+.kader{border:var(--bw) solid var(--ink);background:var(--paper);box-shadow:var(--sh);margin:18px 0;display:grid;grid-template-columns:1fr 1fr}
+.kader>div{padding:16px 18px}
+.kader>div:first-child{border-inline-end:var(--bw) solid var(--ink)}
+.kader b.l{display:block;font:800 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-block-end:8px}
+.kader>div:last-child{background:var(--schuift2)}
+.kader p{font-size:16.5px;line-height:1.42;margin:0;max-inline-size:none}
+@media (max-width:720px){.kader{grid-template-columns:1fr}.kader>div:first-child{border-inline-end:none;border-block-end:var(--bw) solid var(--ink)}}
+ul.big{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-inline-size:78ch}
+ul.big li{font-size:17px;line-height:1.42;padding-inline-start:30px;position:relative}
+ul.big li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.5em;inline-size:13px;block-size:13px;background:var(--han)}
+.kiss{border:var(--bw) solid var(--ink);background:var(--paper);box-shadow:var(--sh);padding:14px 18px;margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.kiss .lbl{font:800 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px 5px;border:2px solid var(--ink);white-space:nowrap;margin-block-start:2px}
+.kiss .lbl.weg{background:var(--weg2);border-color:var(--weg)}
+.kiss .lbl.kies{background:var(--blijft2);border-color:var(--blijft)}
+.kiss p{margin:0;font-size:16.5px;max-inline-size:none}
+code{font:600 14px/1.3 var(--fm)}
+.small{font-size:16px;color:var(--grey)}
+a.w{font:800 11px/1 var(--fm);background:var(--ink);color:var(--paper);text-decoration:none;padding:3px 5px 2px;margin-inline-start:3px;letter-spacing:.04em;vertical-align:.15em;white-space:nowrap}
+a.w:hover,a.w:focus-visible{background:var(--han)}
+a.w.l{background:var(--grey)}
+ol.bron{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol.bron li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;font-size:15.5px;line-height:1.4;border-block-end:2px solid var(--line2);padding-block:8px}
+ol.bron li>div{overflow-wrap:anywhere}
+ol.bron li .id{font:800 12px/1 var(--fm);background:var(--ink);color:var(--paper);padding:5px 7px;justify-self:start;margin-block-start:3px}
+ol.bron li .id.l{background:var(--grey)}
+/* Figuur en open punten, aanvulling op de huisstijl van het zusterdocument */
+figure.fig{margin:18px 0 26px;border:var(--bw) solid var(--ink);background:var(--paper);box-shadow:var(--sh);padding:16px 18px 12px}
+figure.fig svg{display:block;inline-size:100%;block-size:auto}
+figure.fig figcaption{font:600 14px/1.4 var(--fm);color:var(--grey);margin-block-start:8px}
+.open{border:var(--bw) solid var(--ink);background:var(--schuift2);box-shadow:var(--sh);padding:14px 18px;margin:14px 0 20px}
+.open b.l{display:block;font:800 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-block-end:8px}
+.open ul{margin:0;padding-inline-start:20px}
+.open li{font-size:16.5px;line-height:1.42;margin-block-end:4px}
+@media print{body{background:#fff;font-size:11.5pt}.page{max-inline-size:none;padding:0}header.mast,.card,.tw,.kader,.kiss,figure.fig,.open{box-shadow:none}.tw{overflow:visible}table.t{min-inline-size:0;font-size:9.5pt}section{break-inside:auto}figure.fig,.kiss,.kader{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="mast">
+  <div class="eyebrow">Learner Requirement Document <b>·</b> HAN Bedrijfskunde <b>·</b> C-cluster 2026-27</div>
+  <h1>Week 13: <em>wat het kost</em> en hoe je ziet of het werkt</h1>
+  <p class="lead">Het ontwerp van twee onderwijsmomenten in week 2.4, de week waarin projectgroepen hun implementatieplan schrijven. Woensdag het BEC-consult: als econoom adviseer je een andere klas over middelen, budget en business case. Donderdag de dag van TUT2 met je eigen klas: veranderrollen en communicatieplan, daarna monitoring met KSF's en KPI's.</p>
+  <blockquote>Een plan dat niemand kan betalen of meten, wordt niet uitgevoerd. Deze week leren groepen beide te laten zien.<cite>Uitgangspunt van dit LRD</cite></blockquote>
+  <dl class="hdr">
+    <div><dt>Document</dt><dd>LRD Week 13: BEC-consult en TUT2</dd></div>
+    <div><dt>Versie · datum</dt><dd>0.7 · 1 december 2026 (0.1: eerste versie; 0.2: het consult opent met de waardedriehoek, en er is een deck, B9 en B10; 0.3: meervoudige waardecreatie met de zes kapitalen, B11; 0.4: de quick win als tweerichtingsdeur, met de vijf knoppen van een optie, B13; 0.5: een oefening kopen of leasen vervangt de peiling, B14; 0.6: een dia met de soorten kosten en baten, de wegenbelasting gelijk over de vier jaar, en de consultkaart en het rekenblad, B15 tot en met B18; 0.7: meervoudige waarde op de consultkaart en het rekenblad, B19)</dd></div>
+    <div><dt>Opleiding</dt><dd>HBO Bedrijfskunde, C-cluster, Praktijkopdracht 5 (2026 P1N), periode 2</dd></div>
+    <div><dt>Scope</dt><dd>Twee sessies in cursusweek 13 (30 november t/m 4 december 2026): PRAKOP01-BEC op woensdag 2 december en PRAKOP01-TUT2 op donderdag 3 december</dd></div>
+    <div><dt>Auteur</dt><dd>Witek ten Hove (TUT2), opgesteld met Claude</dd></div>
+    <div><dt>Bouwt voort op</dt><dd>Weekoverzicht<a class="w l" href="#O">O</a>, roostercodes<a class="w l" href="#R">R</a>, onderdelen implementatieplan<a class="w l" href="#I">I</a>, lesplannen deel 4 en 5<a class="w l" href="#L4">L4</a><a class="w l" href="#L5">L5</a>, opdracht 4<a class="w l" href="#B4">B4</a>, voorbereiding BEC<a class="w l" href="#V">V</a>. Besluiten in <a href="ADR-WK13-BEC-TUT2.md">ADR-WK13-BEC-TUT2.md</a></dd></div>
+  </dl>
+</header>
+
+<!-- ============================================================ -->
+<section id="d1">
+  <div class="eyebrow">Deel 1</div>
+  <h2>Context en positionering</h2>
+  <h3>1.1 Wat dit LRD is, en wat niet</h3>
+  <p>Dit LRD beschrijft twee onderwijsmomenten in dezelfde week en dezelfde fase van het project: A3-onderdeel 6, het implementatieplan.<a class="w l" href="#O">O</a> Het zijn verschillende sessies, met een andere klas en een andere rol. Ze staan in één document omdat ze dezelfde vraag van de opdrachtgever beantwoorden: wat kost de verandering, wie moet haar dragen, en hoe zie je of ze werkt?</p>
+  <p>Voor het BEC-consult bestaat geen lesplan;<a class="w l" href="#V">V</a> dit LRD ontwerpt het (Deel 6.1). Voor de dag van TUT2 bestaan lesplannen in het Docentendomein.<a class="w l" href="#L4">L4</a><a class="w l" href="#L5">L5</a> Dit LRD herschrijft die niet. Het legt de lesplannen vast als eisen (Deel 7), toetst ze aan de vaste criteria (Deel 5) en voegt één vraag toe (FR-19). De leeruitkomsten van het C-cluster staan in de opdrachtomschrijvingen;<a class="w l" href="#B4">B4</a><a class="w l" href="#U">U</a> Deel 3 vertaalt alleen wat deze twee sessies eraan bijdragen.</p>
+
+  <h3>1.2 Week 13 in de leerboog</h3>
+  <p>In week 2.4 werken groepen aan de delen 2 tot en met 5 van het implementatieplan. In week 14 volgt de terugblik op het implementatieplan, starten ze op dag 1 met het monitoringssysteem (A3-onderdeel 7) en presenteren ze het implementatieplan bij de opdrachtgever.<a class="w l" href="#O">O</a> Twee dingen moeten deze week dus af. De groep weet wat het plan kost en oplevert. En de groep heeft bij de opdrachtgever nagevraagd of de KPI's kloppen en welke data er zijn. Zonder die check loopt het monitoringssysteem van week 14 vast.<a class="w l" href="#L5">L5</a></p>
+  <p>Een implementatieplan heeft altijd het onderdeel <strong>middelen en budget</strong> (vast onderdeel 6) en <strong>monitoring en evaluatie</strong> (vast onderdeel 9). Vraagt de opdrachtgever het, dan komt er een <strong>economische analyse</strong> bij: een business case, kosten-batenanalyse of ROI-berekening (aanvullend onderdeel 1).<a class="w l" href="#I">I</a> Opdracht 4 beoordeelt het implementatieplan onder BC4 (A3-implementatieplan, monitoring en borgen), gekoppeld aan LUK 2, 3 en 4.<a class="w l" href="#B4">B4</a></p>
+
+  <h3>1.3 Twee rollen in één week</h3>
+  <div class="grid g2">
+    <div class="card"><b>Woensdag · econoom</b><p>PRAKOP01-BEC is een consultancymoment in periode 2, eenmalig geroosterd.<a class="w l" href="#R">R</a> Je adviseert een klas waarvan je geen tutor bent. Je kent hun opdrachtgevers niet, en zij kennen jou niet. Je gezag is vakinhoudelijk. Je advies gaat over de methode (hoe reken je, wat neem je mee), het inhoudelijke oordeel over hun plan blijft bij hun eigen tutor.</p></div>
+    <div class="card"><b>Donderdag · tutor</b><p>PRAKOP01-TUT2 is je eigen tutorrol: je begeleidt studenten bij hun project, samen geroosterd met de PO'er.<a class="w l" href="#R">R</a> Je kent de groepen en hun opdrachtgevers, en je hebt hun quick win en Toets01 beoordeeld. In het weekoverzicht staan voor projectdag 2 twee TUT-blokken van 150 minuten met coaching door de PO'er ertussen.<a class="w l" href="#O">O</a><a class="w l" href="#L4">L4</a><a class="w l" href="#L5">L5</a></p></div>
+  </div>
+
+  <div class="open"><b class="l">Open punten bij versie 0.1</b>
+    <ul>
+      <li><strong>Donderdag is projectdag 2.</strong> Het weekoverzicht noemt geen weekdagen. Dit LRD gaat ervan uit dat donderdag projectdag 2 is (deel 4 en 5, ADR B4). Is donderdag projectdag 1, dan gelden de lesplannen van deel 2 en 3 en moeten Deel 6.2, 7.2 en 8.2 opnieuw.</li>
+      <li><strong>Tijd, lokaal en duur van het BEC-moment</strong> staan niet in Brightspace of in je agenda.<a class="w l" href="#V">V</a> Deel 8.1 rekent met een blok van 120 minuten en zes groepen; de slotformule (FR-05) past het rooster aan.</li>
+      <li><strong>Wat er van een consultancymoment wordt verwacht:</strong> nog niet nagevraagd bij de clustercoördinator.<a class="w l" href="#V">V</a></li>
+      <li><strong>Voorkennis bedrijfseconomie uit jaar 1</strong> is onbekend; het consult peilt die bij de start (FR-01).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d2">
+  <div class="eyebrow">Deel 2</div>
+  <h2>Pedagogisch <em>kwaliteitssysteem</em></h2>
+  <p>Vier kaders sturen het ontwerp. Per kader staat wat de bron beweert en wat dat dit ontwerp oplegt.</p>
+
+  <h3>2.1 Blooms herziene taxonomie: toepassen op het eigen plan</h3>
+  <div class="kader">
+    <div><b class="l">Punt</b><p>Anderson en Krathwohl (2001) kruisen zes cognitieve processen (Remember tot Create) met vier kennistypen. Een leeruitkomst is een werkwoord plus een kennisobject.<a class="w" href="#S1">S1</a></p></div>
+    <div><b class="l">Ontwerpaxioma</b><p>De uitkomsten in Deel 3 liggen op Apply en hoger, op het eigen implementatieplan. Formules onthouden (Remember) krijgt geen contacttijd: die staan op het rekenblad (D2). De uitleg duurt maximaal 15 minuten (NFR-02) en de rest van de tijd gaat naar rekenen aan het eigen plan.</p></div>
+  </div>
+
+  <h3>2.2 Feedback: waar ga ik heen, hoe ga ik, wat nu</h3>
+  <div class="kader">
+    <div><b class="l">Punt</b><p>Hattie en Timperley (2007) laten zien dat feedback werkt als ze drie vragen beantwoordt: wat is het doel (feed up), waar sta ik (feed back) en wat is de volgende stap (feed forward). Feedback op taak- en procesniveau werkt beter dan feedback op de persoon.<a class="w" href="#S3">S3</a></p></div>
+    <div><b class="l">Ontwerpaxioma</b><p>Elk consult begint met de vraag van de groep en eindigt met een volgende stap die de groep zelf opschrijft (FR-06, FR-07). Op donderdag geven medestudenten eerst feedback op de KPI's en de docent pas daarna (FR-21), zodat groepen niet alleen de opmerkingen van de docent volgen.<a class="w l" href="#L5">L5</a></p></div>
+  </div>
+
+  <h3>2.3 Ervaringsleren: eerst de ervaring, dan de theorie</h3>
+  <div class="kader">
+    <div><b class="l">Punt</b><p>Kolb (1984) beschrijft leren als een cyclus: een concrete ervaring, reflectie daarop, een begrip dat de ervaring verklaart, en uitproberen in een nieuwe situatie.<a class="w" href="#S5">S5</a></p></div>
+    <div><b class="l">Ontwerpaxioma</b><p>Blok 1 op donderdag volgt de cyclus op volgorde: het simulatiespel SoundWave, de nabespreking, 15 minuten theorie over veranderrollen, en de transfer naar de eigen opdrachtgever (FR-13 tot FR-16). De theorie komt nooit vóór de ervaring; dat staat ook bij de werkende elementen van het lesplan.<a class="w l" href="#L4">L4</a></p></div>
+  </div>
+
+  <h3>2.4 Balanced scorecard: geld is één van vier perspectieven</h3>
+  <div class="kader">
+    <div><b class="l">Punt</b><p>Kaplan en Norton (1992) stellen dat financiële maten alleen laten zien wat al gebeurd is. Ze vullen die aan met maten voor klanten, interne processen, en innovatie en leren.<a class="w" href="#S4">S4</a></p></div>
+    <div><b class="l">Ontwerpaxioma</b><p>De business case van woensdag levert één financiële KPI op (FR-10). Op donderdag is dat één perspectief van de vier (FR-18, FR-19), en groepen meten naast het resultaat ook of de invoering landt, bijvoorbeeld het percentage medewerkers dat met het nieuwe proces werkt (FR-20).<a class="w l" href="#L5">L5</a></p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d3">
+  <div class="eyebrow">Deel 3</div>
+  <h2>Leeruitkomsten, <em>Bloom-getagd</em></h2>
+  <h3>3.1 De toekomstige rol</h3>
+  <p>De rol in deze week is die van <strong>bedrijfskundig adviseur die een implementatieplan aan een opdrachtgever voorlegt</strong>. Zo'n adviseur moet kunnen verantwoorden wat het plan kost, wat het oplevert, wie de verandering moet dragen en hoe de opdrachtgever na een half jaar ziet of het werkt. Een directeur tekent pas als die vier antwoorden er liggen. De tags zijn <code>[proces / kennis]</code> naar Anderson en Krathwohl;<a class="w" href="#S1">S1</a> LUK en BC verwijzen naar opdracht 4.<a class="w l" href="#B4">B4</a></p>
+
+  <h3>3.2 Woensdag: BEC-consult</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Een student kan …</th><th>… zodat hij of zij als adviseur …</th><th>Bloom</th><th>LUK · BC</th></tr>
+    <tr><td class="n">B1</td><td>de middelen en het budget van het implementatieplan opstellen: uren per rol maal tarief, eenmalige en jaarlijkse kosten, licenties en materiaal, en een post onvoorzien</td><td>de opdrachtgever laat zien wat de invoering kost en wie de uren levert</td><td class="m">[Apply / Procedural]</td><td class="m">LUK 2 · BC4</td></tr>
+    <tr><td class="n">B2</td><td>beoordelen of de eigen opdrachtgever een economische analyse nodig heeft, en welke vorm past: kosten-batenanalyse, terugverdientijd of ROI</td><td>niet meer of minder rekent dan wie over het budget beslist nodig heeft</td><td class="m">[Evaluate / Conceptual]</td><td class="m">LUK 2 · BC4</td></tr>
+    <tr><td class="n">B3</td><td>de baten afleiden uit de meting van de eigen quick win en daarmee een terugverdientijd en een ROI over drie jaar berekenen</td><td>een advies onderbouwt met eigen meetgegevens in plaats van met een schatting</td><td class="m">[Apply / Procedural]</td><td class="m">LUK 2, 4 · BC4</td></tr>
+    <tr><td class="n">B4</td><td>de aannames achter de baten benoemen en laten zien wat er met de uitkomst gebeurt als de baten de helft lager uitvallen</td><td>eerlijk is over onzekerheid en een opdrachtgever niet overvalt</td><td class="m">[Evaluate / Conceptual]</td><td class="m">LUK 4 · BC4</td></tr>
+    <tr><td class="n">B5</td><td>uit de business case één financiële KPI afleiden, met norm en frequentie, voor het monitoringsplan</td><td>na de invoering kan nagaan of de beloofde baten er komen</td><td class="m">[Apply / Procedural]</td><td class="m">LUK 4 · BC4</td></tr>
+    <tr><td class="n">B6</td><td>naast geld minstens één ander kapitaal benoemen dat het plan vergroot of verkleint (productie, intellectueel, menselijk, sociaal en relationeel, natuurlijk), en aangeven hoe dat te meten is</td><td>een verbetervoorstel onderbouwt met oog voor meervoudige waardecreatie</td><td class="m">[Analyze / Conceptual]</td><td class="m">LUK 2 · BC3, BC4</td></tr>
+    <tr><td class="n">B7</td><td>met de vijf knoppen van een optie bepalen of het eigen plan een eenrichtings- of een tweerichtingsdeur is, en de kleinste eerste stap benoemen waarmee de opdrachtgever kan leren</td><td>een opdrachtgever kan adviseren om klein te beginnen als de uitkomst onzeker is</td><td class="m">[Apply / Conceptual]</td><td class="m">LUK 4 · BC4</td></tr>
+  </table></div>
+
+  <h3>3.3 Donderdag: TUT2, projectdag 2</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Een student kan …</th><th>… zodat hij of zij als adviseur …</th><th>Bloom</th><th>LUK · BC</th></tr>
+    <tr><td class="n">T1</td><td>in een simulatie veranderrollen herkennen en verklaren waardoor iemand weerstand toont</td><td>weerstand bij de opdrachtgever leest als informatie en niet als onwil</td><td class="m">[Analyze / Conceptual]</td><td class="m">LUK 3 · BC4</td></tr>
+    <tr><td class="n">T2</td><td>de veranderrollen bij de eigen opdrachtgever benoemen (sponsor, champion, regisseur, trekker, change agent) en per betrokkene houding en invloed bepalen, met per punt of het een feit of een aanname is</td><td>weet wie de verandering moet dragen en waar een gesprek nodig is</td><td class="m">[Analyze / Conceptual]</td><td class="m">LUK 3 · BC4</td></tr>
+    <tr><td class="n">T3</td><td>een communicatiematrix opstellen: doelgroep, boodschap, afzender, middel, moment en doel</td><td>de verandering aankondigt via de juiste persoon op het juiste moment</td><td class="m">[Create / Procedural]</td><td class="m">LUK 3 · BC4</td></tr>
+    <tr><td class="n">T4</td><td>KSF's en KPI's met formule opstellen voor het resultaat én voor de invoering, met norm, frequentie, databron, eigenaar en instrument</td><td>de opdrachtgever een monitoringsplan geeft dat iemand ook echt bijhoudt</td><td class="m">[Create / Procedural]</td><td class="m">LUK 4 · BC4</td></tr>
+    <tr><td class="n">T5</td><td>de KPI's van een andere groep beoordelen en de feedback op de eigen KPI's verwerken</td><td>een meetplan toetst voordat de opdrachtgever het moet gebruiken</td><td class="m">[Evaluate / Conceptual]</td><td class="m">LUK 4, 5 · BC4</td></tr>
+    <tr><td class="n">T6</td><td>vóór het einde van de les het contact met de opdrachtgever plannen om KSF's, KPI's en beschikbare data te checken</td><td>het monitoringssysteem van week 14 op echte data bouwt</td><td class="m">[Apply / Procedural]</td><td class="m">LUK 3, 4 · BC4</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d4">
+  <div class="eyebrow">Deel 4</div>
+  <h2>Doelgroep en voorkennis</h2>
+  <div class="grid g2">
+    <div class="card"><b>Woensdag · een onbekende klas</b><p>Tweedejaars in periode 2, in projectgroepen. De groepen hebben A3-onderdeel 1 tot en met 5 af en een quick win met echte meetgegevens achter de rug.<a class="w l" href="#V">V</a> Ze kennen de Lean Yellow Belt (met de kosten van fouten) en de business game PhoneVentures. Over bedrijfseconomie uit jaar 1 zegt de cursus niets; het consult gaat daarom niet uit van voorkennis en peilt die eerst (FR-01). Aantal groepen en hun opdrachtgevers zijn onbekend.</p></div>
+    <div class="card"><b>Donderdag · je eigen klas</b><p>Dezelfde fase, met groepen die je als tutor kent. De balanced scorecard hebben ze in jaar 1 periode 4 gehad, en het was tentamenstof.<a class="w l" href="#L5">L5</a> Veranderrollen zijn herhaling van vorig jaar; daarom duurt die theorie 15 in plaats van 30 minuten.<a class="w l" href="#L4">L4</a> Ze nemen hun A3 en de feedback uit week 10 mee.<a class="w l" href="#L5">L5</a></p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d5">
+  <div class="eyebrow">Deel 5</div>
+  <h2>Ontwerpcriteria: PAMS en <em>KISS als afwijzingen</em></h2>
+  <h3>5.1 Toetsing aan Purpose, Autonomy, Mastery en Social</h3>
+  <p>Het ontwerp is getoetst aan de vaste criteria van de auteur, gebaseerd op Pink (2009) en de zelfdeterminatietheorie van Deci en Ryan (2000).<a class="w" href="#S6">S6</a><a class="w" href="#S2">S2</a> Per criterium staat hoe het ontwerp werkt voor het team en voor de individuele student, en wat zwak is. Ruimte voor verschillen is een subcriterium van Autonomy.</p>
+  <div class="grid g2">
+    <div class="card k k-script"><b>Purpose</b>
+      <p><strong>Team.</strong> Woensdag rekent elke groep aan het eigen plan, met de eigen vraag als ingang (FR-04, FR-06). Donderdag gaat de transfer naar de eigen opdrachtgever (FR-15), en de KPI-check is nodig voor het monitoringssysteem van week 14 (FR-22). <strong>Individu.</strong> Bij de check-out noemt elke student het getal of de KPI die hij of zij deze week navraagt (FR-11, FR-23).</p>
+      <p><em>Zwak:</em> Vraagt de opdrachtgever geen economische analyse, dan voelt het consult als extra werk. B2 maakt die vraag daarom expliciet: een begroting hoort altijd in het plan, een business case alleen als iemand erover beslist.</p></div>
+    <div class="card k k-script"><b>Autonomy</b>
+      <p><strong>Echte keuze:</strong> de groep kiest de vraag aan de econoom en de eigen KPI's. <strong>Veilig proberen:</strong> het twijfelvak op de flipover (FR-21) en het consult zelf, dat geen beoordeling is. <strong>Ruimte voor verschillen:</strong> de oefening aan het begin stuurt hoe diep de uitleg gaat (FR-03); wachtende groepen werken in eigen tempo aan het rekenblad, met verdieping voor wie klaar is (FR-08, FR-09).</p>
+      <p><em>Zwak:</em> De slots liggen vast, en de lesplannen van donderdag geven weinig eigen tempo: elke stap heeft een vaste tijd.</p></div>
+    <div class="card k k-script"><b>Mastery</b>
+      <p><strong>Team.</strong> Een rekenvoorbeeld met gevoeligheid laat het niveau boven „een getal uitrekenen" zien (B4). Donderdag is er een checkmoment na 30 minuten, feedback van medestudenten en dan van de docent (FR-18, FR-21). <strong>Individu.</strong> Elke student plakt minstens één post-it met feedback (FR-21).</p>
+      <p><em>Zwak:</em> Woensdag is er één consult zonder vervolg: de econoom ziet de groep niet terug. De volgende stap op de consultkaart (FR-07) moet die lus overnemen, en het overzicht voor hun tutor (FR-12) helpt daarbij.</p></div>
+    <div class="card k k-script"><b>Social</b>
+      <p><strong>Team.</strong> Donderdag is sociaal ontworpen: een simulatiespel, een peercheck van de communicatiematrix met een andere groep (FR-15) en een flipoverronde langs alle groepen (FR-21). <strong>Individu.</strong> In het spel heeft elke student een rol; bij de flipovers geeft elke student zelf feedback.</p>
+      <p><em>Zwak:</em> Woensdag is vooral contact tussen groep en econoom. Groepen leren weinig van elkaars vragen. Overweging voor versie 0.2: na het consult hangt elke groep zijn vraag en volgende stap op het bord.</p></div>
+  </div>
+
+  <h3>5.2 KISS als afwijzingen</h3>
+  <p>KISS betekent: de student besteedt de aandacht aan het eigen plan en niet aan het begrijpen van de werkvorm, en de docent richt zich op de groepen en niet op het programma. Een keuze telt pas als het afgewezen alternatief erbij staat.</p>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Een college bedrijfseconomie van een half uur of langer, met investeringsselectie, netto contante waarde en interne rentevoet.</p><span class="lbl kies">gekozen</span><p>Maximaal 15 minuten over drie instrumenten die groepen in hun plan gebruiken: begroting, terugverdientijd en ROI (FR-02). Netto contante waarde alleen als verdieping, op vraag (FR-09). Groepen hebben een getal nodig dat een directeur begrijpt.</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Een open spreekuur zonder vaste slots, waar groepen binnenlopen met hun vragen.</p><span class="lbl kies">gekozen</span><p>Een korte uitleg en daarna vaste slots per groep, met een consultkaart (FR-04, FR-05). Zonder slots nemen de mondigste groepen de tijd, en zonder kaart kan de econoom zich niet in twee minuten voorbereiden op een opdrachtgever die hij niet kent (ADR B2).</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>De optie uitleggen met een tijdlijn van mogelijke uitkomsten, of met een rekenmodel met schuiven (Black en Scholes).</p><span class="lbl kies">gekozen</span><p>Eén vijfhoek met vijf knoppen en bij elke knop een vraag (ADR B13). De groep moet de knoppen herkennen in het eigen plan; de rekenkunde van opties hoort niet bij deze cursus.</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Een spreadsheetmodel van de docent dat groepen invullen.</p><span class="lbl kies">gekozen</span><p>Een rekenblad van één A4 met de figuur, een rekenvoorbeeld en lege tabellen (D2); groepen rekenen in hun eigen tool. Een model van de docent zegt hoe hun plan eruit moet zien, en dat past niet bij een consult.</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>De lesplannen van donderdag herschrijven tot een eigen draaiboek.</p><span class="lbl kies">gekozen</span><p>De lesplannen van deel 4 en 5 volgen zoals ze in het Docentendomein staan (FR-13, FR-18), met één toegevoegde vraag over de financiële KPI (FR-19). De lesplannen zijn al ingekort waar het herhaling is, en de PO'er en de andere tutor werken met dezelfde versie.</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Op donderdag geeft de docent eerst feedback op de KPI's.</p><span class="lbl kies">gekozen</span><p>Medestudenten eerst, de docent daarna (FR-21). De docent kijkt bij de flipovers alleen naar het vak met de zekere KPI's en houdt zijn feedback vast tot de groepen elkaar feedback hebben gegeven.<a class="w l" href="#L5">L5</a></p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Een peiling waarin studenten met opgestoken vingers laten zien wat ze al kunnen.</p><span class="lbl kies">gekozen</span><p>Een korte rekenoefening, kopen of leasen, die tegelijk de peiling is (FR-01, ADR B14). Zelfrapportage zegt weinig over wat iemand kan;<a class="w" href="#S10">S10</a> een berekening laat het zien, en de groep leert er meteen iets van.</p></div>
+
+  <div class="kiss"><span class="lbl weg">afgewezen</span><p>Een digitale peiling of een app voor slots en consultkaarten.</p><span class="lbl kies">gekozen</span><p>Rekenen op papier of telefoon, een A5-kaart en een slotrooster op het bord (NFR-01). Er is één eenmalig moment in een onbekend lokaal; een tool die niet werkt kost meer tijd dan hij bespaart.</p></div>
+
+  <h3>5.3 Docentwerk in het ontwerp, niet in de sessie</h3>
+  <p>De toets voor dit ontwerp: tijdens de contacttijd werken studenten zelfstandig met het programma, en de docent faciliteert en kijkt hoe het ontwerp standhoudt. Wat de docent live moet uitleggen, sturen of repareren, is werk dat het ontwerp nog niet doet.</p>
+  <ul class="big">
+    <li><strong>Woensdag.</strong> De uitleg staat ook op het rekenblad (D2), zodat een groep die het mist niet op de docent hoeft te wachten. Het consult zelf is bewust live: daar zit de expertise van de econoom. Elke keer dat een groep zonder vraag binnenkomt, of vastloopt op iets wat op het rekenblad staat, noteer je dat; het hoort in versie 0.2 van de consultkaart of het rekenblad.</li>
+    <li><strong>Donderdag.</strong> Het simulatiespel vraagt een facilitator die meedoet; dat is een werkend element van het lesplan, geen reparatie.<a class="w l" href="#L4">L4</a> Moet je bij de transfer de vier stappen opnieuw uitleggen, dan doet het werkblad zijn werk niet.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="d6">
+  <div class="eyebrow">Deel 6</div>
+  <h2>De kern: <em>van middelen naar KPI</em></h2>
+  <p>Dit LRD voegt één lijn toe aan het bestaande materiaal. Die lijn loopt door de vaste en aanvullende onderdelen van het implementatieplan: wat de invoering kost, wat ze oplevert, of dat de moeite waard is, en hoe je dat later meet. Woensdag werkt die lijn uit; donderdag pakt het laatste stuk op.</p>
+
+  <figure class="fig" aria-labelledby="fig1cap">
+    <svg viewBox="0 0 1000 330" role="img" aria-labelledby="fig1t fig1d" xmlns="http://www.w3.org/2000/svg">
+      <title id="fig1t">Van middelen naar KPI</title>
+      <desc id="fig1d">Vier vakken van links naar rechts: middelen en budget, baten, business case en financiële KPI. Een pijl loopt terug van de KPI naar de baten: meten of de baten komen.</desc>
+      <defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#000"/></marker></defs>
+      <g font-family="Avenir Next, Avenir, Segoe UI, Helvetica, Arial, sans-serif" fill="#000">
+        <g font-size="13" font-weight="700" letter-spacing="1">
+          <text x="125" y="34" text-anchor="middle">VAST ONDERDEEL 6</text>
+          <text x="375" y="34" text-anchor="middle">UIT DE QUICK WIN</text>
+          <text x="625" y="34" text-anchor="middle">AANVULLEND ONDERDEEL 1</text>
+          <text x="875" y="34" text-anchor="middle">VAST ONDERDEEL 9</text>
+        </g>
+        <rect x="20" y="48" width="210" height="160" fill="#fff" stroke="#000" stroke-width="3"/>
+        <rect x="270" y="48" width="210" height="160" fill="#fff" stroke="#000" stroke-width="3"/>
+        <rect x="520" y="48" width="210" height="160" fill="#FFE1EC" stroke="#E50056" stroke-width="3"/>
+        <rect x="770" y="48" width="210" height="160" fill="#fff" stroke="#000" stroke-width="3"/>
+        <g font-size="21" font-weight="800">
+          <text x="125" y="84" text-anchor="middle">Middelen</text><text x="125" y="108" text-anchor="middle">en budget</text>
+          <text x="375" y="96" text-anchor="middle">Baten</text>
+          <text x="625" y="96" text-anchor="middle">Business case</text>
+          <text x="875" y="84" text-anchor="middle">Financiële</text><text x="875" y="108" text-anchor="middle">KPI</text>
+        </g>
+        <g font-size="15">
+          <text x="125" y="140" text-anchor="middle">uren per rol × tarief</text>
+          <text x="125" y="162" text-anchor="middle">eenmalig en per jaar</text>
+          <text x="125" y="184" text-anchor="middle">plus onvoorzien</text>
+          <text x="375" y="140" text-anchor="middle">tijd, fouten, herstelwerk</text>
+          <text x="375" y="162" text-anchor="middle">of doorlooptijd, gemeten</text>
+          <text x="375" y="184" text-anchor="middle">en omgerekend in euro's</text>
+          <text x="625" y="140" text-anchor="middle">terugverdientijd</text>
+          <text x="625" y="162" text-anchor="middle">ROI over drie jaar</text>
+          <text x="625" y="184" text-anchor="middle">en: wat als het tegenvalt?</text>
+          <text x="875" y="140" text-anchor="middle">formule, norm</text>
+          <text x="875" y="162" text-anchor="middle">en frequentie in het</text>
+          <text x="875" y="184" text-anchor="middle">monitoringsplan</text>
+        </g>
+        <line x1="232" y1="128" x2="266" y2="128" stroke="#000" stroke-width="3" marker-end="url(#pijl)"/>
+        <line x1="482" y1="128" x2="516" y2="128" stroke="#000" stroke-width="3" marker-end="url(#pijl)"/>
+        <line x1="732" y1="128" x2="766" y2="128" stroke="#000" stroke-width="3" marker-end="url(#pijl)"/>
+        <path d="M875 212 L875 262 L375 262 L375 214" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#pijl)"/>
+        <text x="625" y="286" text-anchor="middle" font-size="15" font-weight="700">na de invoering: meten of de beloofde baten er komen</text>
+        <text x="20" y="320" font-size="13" fill="#454545">Woensdag: alle vier de vakken · Donderdag: de KPI als één perspectief van de balanced scorecard</text>
+      </g>
+    </svg>
+    <figcaption id="fig1cap">Figuur 6.1 · Van middelen naar KPI. De nummers boven de vakken volgen het overzicht van de onderdelen van het implementatieplan.<a class="w l" href="#I">I</a> Deze figuur komt ook op het rekenblad (D2).</figcaption>
+  </figure>
+
+  <h3>6.1 Woensdag: korte uitleg, dan consulten</h3>
+  <p>Het consult opent met de waardedriehoek, een eigen figuur van de auteur:<a class="w l" href="#W">W</a> waarde ontstaat tussen groei, productiviteit en risico, en die drie trekken aan elkaar. Elke groep kiest welke spanning bij de eigen opdrachtgever speelt (ADR B9). Daarna volgt een oefening van acht minuten die ook de peiling is (ADR B14): kopen of leasen? Elke groep rekent uit wat een elektrische auto van € 27.595 in vier jaar kost. De docent loopt rond en toont daarna de kasstromen op een tijdlijn. Dan volgen de soorten kosten en baten: eerst met de posten van de auto, daarna met voorbeelden uit het eigen plan, die de groepen eerst zelf noemen (ADR B16). De oefening vervangt een peiling met opgestoken vingers. Wat mensen over hun eigen kunnen zeggen, wijkt vaak af van wat ze kunnen;<a class="w" href="#S10">S10</a> aan een berekening ziet de docent het wel. Daarna volgt maximaal 15 minuten uitleg langs figuur 6.1, met één doorgerekend voorbeeld. De oefening bepaalt waar de tijd heen gaat: houden de meeste groepen eenmalige en terugkerende kosten goed uit elkaar, dan gaat de uitleg vooral over aannames en gevoeligheid (FR-03).</p>
+  <p>De cijfers van de oefening zijn echt. Kopen gaat met de Kia Private Plan voor de EV2:<a class="w" href="#S11">S11</a> € 8.278,50 aanbetaling, 48 termijnen van € 207,18 tegen 2,99% rente en een slottermijn van € 11.190,90. Die slottermijn is de gegarandeerde minimumwaarde: wie de auto inlevert, betaalt hem niet. Bij kopen komen daar allrisk bij (€ 95 per maand),<a class="w" href="#S13">S13</a> wegenbelasting (€ 65 per maand)<a class="w" href="#S12">S12</a><a class="w" href="#S15">S15</a> en onderhoud en banden (€ 400 per jaar).<a class="w" href="#S14">S14</a> Private lease kost € 454 per maand bij 10.000 km per jaar, alles in. Na vier jaar, met de auto ingeleverd, kost kopen € 27.503, waarvan € 1.819 rente. Leasen kost € 21.792. Laden is bij beide gelijk en telt niet mee. Dat geldt ook voor een hogere wegenbelasting als de korting voor elektrische auto's afloopt: een leasemaatschappij mag die verhoging doorbelasten. Daarom staat de wegenbelasting alle vier jaar op € 65 (ADR B15).</p>
+  <p>Het rekenvoorbeeld is verzonnen en staat daarom niet in de bronnenlijst. Een maatregel kost eenmalig € 6.000 om in te voeren en daarna € 1.200 per jaar. De quick win liet zien dat ze 4 uur per week bespaart; tegen een intern tarief van € 50 per uur en 46 werkweken is dat € 9.200 per jaar.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Berekening</th><th>Zoals gemeten</th><th>Als de baten de helft lager zijn</th></tr>
+    <tr><td>Netto besparing per jaar (baten min jaarlijkse kosten)</td><td class="m">€ 9.200 − € 1.200 = € 8.000</td><td class="m">€ 4.600 − € 1.200 = € 3.400</td></tr>
+    <tr><td>Terugverdientijd (eenmalige kosten ÷ netto besparing per jaar)</td><td class="m">€ 6.000 ÷ € 8.000 = 0,75 jaar, 9 maanden</td><td class="m">€ 6.000 ÷ € 3.400 ≈ 1,8 jaar, 21 maanden</td></tr>
+    <tr><td>ROI over drie jaar ((baten − kosten) ÷ kosten); kosten = € 6.000 + 3 × € 1.200 = € 9.600</td><td class="m">(€ 27.600 − € 9.600) ÷ € 9.600 ≈ 188%</td><td class="m">(€ 13.800 − € 9.600) ÷ € 9.600 ≈ 44%</td></tr>
+  </table></div>
+  <p>Na de gevoeligheid laat het deck zien dat onzekerheid ook een kans kan zijn. Een quick win is wat Bezos een tweerichtingsdeur noemt: een beslissing die je kunt terugdraaien.<a class="w" href="#S8">S8</a> Zo'n kleine stap geeft het recht om later groot te investeren, zonder de plicht: een reële optie. Vijf knoppen bepalen wat die optie waard is, in een vijfhoek naar Leslie en Michaels (1997).<a class="w" href="#S9">S9</a> Hun zes knoppen zijn hier vijf. Rente en waardeverlies tijdens de looptijd zijn samen „opportunity cost”: wat je laat liggen om in te stappen. Elke groep bepaalt of het eigen plan een eenrichtings- of een tweerichtingsdeur is. Ook noemt de groep de kleinste stap waarmee de opdrachtgever kan leren (B7).</p>
+  <p>De uitleg sluit af met meervoudige waardecreatie, de kern van LUK 2. Geld is één van de zes kapitalen die een organisatie gebruikt en via het businessmodel weer teruggeeft, groter of kleiner. Het deck toont dat in een eigen bewerking van het waardecreatiemodel van de IIRC.<a class="w" href="#S7">S7</a> Elke groep noemt een kapitaal naast geld dat hun plan verandert, en hoe ze dat zouden meten (B6).</p>
+  <p>Daarna vult elke groep in vijf minuten een consultkaart in (D1). Op de kaart staat welk type opdrachtgever het is en of die een economische analyse vraagt. Ook staat erop hoe ver de begroting is, welke meetwaarde uit de quick win de baten kan dragen, welke vorm van waardecreatie de groep naast geld verwacht (input en output, naar de zes kapitalen van dia 12), en één vraag aan de econoom. De rest van de tijd gaat in vaste slots per groep. Groepen die een economische analyse moeten maken, komen eerst. Wie wacht, werkt met het rekenblad aan de eigen begroting en daarna aan de andere kapitalen; wie klaar is, rekent de gevoeligheid door. Elk consult begint met de vraag op de kaart en eindigt met een volgende stap die de groep zelf op de kaart schrijft. De groep houdt de kaart en maakt een foto.</p>
+
+  <h3>6.2 Donderdag: twee blokken volgens het lesplan</h3>
+  <p>Blok 1 (deel 4) volgt de cyclus van Kolb in vier stappen. Eerst het simulatiespel SoundWave met de veranderrollen, inclusief de opstelling in ronde 4. Dan een nabespreking in vijf stappen die eindigt met drie lessen per groep. Daarna 15 minuten theorie over de veranderrollen. Ten slotte een transfer in vier stappen naar het eigen implementatieplan, met het werkblad „Van simulatie naar je eigen implementatieplan”.<a class="w l" href="#L4">L4</a> Tussen de blokken coacht de PO'er.</p>
+  <p>Blok 2 (deel 5) begint met een herhaling van KSF's en KPI's langs de vier perspectieven van de balanced scorecard, aan de hand van de casus SoundWave uit blok 1. Daarna maken groepen hun monitorings- en evaluatieplan. Ze toetsen het op een flipover met een vak voor zekere en een vak voor twijfelachtige KPI's. Tot slot verwerken ze de feedback en plannen ze het contact met de opdrachtgever.<a class="w l" href="#L5">L5</a> Dit LRD voegt aan de herhaling één vraag toe bij het financiële perspectief: welke KPI volgt uit de middelen en het budget van jullie eigen plan? Daarmee komt de lijn van figuur 6.1 ook in de eigen klas terug (FR-19, ADR B5).</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="d7">
+  <div class="eyebrow">Deel 7</div>
+  <h2>Functionele en non-functionele <em>requirements</em></h2>
+  <h3>7.1 Woensdag: BEC-consult</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Het consult …</th><th>Uit</th></tr>
+    <tr><td class="n">FR-01</td><td>opent met de waardedriehoek (groei, productiviteit, risico); elke groep wijst aan welke spanning bij de eigen opdrachtgever speelt. Daarna een oefening van acht minuten die ook de peiling is: elke groep rekent uit wat een elektrische auto in vier jaar kost bij kopen en bij leasen; de docent noteert hoeveel groepen eenmalige en terugkerende kosten goed uit elkaar houden. Daarna zet de docent de posten van de auto om in soorten kosten en baten, en noemen de groepen bij elke soort een voorbeeld uit het eigen plan</td><td class="m">4, V</td></tr>
+    <tr><td class="n">FR-02</td><td>geeft daarna een uitleg van ten hoogste 15 minuten langs figuur 6.1, met het rekenvoorbeeld van 6.1 en de vijf knoppen van een optie, en sluit af met de zes kapitalen: geld is er één van (LUK 2)</td><td class="m">2.1, 5.2</td></tr>
+    <tr><td class="n">FR-03</td><td>stemt de diepgang af op de oefening: houden de meeste groepen eenmalige en terugkerende kosten goed uit elkaar, dan gaat de uitleg over aannames en gevoeligheid; anders over het rekenvoorbeeld</td><td class="m">5.1</td></tr>
+    <tr><td class="n">FR-04</td><td>laat elke groep in 5 minuten een consultkaart (D1) invullen: type opdrachtgever en of die een economische analyse vraagt, de spanning uit de waardedriehoek, stand van de begroting, de meetwaarde uit de quick win, welke vorm van waardecreatie (input en output) de groep naast geld verwacht, en één vraag aan de econoom</td><td class="m">2.2, B2, B6</td></tr>
+    <tr><td class="n">FR-05</td><td>verdeelt de resterende tijd in vaste slots: slotduur = (blokduur − 36 minuten) ÷ aantal groepen, met een minimum van 10 minuten; komt het lager uit, dan delen twee groepen met hetzelfde type vraag een slot. Het rooster staat zichtbaar op het bord en groepen met een economische analyse komen eerst</td><td class="m">5.2, B2</td></tr>
+    <tr><td class="n">FR-06</td><td>begint elk consult met de vraag op de kaart: de econoom leest de kaart (ten hoogste 1 minuut) en vraagt naar de getallen achter de vraag, voordat hij uitleg geeft</td><td class="m">2.2</td></tr>
+    <tr><td class="n">FR-07</td><td>sluit elk consult af met een volgende stap die de groep zelf op de kaart schrijft; de groep houdt de kaart en maakt een foto</td><td class="m">2.2</td></tr>
+    <tr><td class="n">FR-08</td><td>geeft wachtende groepen een vaste taak met het rekenblad (D2): de eigen begroting invullen (uren per rol maal tarief, eenmalig en per jaar, onvoorzien), de baten afleiden uit de meting van de quick win, en per kapitaal noteren welke input en output de groep naast geld verwacht</td><td class="m">5.1, B1, B3, B6</td></tr>
+    <tr><td class="n">FR-09</td><td>biedt groepen die klaar zijn verdieping: de gevoeligheid doorrekenen bij de helft van de baten, en op vraag de netto contante waarde</td><td class="m">5.1, B4</td></tr>
+    <tr><td class="n">FR-10</td><td>laat elke groep één financiële KPI vastleggen die uit de business case volgt, met formule, norm en frequentie, voor het monitoringsplan</td><td class="m">2.4, B5</td></tr>
+    <tr><td class="n">FR-11</td><td>sluit af met een check-out van 5 minuten: elke groep noemt één getal dat ze deze week bij de opdrachtgever navragen</td><td class="m">5.1</td></tr>
+    <tr><td class="n">FR-12</td><td><em>Should.</em> Levert na afloop aan de tutor van die klas een overzicht met per groep één regel: de vraag en de volgende stap, met groepsnummers en zonder namen</td><td class="m">5.1</td></tr>
+  </table></div>
+
+  <h3>7.2 Donderdag: TUT2, projectdag 2</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>De dag …</th><th>Uit</th></tr>
+    <tr class="sub"><td colspan="3">Blok 1 · deel 4 · veranderrollen en communicatieplan · 150 minuten</td></tr>
+    <tr><td class="n">FR-13</td><td>volgt het lesplan van deel 4: check-in (5 min), simulatiespel SoundWave met ronde 4 (55), nabespreking (30), theorie veranderrollen (15), transfer (45)</td><td class="m">L4</td></tr>
+    <tr><td class="n">FR-14</td><td>sluit de nabespreking af met drie lessen per projectgroep, bovenaan het werkblad</td><td class="m">L4, 2.3</td></tr>
+    <tr><td class="n">FR-15</td><td>laat de transfer in vier stappen lopen: veranderrollen bij de opdrachtgever (10 min); doelgroepen op houding en invloed, met feit of aanname en wat iemand nodig heeft (10); de communicatiematrix (15); een peercheck met een andere groep (10)</td><td class="m">L4, T2, T3</td></tr>
+    <tr><td class="n">FR-16</td><td>laat de uitkomst van de transfer in de communicatieparagraaf van het implementatieplan landen</td><td class="m">L4</td></tr>
+    <tr class="sub"><td colspan="3">Tussen de blokken · coaching door de PO'er</td></tr>
+    <tr><td class="n">FR-17</td><td>is vooraf afgestemd met de PO'er: die weet welke drie lessen de groepen uit blok 1 meenemen, en neemt ze mee in de coaching</td><td class="m">R</td></tr>
+    <tr class="sub"><td colspan="3">Blok 2 · deel 5 · monitorings- en evaluatieplan · 150 minuten</td></tr>
+    <tr><td class="n">FR-18</td><td>volgt het lesplan van deel 5: herhaling KSF en KPI langs de balanced scorecard (20 min), monitorings- en evaluatieplan maken met een checkmoment na 30 minuten (60), check op de flipovers (40), feedback verwerken (25), check-out (5)</td><td class="m">L5</td></tr>
+    <tr><td class="n">FR-19</td><td>vraagt in de herhaling bij het financiële perspectief: welke KPI volgt uit de middelen en het budget van jullie eigen plan?</td><td class="m">2.4, ADR B5</td></tr>
+    <tr><td class="n">FR-20</td><td>vraagt KPI's voor het resultaat én voor de invoering (adoptie), in het format KSF – KPI en formule – norm – frequentie – databron – eigenaar – instrument</td><td class="m">L5, T4</td></tr>
+    <tr><td class="n">FR-21</td><td>laat medestudenten eerst feedback geven: elke student plakt minstens één post-it; de docent kijkt alleen naar het vak met de zekere KPI's en deelt zijn feedback pas daarna klassikaal</td><td class="m">L5, 2.2</td></tr>
+    <tr><td class="n">FR-22</td><td>laat elke groep vóór het einde van de les het contact met de opdrachtgever versturen of plannen, met hun drie belangrijkste vragen (werkblad)</td><td class="m">L5, T6</td></tr>
+    <tr><td class="n">FR-23</td><td>sluit af met de check-out uit het lesplan: welke KPI ga jij deze week checken bij de opdrachtgever?</td><td class="m">L5</td></tr>
+  </table></div>
+
+  <h3>7.3 Non-functionele requirements</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Eis</th><th>Uit</th></tr>
+    <tr><td class="n">NFR-01</td><td>Alles werkt op papier en op het bord: geen account, app of eigen laptop van de docent nodig. Consultkaart A5, rekenblad op A4 (drie kanten), beide zwart-wit te printen</td><td class="m">5.2</td></tr>
+    <tr><td class="n">NFR-02</td><td>Uitleg door de docent: woensdag ten hoogste 15 minuten, donderdag ten hoogste 20 minuten theorie per blok</td><td class="m">2.1, L4</td></tr>
+    <tr><td class="n">NFR-03</td><td>Getallen van opdrachtgevers blijven bij de groep: de kaart is van de groep, en het overzicht voor de tutor (FR-12) bevat geen bedragen en geen namen van personen</td><td class="m">5.2</td></tr>
+    <tr><td class="n">NFR-04</td><td>Het consult werkt voor 4 tot 10 groepen en een blok van 60 tot 180 minuten, via de slotformule van FR-05</td><td class="m">1.3</td></tr>
+    <tr><td class="n">NFR-05</td><td>De docent toont elk model (waardedriehoek, de kasstromen van kopen en leasen, de soorten kosten en baten, figuur 6.1, de vijf knoppen van een optie, de zes kapitalen, balanced scorecard, veranderrollen, communicatiematrix) als beeld, niet als opsomming</td><td class="m">ADR B7</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d8">
+  <div class="eyebrow">Deel 8</div>
+  <h2>Programma</h2>
+  <h3>8.1 Woensdag 2 december · BEC-consult</h3>
+  <p class="small">Rekenvoorbeeld voor een blok van 120 minuten en zes groepen. Met andere waarden rekent FR-05 de slots opnieuw uit. Begintijd en lokaal: zie de open punten in 1.3.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Klok</th><th>Duur</th><th>Wat</th><th>FR</th></tr>
+    <tr><td class="m">0:00</td><td class="m">4</td><td>Waardedriehoek; elke groep kiest de spanning bij de eigen opdrachtgever (dia 1 en 2)</td><td class="m">FR-01</td></tr>
+    <tr><td class="m">0:04</td><td class="m">8</td><td>Oefening kopen of leasen, tegelijk de peiling, en de soorten kosten en baten (dia 3 tot en met 5)</td><td class="m">FR-01</td></tr>
+    <tr><td class="m">0:12</td><td class="m">14</td><td>Uitleg langs figuur 6.1 met het rekenvoorbeeld; diepgang volgens de oefening; daarna de tweerichtingsdeur en de zes kapitalen (dia 6 tot en met 12)</td><td class="m">FR-02, FR-03</td></tr>
+    <tr><td class="m">0:26</td><td class="m">5</td><td>Consultkaart invullen; slotrooster op het bord</td><td class="m">FR-04, FR-05</td></tr>
+    <tr><td class="m">0:31</td><td class="m">84</td><td>Zes slots van 14 minuten; wachtende groepen werken met het rekenblad, met verdieping voor wie klaar is</td><td class="m">FR-06 t/m FR-10</td></tr>
+    <tr><td class="m">1:55</td><td class="m">5</td><td>Check-out: per groep één getal om na te vragen</td><td class="m">FR-11</td></tr>
+  </table></div>
+
+  <h3>8.2 Donderdag 3 december · TUT2, projectdag 2</h3>
+  <p class="small">Tijden relatief per blok; begintijden volgens het rooster.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Klok</th><th>Duur</th><th>Wat</th><th>FR</th></tr>
+    <tr class="sub"><td colspan="4">Blok 1 · deel 4 · veranderrollen en communicatieplan</td></tr>
+    <tr><td class="m">0:00</td><td class="m">5</td><td>Check-in</td><td class="m">FR-13</td></tr>
+    <tr><td class="m">0:05</td><td class="m">55</td><td>Simulatiespel SoundWave, met ronde 4: de opstelling</td><td class="m">FR-13</td></tr>
+    <tr><td class="m">1:00</td><td class="m">30</td><td>Nabespreking in vijf stappen; drie lessen per groep</td><td class="m">FR-14</td></tr>
+    <tr><td class="m">1:30</td><td class="m">15</td><td>Theorie veranderrollen, vanuit de tabel „wat werkte bij wie”</td><td class="m">FR-13</td></tr>
+    <tr><td class="m">1:45</td><td class="m">45</td><td>Transfer in vier stappen naar het eigen plan, met peercheck</td><td class="m">FR-15, FR-16</td></tr>
+    <tr class="sub"><td colspan="4">Coaching door de PO'er</td></tr>
+    <tr><td class="m">–</td><td class="m">–</td><td>Individuele en groepscoaching; de drie lessen uit blok 1 als ingang</td><td class="m">FR-17</td></tr>
+    <tr class="sub"><td colspan="4">Blok 2 · deel 5 · monitorings- en evaluatieplan</td></tr>
+    <tr><td class="m">0:00</td><td class="m">20</td><td>Herhaling KSF en KPI langs de balanced scorecard, met de vraag naar de financiële KPI</td><td class="m">FR-18, FR-19</td></tr>
+    <tr><td class="m">0:20</td><td class="m">60</td><td>Monitorings- en evaluatieplan maken; checkmoment na 30 minuten</td><td class="m">FR-18, FR-20</td></tr>
+    <tr><td class="m">1:20</td><td class="m">40</td><td>Flipovers: zeker en twijfel; post-its van medestudenten, daarna de docent</td><td class="m">FR-21</td></tr>
+    <tr><td class="m">2:00</td><td class="m">25</td><td>Feedback verwerken; contact met de opdrachtgever versturen of plannen</td><td class="m">FR-22</td></tr>
+    <tr><td class="m">2:25</td><td class="m">5</td><td>Check-out: welke KPI ga jij deze week checken?</td><td class="m">FR-23</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d9">
+  <div class="eyebrow">Deel 9</div>
+  <h2>Toetsing</h2>
+  <p>Beide sessies zijn formatief. Wat groepen deze week maken, komt in het implementatieplan, dat in opdracht 4 meetelt onder BC4.<a class="w l" href="#B4">B4</a> Op woensdag geeft de econoom geen oordeel over het plan; dat hoort bij de eigen tutor van de klas. Het consult zegt hoe je rekent, niet of het plan goed is. Op donderdag is de feedback van medestudenten en docent bedoeld om te verwerken, niet om te scoren.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="d10">
+  <div class="eyebrow">Deel 10</div>
+  <h2>Deliverables</h2>
+  <h3>10.1 Voor de docent, vóór de sessie</h3>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Wat</th><th>Wanneer klaar</th></tr>
+    <tr><td class="n">D1</td><td>Consultkaart <a href="Consultkaart_BEC_week13.html">Consultkaart_BEC_week13.html</a>, met pdf (A5, twee per A4): groep, type opdrachtgever, wie over het budget beslist en of die een economische analyse vraagt, de spanning uit de waardedriehoek, stand van de begroting, meetwaarde uit de quick win, welke kapitalen de groep naast geld verwacht met input en output, één vraag aan de econoom, en een leeg vak „onze volgende stap” (ADR B18, B19)</td><td class="m">di 1 dec</td></tr>
+    <tr><td class="n">D2</td><td>Rekenblad „Van middelen naar KPI” <a href="Rekenblad_BEC_week13.html">Rekenblad_BEC_week13.html</a>, met pdf (drie kanten, twee vel A4 dubbelzijdig): figuur 6.1, een lege begrotingstabel, baten uit de meting, een lege tabel voor terugverdientijd, ROI en gevoeligheid, één financiële KPI, en het schema van de zes kapitalen met de vraag welke vorm van waardecreatie, input en output, de groep nog meer verwacht; bij elke stap het rekenvoorbeeld (ADR B18, B19)</td><td class="m">di 1 dec</td></tr>
+    <tr><td class="n">D3</td><td>Het deck <a href="Slides_BEC-waarde_week13.html">Slides_BEC-waarde_week13.html</a>: waardedriehoek, oefening kopen of leasen met een tijdlijn van de kasstromen, de soorten kosten en baten, figuur 6.1, rekenvoorbeeld, gevoeligheid, tweerichtingsdeur, KPI, zes kapitalen, consultkaart, slotrooster en check-out (ADR B10)</td><td class="m">wo 2 dec, vóór start</td></tr>
+    <tr><td class="n">D4</td><td>Materiaal simulatiespel: rolkaarten, toezeggings- en gebeurteniskaarten geprint en geknipt; per deelnemer uit de doelgroep een rode, oranje en groene kaart; naambordjes<a class="w l" href="#L4">L4</a></td><td class="m">wo 2 dec</td></tr>
+    <tr><td class="n">D5</td><td>Werkbladen „Van simulatie naar je eigen implementatieplan” en „Monitorings- en evaluatieplan”, A3-papier per groep, flipovers, whiteboardstiften en post-its<a class="w l" href="#L4">L4</a><a class="w l" href="#L5">L5</a></td><td class="m">wo 2 dec</td></tr>
+    <tr><td class="n">D6</td><td>Afstemming met de PO'er over de coaching tussen de blokken (FR-17)</td><td class="m">wo 2 dec</td></tr>
+  </table></div>
+  <h3>10.2 Door de groepen</h3>
+  <ul class="big">
+    <li><strong>Woensdag:</strong> een consultkaart met een eigen volgende stap; een begroting met eenmalige en jaarlijkse kosten; als de opdrachtgever erom vraagt, de opzet van de business case; één financiële KPI.</li>
+    <li><strong>Donderdag blok 1:</strong> drie lessen uit de simulatie; de veranderrollen bij de eigen opdrachtgever; een communicatiematrix, gecheckt door een andere groep.</li>
+    <li><strong>Donderdag blok 2:</strong> een tabel met KSF's en KPI's voor resultaat en invoering, met formule; een verstuurd of gepland contact met de opdrachtgever met drie vragen.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="d11">
+  <div class="eyebrow">Deel 11</div>
+  <h2>Acceptatiecriteria</h2>
+  <div class="tw"><table class="t">
+    <tr><th>#</th><th>Criterium</th><th>Gemeten door</th></tr>
+    <tr><td class="n">AC-01</td><td>Elke aanwezige groep van de BEC-klas heeft een consult gehad van minstens 10 minuten, of een gedeeld slot met een groep met hetzelfde type vraag.</td><td>afgevinkt slotrooster (FR-05)</td></tr>
+    <tr><td class="n">AC-02</td><td>Elke groep vertrekt met een volgende stap in eigen woorden op de consultkaart.</td><td>kaart of foto (FR-07)</td></tr>
+    <tr><td class="n">AC-03</td><td>De uitleg op woensdag duurt niet langer dan 15 minuten.</td><td>klok (FR-02, NFR-02)</td></tr>
+    <tr><td class="n">AC-04</td><td>Elke groep waarvan de opdrachtgever een economische analyse vraagt, heeft aan het eind een terugverdientijd of ROI berekend, met de aannames erbij.</td><td>consult en kaart (FR-04, FR-08, FR-09)</td></tr>
+    <tr><td class="n">AC-05</td><td>Elke groep noemt bij de check-out één getal dat ze bij de opdrachtgever navragen, en heeft één financiële KPI met formule.</td><td>check-out (FR-10, FR-11)</td></tr>
+    <tr><td class="n">AC-06</td><td>Elke projectgroep van donderdag heeft drie lessen bovenaan het werkblad en een communicatiematrix met minstens drie doelgroepen, gecheckt door een andere groep.</td><td>werkblad (FR-14, FR-15)</td></tr>
+    <tr><td class="n">AC-07</td><td>Elke groep heeft KPI's voor het resultaat én voor de invoering, elk met formule, norm en databron, en minstens één KPI uit het financiële perspectief.</td><td>flipover en werkblad (FR-19, FR-20)</td></tr>
+    <tr><td class="n">AC-08</td><td>Elke student heeft minstens één post-it geplakt voordat de docent feedback gaf.</td><td>flipovers (FR-21)</td></tr>
+    <tr><td class="n">AC-09</td><td>Elke groep heeft vóór het einde van blok 2 het contact met de opdrachtgever verstuurd of een datum gepland.</td><td>check-out (FR-22, FR-23)</td></tr>
+    <tr><td class="n">AC-10</td><td>Na beide sessies staat in het ADR wat de docent live moest uitleggen of repareren, en welke FR dat had moeten voorkomen.</td><td>ADR, regel na 3 december (5.3)</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d12">
+  <div class="eyebrow">Deel 12</div>
+  <h2>Risico's en mitigaties</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Risico</th><th>Gevolg</th><th>Mitigatie — en wat die afdwingt</th></tr>
+    <tr><td>De voorkennis bedrijfseconomie is lager dan verwacht</td><td>de uitleg loopt uit en de slots worden korter</td><td>De oefening aan het begin stuurt de diepgang (FR-01, FR-03); het rekenblad bevat het voorbeeld, zodat groepen het in de wachttijd nalezen (D2, FR-08); de uitleg heeft een harde grens (NFR-02)</td></tr>
+    <tr><td>Er zijn meer groepen dan het blok aankan</td><td>slots van een paar minuten, consulten zonder diepgang</td><td>De slotformule met een minimum van 10 minuten; twee groepen met hetzelfde type vraag delen een slot (FR-05, NFR-04)</td></tr>
+    <tr><td>Een groep komt zonder vraag of zonder begroting</td><td>het consult wordt een uitleg aan één groep</td><td>De consultkaart dwingt één vraag af (FR-04); de vaste taak met het rekenblad geeft de groep iets om te doen tot het slot (FR-08)</td></tr>
+    <tr><td>De econoom kent de opdrachtgevers van de klas niet</td><td>een advies dat niet past bij de organisatie</td><td>De kaart vraagt naar het type opdrachtgever en wie beslist (FR-04); het advies gaat over de methode, het inhoudelijke oordeel blijft bij hun tutor (1.3, Deel 9, FR-12)</td></tr>
+    <tr><td>Tijd, lokaal of duur van het BEC-moment blijkt anders</td><td>het programma van 8.1 klopt niet</td><td>Roadmap stap 0; de slotformule rekent het rooster om (FR-05)</td></tr>
+    <tr><td>Donderdag blijkt projectdag 1</td><td>deel 2 en 3 in plaats van 4 en 5; dit LRD dekt de verkeerde lessen</td><td>Roadmap stap 0 controleert het; zo nodig vervangen Deel 6.2, 7.2 en 8.2 door de lesplannen van deel 2 en 3, en komt er een regel in het ADR (B4)</td></tr>
+    <tr><td>Het materiaal voor het simulatiespel is niet geprint of geknipt</td><td>blok 1 start te laat of zonder spel</td><td>Deliverable D4 met deadline woensdag; de voorbereiding staat in het lesplan<a class="w l" href="#L4">L4</a></td></tr>
+    <tr><td>De opdrachtgever is deze week niet bereikbaar</td><td>het monitoringssysteem van week 14 heeft geen data</td><td>Groepen versturen of plannen het contact in de les, met drie vragen (FR-22); de check-out maakt het persoonlijk (FR-23)</td></tr>
+    <tr><td>KPI's sturen gedrag op een manier die niemand wil</td><td>een monitoringsplan dat medewerkers afrekent in plaats van het proces volgt</td><td>De kritische noot uit het lesplan blijft in de herhaling, met de vraag uit SoundWave: wat doet een scherm met prestaties per medewerker? (FR-18)<a class="w l" href="#L5">L5</a></td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="d13">
+  <div class="eyebrow">Deel 13</div>
+  <h2>Roadmap</h2>
+  <p>Klein en snel: de eerste uitvoering is de pilot. Wat live gerepareerd moest worden, gaat in versie 0.2 (AC-10).</p>
+  <div class="tw"><table class="t">
+    <tr><th>Stap</th><th>Wanneer</th><th>Wat</th><th>Klaar als</th></tr>
+    <tr><td class="n">0</td><td class="m">di 1 dec</td><td>Open punten: in het rooster tijd, lokaal en duur van BEC opzoeken; bevestigen dat donderdag projectdag 2 is; bij de clustercoördinator nagaan wat er van een consultancymoment wordt verwacht</td><td>de open punten in 1.3 beantwoord of bewust open gelaten</td></tr>
+    <tr><td class="n">1</td><td class="m">di 1 – wo 2 dec</td><td>D1 tot en met D6 maken en printen; teksten voor studenten langs <code>schrap-ai-taal</code> en <code>redigeer-nederlandse-tekst</code></td><td>kaarten, rekenblad en spelmateriaal liggen klaar</td></tr>
+    <tr><td class="n">2</td><td class="m">wo 2 dec</td><td>BEC-consult uitvoeren; noteren wat live moest worden uitgelegd of gerepareerd</td><td>AC-01 tot en met AC-05 nagelopen</td></tr>
+    <tr><td class="n">3</td><td class="m">do 3 dec</td><td>TUT2-dag uitvoeren, met de vraag van FR-19</td><td>AC-06 tot en met AC-09 nagelopen</td></tr>
+    <tr><td class="n">4</td><td class="m">vr 4 dec</td><td>Evaluatie: bevindingen in het ADR, LRD naar versie 0.2; het overzicht voor de tutor van de BEC-klas versturen (FR-12)</td><td>AC-10 gehaald</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="bronnen">
+  <div class="eyebrow">Bijlage</div>
+  <h2>Bronnen</h2>
+  <p>Literatuur in APA, 7e editie, volgens de Nederlandse conventies. Het rekenvoorbeeld in 6.1 is verzonnen en staat hier daarom niet in.</p>
+  <h4>Literatuur</h4>
+  <ol class="bron">
+    <li id="S1"><span class="id">S1</span><div>Anderson, L. W. &amp; Krathwohl, D. R. (Red.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</em>. Longman.</div></li>
+    <li id="S14"><span class="id">S14</span><div>AutoScout24. (2026, 8 oktober). <em>Onderhoudskosten elektrische auto</em>. https://www.autoscout24.nl/informeren/advies/auto-onderhoud/onderhoudskosten-elektrische-auto/ — gemiddeld € 294 per jaar aan onderhoud en reparatie voor een elektrische auto in 2025, naar de BOVAG-RAI Aftersales Monitor.</div></li>
+    <li id="S8"><span class="id">S8</span><div>Bezos, J. (2016). <em>2015 letter to shareholders</em>. Amazon.com. — eenrichtings- en tweerichtingsdeuren: beslissingen die je wel of niet kunt terugdraaien.</div></li>
+    <li id="S2"><span class="id">S2</span><div>Deci, E. L. &amp; Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. <em>Psychological Inquiry, 11</em>(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01</div></li>
+    <li id="S10"><span class="id">S10</span><div>Dunning, D., Heath, C. &amp; Suls, J. M. (2004). Flawed self-assessment: Implications for health, education, and the workplace. <em>Psychological Science in the Public Interest, 5</em>(3), 69–106. https://doi.org/10.1111/j.1529-1006.2004.00018.x</div></li>
+    <li id="S13"><span class="id">S13</span><div>Geld.nl. (2026). <em>Datamonitor autoverzekering</em>. Geraadpleegd op 1 december 2026, van https://www.geld.nl/autoverzekering/service/datamonitor-autoverzekering — gemiddelde premies in de eerste helft van 2026, naar leeftijd, provincie en dekking.</div></li>
+    <li id="S3"><span class="id">S3</span><div>Hattie, J. &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81–112. https://doi.org/10.3102/003465430298487</div></li>
+    <li id="S7"><span class="id">S7</span><div>International Integrated Reporting Council. (2013). <em>The International &lt;IR&gt; Framework</em>. IIRC. — waardecreatiemodel met de zes kapitalen; in het deck als eigen bewerking in het Nederlands.</div></li>
+    <li id="S4"><span class="id">S4</span><div>Kaplan, R. S. &amp; Norton, D. P. (1992). The balanced scorecard: Measures that drive performance. <em>Harvard Business Review, 70</em>(1), 71–79.</div></li>
+    <li id="S11"><span class="id">S11</span><div>Kia Nederland. (2026). <em>Private Plan EV2</em> [voorbeeldberekening]. Geraadpleegd op 1 december 2026, van https://www.kia.com/nl/kies-je-kia/financieren/private-plan/ev2/</div></li>
+    <li id="S5"><span class="id">S5</span><div>Kolb, D. A. (1984). <em>Experiential learning: Experience as the source of learning and development</em>. Prentice-Hall.</div></li>
+    <li id="S9"><span class="id">S9</span><div>Leslie, K. J. &amp; Michaels, M. P. (1997). The real power of real options. <em>The McKinsey Quarterly</em>, (3), 4–23. — knoppen die de waarde van een reële optie bepalen; in het deck als eigen bewerking met vijf knoppen.</div></li>
+    <li id="S12"><span class="id">S12</span><div>Ministerie van Financiën. (2025). <em>Factsheet tariefkorting emissievrije personenauto's in motorrijtuigenbelasting</em>. Rijksoverheid. https://www.rijksoverheid.nl/binaries/rijksoverheid/documenten/publicaties/2024/05/08/factsheet-tariefkorting-emissievrije-personenautos-in-motorrijtuigenbelasting/Factsheet+tariefkorting+emissievrije+personenauto%E2%80%99s+in+motorrijtuigenbelasting+20251215.pdf — korting van 30% in 2026 tot en met 2028, 25% in 2029 en 0% vanaf 2030.</div></li>
+    <li id="S6"><span class="id">S6</span><div>Pink, D. H. (2009). <em>Drive: The surprising truth about what motivates us</em>. Riverhead Books.</div></li>
+    <li id="S15"><span class="id">S15</span><div>Wegenbelastingwijzer. (z.d.). <em>Wegenbelasting per provincie: Gelderland</em>. Geraadpleegd op 1 december 2026, van https://www.wegenbelastingwijzer.nl/wegenbelasting-per-provincie/gelderland — basis van de schatting: € 189 per kwartaal in 2026 voor een elektrische auto van 1.551 tot 1.650 kg.</div></li>
+  </ol>
+  <h4>Interne documenten waarop dit LRD bouwt</h4>
+  <ol class="bron">
+    <li id="O"><span class="id l">O</span><div>Opbouw C-cluster_121126 (Docentendomein, Brightspace), week 13 op pagina 25 tot en met 27; kleuren volgens de legenda op pagina 1. https://leren.han.nl/d2l/le/content/106653/viewContent/962208/View</div></li>
+    <li id="R"><span class="id l">R</span><div>Roostercodes: PRAKOP01-BEC, -TUT1 en -TUT2 (Brightspace). https://leren.han.nl/d2l/le/content/106653/viewContent/858983/View</div></li>
+    <li id="I"><span class="id l">I</span><div>Overzicht onderdelen implementatieplan: vaste en aanvullende onderdelen (Docentendomein, Brightspace). https://leren.han.nl/d2l/le/content/106653/viewContent/965226/View</div></li>
+    <li id="L4"><span class="id l">L4</span><div>Lesplan A3 6. Implementatieplan, deel 4: Veranderrollen en communicatieplan. Week 13, projectdag 2, blok 1 (Docentendomein, Brightspace). https://leren.han.nl/d2l/le/content/106653/viewContent/937547/View</div></li>
+    <li id="L5"><span class="id l">L5</span><div>Lesplan A3 6. Implementatieplan, deel 5: Monitoring en evaluatieplan. Week 13, projectdag 2, blok 2 (Docentendomein, Brightspace). https://leren.han.nl/d2l/le/content/106653/viewContent/937551/View</div></li>
+    <li id="B4"><span class="id l">B4</span><div>Opdrachtomschrijving Opdracht 4 Big Win (DOVE), met BC3 en BC4 (Brightspace). https://leren.han.nl/d2l/le/content/106653/viewContent/889644/View</div></li>
+    <li id="V"><span class="id l">V</span><div>PRAKOP01-BEC – consultancymoment 2 december: voorbereiding met bronnen, leeruitkomsten, voorkennis en open punten (Claude Docs). https://claude.ai/artifact/NQf61wzubueuHqX1Hp1HhT</div></li>
+    <li id="W"><span class="id l">W</span><div>Waardedriehoek: groei, productiviteit en risico, met de spanning tussen elk paar. Eigen figuur van de auteur (whiteboard, 1 december 2026). https://claude.ai/artifact/Tf65bUj91qxCGZRAkou8Aj</div></li>
+    <li id="U"><span class="id l">U</span><div>Overzicht leeruitkomsten C-cluster. <a href="../docs/overzicht-leeruitkomsten.html">docs/overzicht-leeruitkomsten.html</a></div></li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>

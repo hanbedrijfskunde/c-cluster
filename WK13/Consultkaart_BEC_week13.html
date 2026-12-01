@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consultkaart BEC-consult week 13</title>
+<style>
+:root{
+  /* HAN-huisstijl, gelijk aan het werkboek MT-pitch en het deck van week 13 */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+p{margin:0}
+
+/* ---------- balken ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 828px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px}
+.logo{flex:none;display:block;height:26px;width:62px}
+.who{font:700 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.num{font:800 13px/1 var(--fm);background:var(--han);color:var(--paper);padding:8px 11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+@media (max-width:640px){.topbar .who{display:none}}
+
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:22px;padding:28px 16px 56px}
+.uitleg{border:var(--bw) solid var(--ink);background:var(--paper);padding:12px 16px;font-size:14px;display:grid;gap:4px}
+.uitleg b{font:700 11px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--han)}
+.scroll{overflow-x:auto}
+
+/* ---------- vel: één A4 met twee kaarten van A5 liggend ---------- */
+.vel{width:210mm;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);margin:0 auto}
+.kaart{height:148.5mm;padding:6.5mm 10mm 6mm;display:grid;grid-template-rows:auto 1fr auto;gap:3mm;position:relative;overflow:hidden}
+.kaart+.kaart{border-top:1.5px dashed var(--ink)}
+.kaart+.kaart::before{content:"✂";position:absolute;top:-10px;left:8mm;background:var(--paper);padding:0 4px;font-size:14px;line-height:1}
+.kkop{display:flex;align-items:center;gap:4mm;background:var(--ink);color:var(--paper);padding:2.2mm 2.2mm 2.2mm 4mm}
+.kkop .logo{height:5mm;width:12mm}
+.kkop h1{font:800 15pt/1 var(--f);letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.kkop .wie{font:700 7.5pt/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.kkop .groep{margin-left:auto;display:flex;align-items:center;gap:2mm;font:700 8pt/1 var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.kkop .groep i{display:block;width:16mm;height:7.5mm;background:var(--paper)}
+.kbody{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.kol{display:grid;gap:3.4mm;align-content:start}
+.vak{display:grid;gap:1.5mm;align-content:start}
+.vak h2{display:flex;align-items:center;gap:2.2mm;font:800 11.5pt/1.1 var(--f);margin:0 0 .5mm}
+.vak h2 small{font:600 8.2pt/1 var(--f);color:var(--grey)}
+.vak h2 b{display:inline-grid;place-items:center;flex:none;width:6mm;height:6mm;background:var(--ink);color:var(--paper);font:800 8.5pt/1 var(--fm)}
+.regel{display:grid;grid-template-columns:auto 1fr;gap:0 2mm;align-items:end;font-size:9.5pt;line-height:1.2}
+.regel>span{padding-bottom:.6mm}
+.regel>i{display:block;height:6.4mm;border-bottom:1px solid var(--ink)}
+.sub{font-size:9.5pt;line-height:1.2;margin-top:.8mm}
+.lijnen{display:grid}
+.lijnen>i{display:block;height:7.6mm;border-bottom:1px solid var(--ink)}
+.keuze{display:flex;flex-wrap:wrap;align-items:center;gap:1.4mm 5mm;font-size:9.5pt;line-height:1.25}
+.keuze>span{white-space:nowrap}
+.keuze>span::before{content:"";display:inline-block;width:3.5mm;height:3.5mm;border:1.4px solid var(--ink);margin-right:1.6mm;vertical-align:-.6mm;background:var(--paper)}
+.keuze>em{font-style:normal;color:var(--grey)}
+.keuze.onder{flex-direction:column;align-items:flex-start}
+.hint{font-size:8.2pt;line-height:1.35;color:var(--grey)}
+.vraag{border:2px solid var(--ink);padding:2.8mm 3.4mm 1.8mm}
+.stap{border:2px solid var(--ink);border-top:2.4mm solid var(--han);padding:2.6mm 3.4mm 1.8mm}
+.kvoet{display:flex;justify-content:space-between;gap:4mm;font:700 6.8pt/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--grey2)}
+
+/* ---------- print: precies één A4, zonder rand ---------- */
+@page{size:A4;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .topbar,.foot,.uitleg{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .vel{border:0;box-shadow:none;margin:0;height:297mm;overflow:hidden}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hanlogo" viewBox="0 0 82 34"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></symbol></svg>
+<div class="topbar"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><a class="pdfknop" href="Consultkaart_BEC_week13.pdf" download><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>Pdf</a><button type="button" class="pdfknop" onclick="afdrukken()"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6V1h8v5M4 12H2V6h12v6h-2M4 9h8v6H4z"/></svg>Print</button></div>
+
+<div class="wrap">
+  <div class="uitleg">
+    <b>Voor de docent</b>
+    <p>Print op A4, enkelzijdig en zwart-wit mag: twee kaarten per vel, knip langs de stippellijn. Zes groepen is drie vellen. De groep vult de kaart in vijf minuten in (dia 13). Aan het eind van het consult schrijft de groep zelf de volgende stap op. De kaart blijft bij de groep (D1, FR-04, FR-07).</p>
+  </div>
+
+  <div class="scroll">
+  <div class="vel">
+    <section class="kaart" aria-label="Consultkaart">
+      <div class="kkop"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><h1>Consultkaart</h1><span class="wie">BEC-consult · woensdag 2 december</span><span class="groep">Groep <i></i></span></div>
+      <div class="kbody">
+        <div class="kol">
+          <div class="vak">
+            <h2><b>1</b>Opdrachtgever</h2>
+            <div class="regel"><span>Type (sector, grootte)</span><i></i></div>
+            <div class="regel"><span>Wie beslist over het budget? (functie)</span><i></i></div>
+            <p class="sub">Vraagt die een economische analyse?</p>
+            <div class="keuze"><span>ja</span><span>nee</span><span>weet niet</span></div>
+            <p class="sub">Zo ja, welke vorm?</p>
+            <div class="keuze"><span>kosten-batenanalyse</span><span>terugverdientijd</span><span>ROI</span></div>
+          </div>
+          <div class="vak">
+            <h2><b>2</b>Spanning in de waardedriehoek</h2>
+            <div class="keuze onder"><span><b>boven</b> · groei en productiviteit</span><span><b>rechts</b> · productiviteit en risico</span><span><b>links</b> · groei en risico</span></div>
+          </div>
+          <div class="vak">
+            <h2><b>3</b>Begroting en meting</h2>
+            <div class="keuze"><em>Begroting:</em><span>klaar</span><span>half</span><span>nog niet</span></div>
+            <div class="regel"><span>Meetwaarde uit de quick win</span><i></i></div>
+            <p class="hint">Bijvoorbeeld: 4 uur per week minder, of 12 fouten per maand minder.</p>
+          </div>
+        </div>
+        <div class="kol">
+          <div class="vak">
+            <h2><b>4</b>Meer dan geld</h2>
+            <p class="sub">Welke vorm van waardecreatie – input en output – verwachten jullie nog meer?</p>
+            <div class="keuze"><span>productie</span><span>intellectueel</span><span>menselijk</span><span>sociaal en relationeel</span><span>natuurlijk</span></div>
+            <div class="regel"><span>Input</span><i></i></div>
+            <div class="regel"><span>Output (+ of −)</span><i></i></div>
+          </div>
+          <div class="vak vraag">
+            <h2><b>5</b>Jullie vraag aan de econoom</h2>
+            <p class="hint">Eén zin, met het getal erbij. Wel: „Klopt onze terugverdientijd van 14 maanden?” Niet: „Hoe doen we de business case?”</p>
+            <div class="lijnen"><i></i><i></i></div>
+          </div>
+          <div class="vak stap">
+            <h2><b>→</b>Onze volgende stap <small>na het consult</small></h2>
+            <div class="lijnen"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="kvoet"><span>Deze kaart is van jullie groep: maak er een foto van</span><span>Praktijkopdracht 5 · C-cluster</span></div>
+    </section>
+    <section class="kaart" aria-label="Consultkaart">
+      <div class="kkop"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><h1>Consultkaart</h1><span class="wie">BEC-consult · woensdag 2 december</span><span class="groep">Groep <i></i></span></div>
+      <div class="kbody">
+        <div class="kol">
+          <div class="vak">
+            <h2><b>1</b>Opdrachtgever</h2>
+            <div class="regel"><span>Type (sector, grootte)</span><i></i></div>
+            <div class="regel"><span>Wie beslist over het budget? (functie)</span><i></i></div>
+            <p class="sub">Vraagt die een economische analyse?</p>
+            <div class="keuze"><span>ja</span><span>nee</span><span>weet niet</span></div>
+            <p class="sub">Zo ja, welke vorm?</p>
+            <div class="keuze"><span>kosten-batenanalyse</span><span>terugverdientijd</span><span>ROI</span></div>
+          </div>
+          <div class="vak">
+            <h2><b>2</b>Spanning in de waardedriehoek</h2>
+            <div class="keuze onder"><span><b>boven</b> · groei en productiviteit</span><span><b>rechts</b> · productiviteit en risico</span><span><b>links</b> · groei en risico</span></div>
+          </div>
+          <div class="vak">
+            <h2><b>3</b>Begroting en meting</h2>
+            <div class="keuze"><em>Begroting:</em><span>klaar</span><span>half</span><span>nog niet</span></div>
+            <div class="regel"><span>Meetwaarde uit de quick win</span><i></i></div>
+            <p class="hint">Bijvoorbeeld: 4 uur per week minder, of 12 fouten per maand minder.</p>
+          </div>
+        </div>
+        <div class="kol">
+          <div class="vak">
+            <h2><b>4</b>Meer dan geld</h2>
+            <p class="sub">Welke vorm van waardecreatie – input en output – verwachten jullie nog meer?</p>
+            <div class="keuze"><span>productie</span><span>intellectueel</span><span>menselijk</span><span>sociaal en relationeel</span><span>natuurlijk</span></div>
+            <div class="regel"><span>Input</span><i></i></div>
+            <div class="regel"><span>Output (+ of −)</span><i></i></div>
+          </div>
+          <div class="vak vraag">
+            <h2><b>5</b>Jullie vraag aan de econoom</h2>
+            <p class="hint">Eén zin, met het getal erbij. Wel: „Klopt onze terugverdientijd van 14 maanden?” Niet: „Hoe doen we de business case?”</p>
+            <div class="lijnen"><i></i><i></i></div>
+          </div>
+          <div class="vak stap">
+            <h2><b>→</b>Onze volgende stap <small>na het consult</small></h2>
+            <div class="lijnen"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="kvoet"><span>Deze kaart is van jullie groep: maak er een foto van</span><span>Praktijkopdracht 5 · C-cluster</span></div>
+    </section>
+  </div>
+  </div>
+</div>
+
+<div class="foot"><svg class="logo" role="img" aria-label="Logo HAN"><use href="#hanlogo"/></svg><span class="who">Hogeschool van Arnhem en Nijmegen</span><span class="sp"></span><span class="num">C-cluster · week 13</span></div>
+<script>
+/* De browser maakt de pdf via het afdrukvenster ("Opslaan als PDF"). */
+function afdrukken(){
+  const titel=document.title;
+  document.title='Consultkaart_BEC_week13';
+  addEventListener('afterprint',()=>{document.title=titel},{once:true});
+  print();
+}
+</script>
+</body>
+</html>
