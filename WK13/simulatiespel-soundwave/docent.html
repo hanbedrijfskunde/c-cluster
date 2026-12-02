@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docentinstructie simulatiespel veranderrollen · SoundWave</title>
+<style>
+:root{
+  /* HAN-huisstijl: één schreeuwende kleur op zwart-wit */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0; --panel2:#E6E6E3;
+  --mens2:#FFE875;
+  /* kaartkleuren uit de docenteninstructie: groen, grijs, blauw, geel */
+  --vt:#8FDAAB; --dg:#D9D9D5; --at:#A8D0FF; --ob:#FFE875;
+  /* houdingen */
+  --rood:#D7261E; --oranje:#F08A00; --groen:#23945A;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;display:grid;gap:44px;padding:32px 16px 64px}
+h1,h2,h3{text-wrap:balance;margin:0;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(32px,6vw,56px);line-height:.96;letter-spacing:-.035em;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.05;letter-spacing:-.025em;font-weight:800;
+  display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:var(--bw) solid var(--ink)}
+h2::before{content:"";flex:none;width:16px;height:16px;background:var(--han)}
+h3{font-size:18px;line-height:1.2;font-weight:800;margin-top:4px}
+p{margin:0;max-width:68ch}
+b,strong{font-weight:700}
+section{display:grid;gap:18px}
+
+/* ---------- logobalk en navigatie ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 908px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px;font:700 12px/1.3 var(--fm);letter-spacing:.06em}
+.logo{flex:none;display:block;height:26px;width:auto}
+.who{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.sitenav{background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
+.sitenav .rij{max-width:940px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.sitenav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sitenav .groep{font:700 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--grey2);margin-right:4px}
+.sitenav a{display:inline-block;padding:7px 10px;font:700 12.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent}
+.sitenav a:hover{border-color:var(--ink)}
+.sitenav a:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.sitenav a[aria-current=page]{background:var(--han);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- kop ---------- */
+header.kop{background:var(--han);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  padding:28px clamp(18px,4vw,40px) 30px;display:grid;gap:16px}
+.eyebrow{justify-self:start;background:var(--ink);color:var(--paper);padding:6px 12px 5px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+header.kop .eyebrow{background:var(--paper);color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid currentColor;padding:7px 12px;font:700 13px/1.15 var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.lede{font-size:19px;line-height:1.45;font-weight:600;max-width:64ch}
+header.kop .callout{color:var(--ink)}
+
+/* ---------- blokken ---------- */
+.callout{background:var(--mens2);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.callout>strong{justify-self:start;background:var(--ink);color:var(--paper);padding:5px 11px 4px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.callout.han{background:var(--han);color:var(--paper)}
+.callout.han>strong{background:var(--paper);color:var(--han)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.box{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.box h3{margin:0}
+.box.vt{border-top:12px solid var(--vt)} .box.dg{border-top:12px solid var(--dg)}
+.box.at{border-top:12px solid var(--at)} .box.ob{border-top:12px solid var(--ob)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+li{max-width:66ch}
+main ul:not(.check):not(.plain){list-style:none;padding-left:24px}
+main ul:not(.check):not(.plain)>li{position:relative}
+main ul:not(.check):not(.plain)>li::before{content:"";position:absolute;left:-22px;top:.5em;width:10px;height:10px;background:var(--han)}
+ol li::marker{font:800 14px var(--fm);color:var(--han)}
+.check{list-style:none;padding-left:26px}
+.check li{position:relative}
+.check li::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border:2.5px solid var(--ink);background:var(--paper)}
+.plain{list-style:none;padding:0}
+.muted{color:var(--grey)}
+.small{font-size:14.5px}
+.note{background:var(--paper);border:var(--bw) solid var(--ink);border-top:9px solid var(--han);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.emo{font-style:normal}
+
+/* ---------- tabellen ---------- */
+.tablewrap{overflow-x:auto;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.tablewrap:focus-visible{outline:3px solid var(--han);outline-offset:3px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:2px solid var(--ink)}
+thead th{font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-top:0}
+tbody th{font-weight:700}
+td.t{font:800 14px/1.4 var(--fm);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--han)}
+tr.accent td,tr.accent th{background:var(--han2)}
+
+/* ---------- houdingsbolletjes ---------- */
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-.05em;margin:0 .15em}
+.dot.rood{background:var(--rood)} .dot.oranje{background:var(--oranje)} .dot.groen{background:var(--groen)}
+
+/* ---------- tijdbalk (proportioneel) ---------- */
+.tl{display:flex;border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
+.tl>div{flex:var(--m) 1 0;min-width:74px;padding:10px 10px 12px;border-right:2px solid var(--ink);display:grid;align-content:space-between;gap:8px}
+.tl>div:last-child{border-right:0}
+.tl b{font-size:14px;line-height:1.15;hyphens:auto}
+.tl .min{font:800 13px/1 var(--fm);color:var(--han)}
+.tl .hl{background:var(--han);color:var(--paper)} .tl .hl .min{color:var(--paper)}
+.tl .meet{background:var(--han2)}
+@media (max-width:700px){.tl{flex-direction:column}.tl>div{border-right:0;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}.tl>div:last-child{border-bottom:0}}
+
+/* ---------- knoppen ---------- */
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+.knoppen{display:flex;gap:8px}
+.knop{font:700 13px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink);
+  border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.knop:hover{background:var(--han2)}
+.knop:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.knop.zwart{background:var(--ink);color:var(--paper)} .knop.zwart:hover{background:var(--han)}
+.knop[aria-pressed=true]{background:var(--han);color:var(--paper)}
+a{color:inherit;text-decoration-color:var(--han);text-decoration-thickness:2px;text-underline-offset:3px}
+footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--ink);padding-top:16px;display:grid;gap:6px}
+@media (max-width:640px){.topbar .who{display:none}.pdfknop{padding:8px 9px;letter-spacing:.04em}}
+@media (max-width:440px){.pdfknop .lbl{display:none}.pdfknop svg{width:16px;height:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  .sitenav,.pdfknop,.knoppen,.noprint{display:none!important}
+  body{background:#fff;font-size:13.5px}
+  .wrap{display:block;padding:12px 0 0;max-width:none}
+  .wrap>section,.wrap>header{margin-top:24px}
+  .wrap>header:first-child{margin-top:0}
+  section>*+*{margin-top:12px}
+  header.kop,.box,.tablewrap,.callout,.note,.tl,.stat{box-shadow:none!important}
+  .box,.note,.callout,tr,h3,.tl,.stat,figure{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  th,td{padding:8px 10px}
+  .topbar{padding-left:16px}
+  .lede{font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.reken{display:grid;gap:12px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px}
+.reken label{font:700 13px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.reken input{font:800 28px/1 var(--f);width:5ch;padding:6px 8px;border:var(--bw) solid var(--ink);text-align:center}
+.reken input:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.uitkomst{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.uitkomst>div{border:2px solid var(--ink);padding:10px;display:grid;gap:2px}
+.uitkomst b{font:800 26px/1 var(--f);color:var(--han)}
+.uitkomst span{font:700 11px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.keuze{display:grid;grid-template-columns:repeat(3,1fr);border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
+.keuze>div{padding:14px;border-right:2px solid var(--ink);display:grid;gap:6px;align-content:start}
+.keuze>div:last-child{border-right:0}
+.keuze .als{font:700 12px/1.3 var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.keuze .dan{font-size:18px;font-weight:800}
+.stappen{display:grid;gap:10px}
+.stap{display:grid;grid-template-columns:70px 1fr;background:var(--paper);border:2px solid var(--ink)}
+.stap .m{background:var(--ink);color:var(--paper);display:grid;place-content:center;font:800 15px/1 var(--fm)}
+.stap>div:last-child{padding:12px 14px;display:grid;gap:4px}
+@media (max-width:640px){.keuze{grid-template-columns:1fr}.keuze>div{border-right:0;border-bottom:2px solid var(--ink)}}
+@media print{.reken{display:none}.stap{break-inside:avoid}}
+</style>
+</head>
+<body class="">
+<div class="topbar"><svg class="logo" viewBox="0 0 82 34" role="img" aria-label="Logo HAN"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><span class="knoppen"><a class="pdfknop" href="pdf/Docentinstructie_SoundWave.pdf" download ><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg><span class="lbl">Download PDF</span></a></span></div>
+<nav class="sitenav" aria-label="Simulatiespel"><div class="rij"><div style="display:flex;align-items:center;gap:6px"><ul><li><a href="index.html">Start</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-docent">Docent</span><ul aria-labelledby="nav-docent"><li><a href="docent.html" aria-current="page">Docentinstructie</a></li><li><a href="kaarten.html">Spelkaarten</a></li><li><a href="bord.html">Bord</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-student">Student</span><ul aria-labelledby="nav-student"><li><a href="student.html">Spelinstructie</a></li><li><a href="werkblad.html">Werkblad</a></li></ul></div></div></nav>
+<main class="wrap">
+
+<header class="kop">
+  <div class="eyebrow">Docentinstructie · simulatiespel</div>
+  <h1>Simulatiespel veranderrollen</h1>
+  <div class="meta"><span class="chip">Casus: SoundWave BV</span><span class="chip">Week 13 · projectdag 2 · blok 1</span><span class="chip">150 min, excl. pauze</span><span class="chip">10–30 spelers</span></div>
+  <p class="lede">Studenten krijgen de <a href="student.html">spelinstructie</a> met de casus, de spelregels en het werkblad. Deze instructie is voor de docent; alle printmaterialen staan bij <a href="kaarten.html">spelkaarten</a>: rolkaarten, kaarten voor het adviesteam en de observatoren, de kijkwijzer, de toezeggingskaarten, de gebeurteniskaarten en de naambordjes.</p>
+</header>
+
+<section>
+  <h2>Plek in het lesplan</h2>
+  <p>Dit spel past in blok 1 van projectdag 2 in week 13 (150 minuten, exclusief pauze).</p>
+  <div class="tl" role="img" aria-label="Tijdbalk: Check-in 5 minuten, Casus het communiceren van verandering 55 minuten, Reflectie op de casus 30 minuten, Theorie veranderrollen (herhaling) 15 minuten, Implementatieplan aanscherpen 45 minuten"><div class="" style="--m:5"><b>Check-in</b><span class="min">5 min</span></div><div class="hl" style="--m:55"><b>Casus het communiceren van verandering</b><span class="min">55 min</span></div><div class="" style="--m:30"><b>Reflectie op de casus</b><span class="min">30 min</span></div><div class="" style="--m:15"><b>Theorie veranderrollen (herhaling)</b><span class="min">15 min</span></div><div class="" style="--m:45"><b>Implementatieplan aanscherpen</b><span class="min">45 min</span></div></div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Lesplan blok 1">
+    <table><thead><tr><th>Lesplan</th><th>Tijd</th><th>Wat</th></tr></thead><tbody><tr><th scope="row">Check-in</th><td class="t">5 min</td><td>–</td></tr><tr class=accent><th scope="row">Casus het communiceren van verandering</th><td class="t">55 min</td><td>Het simulatiespel, inclusief ronde 4: opstelling</td></tr><tr><th scope="row">Reflectie op de casus</th><td class="t">30 min</td><td>Nabespreking (zie hieronder)</td></tr><tr><th scope="row">Theorie veranderrollen (herhaling)</th><td class="t">15 min</td><td>Bouw voort op de tabel wat werkte bij wie uit de reflectie</td></tr><tr><th scope="row">Implementatieplan aanscherpen</th><td class="t">45 min</td><td>Transfer in vier stappen met het werkblad (zie hieronder)</td></tr></tbody></table>
+  </div>
+</section>
+
+<section>
+  <h2>Voorbereiding en materialen</h2>
+  <ul class="check">
+    <li>Studentendocument klaarzetten of printen: <a href="student.html">spelinstructie</a> (casus en spelregels) en <a href="werkblad.html">werkblad</a>.</li>
+    <li>Rolkaarten, toezeggingskaarten en gebeurteniskaarten printen en knippen: <a href="kaarten.html">spelkaarten</a>. Kies de bezetting met de tabel hieronder.</li>
+    <li>Per deelnemer uit de doelgroep een rode, oranje en groene kaart (of gekleurde post-its).</li>
+    <li>Naambordjes met alleen naam en functie, zonder rol of houding (zitten in de pdf van de spelkaarten).</li>
+    <li>Bord of flipover om de metingen bij te houden, en een lokaal met ruimte om te bewegen. Op het scherm kan ook: het <a href="bord.html">bord</a> met timer en metingen.</li>
+    <li>Voor de transfer: per projectgroep het werkblad „Van simulatie naar je eigen implementatieplan” (<a href="werkblad.html">werkblad</a>) en de <a href="pdf/Poster_houding-invloed_A3.pdf" download>A3-poster houding × invloed</a> voor stap 2.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Bezetting per groepsgrootte</h2>
+  <p>Houd ongeveer één derde in het veranderteam en twee derde in de doelgroep. Zet altijd twee studenten in het adviesteam, en de overige studenten als observator.</p>
+  <div class="reken">
+    <label for="aantal">Aantal studenten in de klas</label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="aantal" type="number" inputmode="numeric" min="1" max="60" value="30"><span id="advies" class="small" aria-live="polite"></span></div>
+    <div class="uitkomst" id="uitkomst"></div>
+  </div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Sets per groepsgrootte">
+    <table><thead><tr><th>Set</th><th>Veranderteam</th><th>Doelgroep</th><th>Spelers</th><th>Printen</th></tr></thead><tbody><tr><th scope="row">S</th><td>Eva, Sophie, Theo</td><td>Joyce, Peter, Kim, Henk, Marco, Kees, Brigitte</td><td class="t">10</td><td><a href="kaarten.html?set=S">kaarten</a> · <a href="pdf/Spelkaarten_SoundWave_set-S.pdf" download>pdf</a></td></tr><tr><th scope="row">M</th><td>S + Tom, Lisa</td><td>S + Sanne, Daan, Sven</td><td class="t">15</td><td><a href="kaarten.html?set=M">kaarten</a> · <a href="pdf/Spelkaarten_SoundWave_set-M.pdf" download>pdf</a></td></tr><tr><th scope="row">L</th><td>M + Ahmed</td><td>M + Ingrid, Jan, Zoe, Milan</td><td class="t">20</td><td><a href="kaarten.html?set=L">kaarten</a> · <a href="pdf/Spelkaarten_SoundWave_set-L.pdf" download>pdf</a></td></tr><tr><th scope="row">XL</th><td>L + Rashid, Kevin</td><td>L + Lara, Willem, Noura, Bart</td><td class="t">26</td><td><a href="kaarten.html?set=XL">kaarten</a> · <a href="pdf/Spelkaarten_SoundWave_set-XL.pdf" download>pdf</a></td></tr><tr><th scope="row">Alles</th><td>XL + Elise</td><td>XL + Anja, Jens, Fatima</td><td class="t">30</td><td><a href="kaarten.html?set=Alles">kaarten</a> · <a href="pdf/Spelkaarten_SoundWave_set-Alles.pdf" download>pdf</a></td></tr></tbody></table>
+  </div>
+  <p class="small">Voorbeeld: een klas van 30 speelt set XL (26 spelers), met 2 adviseurs en 2 observatoren. Een klas van 20 speelt set M, met 2 adviseurs en 3 observatoren.</p>
+  <h3>Rolverdeling</h3>
+  <ul>
+    <li>Geef de sponsor aan een student die durft te presenteren, en die je wilt uitdagen om te luisteren.</li>
+    <li>Geef de tegenstanders met invloed (Henk, Kees) aan studenten die een standpunt kunnen vasthouden.</li>
+    <li>Mix de projectgroepen, zodat studenten niet tegenover hun eigen groepsgenoten staan.</li>
+  </ul>
+  <p class="small muted">Staat de persoon naar wie iemand luistert niet in het spel, dan vervalt die regel op de rolkaart.</p>
+</section>
+
+<section>
+  <h2>Tijdens het spel</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Waar let je op per fase">
+    <table><thead><tr><th>Fase</th><th>Waar let je op?</th><th>Eventueel ingrijpen</th></tr></thead><tbody>
+      <tr><th scope="row">Ronde 1</th><td>Wie spreekt, wie blijft stil? Zendt de sponsor alleen, of stelt ze ook vragen?</td><td>Niet ingrijpen.</td></tr>
+      <tr class="accent"><th scope="row">Tussenmeting</th><td>Noteer de verdeling op het bord. Laat het veranderteam even zien hoe het ervoor staat.</td><td>–</td></tr>
+      <tr><th scope="row">Ronde 2</th><td>Wie zoekt wie op? Worden de informele leiders (Joyce, Henk, Theo, Kees) herkend? Gebruikt de sponsor de adviezen?</td><td>Fluister het adviesteam eventueel een tip in, niet het veranderteam.</td></tr>
+      <tr><th scope="row">Gebeurtenis</th><td>Kies op basis van de tussenmeting (zie hieronder).</td><td>Lees de kaart hardop voor.</td></tr>
+      <tr><th scope="row">Ronde 3</th><td>Verandert de strategie van de sponsor? Blijft er zichtbare weerstand?</td><td>Niet ingrijpen.</td></tr>
+      <tr class="accent"><th scope="row">Eindmeting</th><td>Noteer de uitslag naast de tussenmeting.</td><td>–</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Welke gebeurteniskaart?</h3>
+  <div class="keuze" role="list">
+    <div role="listitem"><span class="als">Tussenmeting: veel <span class="dot groen" aria-hidden="true"></span>groen</span><span class="dan">Kaart 2 · gerucht</span><span class="small">„De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”</span></div>
+    <div role="listitem"><span class="als">Daartussen</span><span class="dan">Kaart 3 · klant</span><span class="small">Coolblue dreigt 30% van de orders weg te halen.</span></div>
+    <div role="listitem"><span class="als">Tussenmeting: veel <span class="dot rood" aria-hidden="true"></span>rood</span><span class="dan">Kaart 1 · resultaat</span><span class="small">Een vergelijkbaar bedrijf: 35% minder fouten binnen twee maanden.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Reflectie (30 min)</h2>
+  <div class="stappen">
+    <div class="stap"><div class="m">5</div><div><b>Verloop van het draagvlak</b><p>Laat de metingen op het bord zien. Is de 70% gehaald? Bespreek het niet als winnen of verliezen, maar vraag: wat verklaart het verloop?</p></div></div>
+    <div class="stap"><div class="m">5</div><div><b>Onthulling</b><p>Iedereen noemt kort zijn rol, starthouding en eindhouding.</p></div></div>
+    <div class="stap"><div class="m">12</div><div><b>Wat werkte bij wie?</b><p>Bouw samen een tabel op het bord: per houding <i>wat had je nodig – wat werkte – waarop knapte je af</i>. Vul aan met de waarnemingen van de observatoren en de adviezen van het adviesteam. Welke factor zat achter de weerstand: nut, gebruiksgemak, sociale invloed, faciliterende condities of macht en belangen (Davis, Venkatesh, Markus)? En welke interventie werkte daarbij?</p></div></div>
+    <div class="stap"><div class="m">3</div><div><b>Werk en weerstand</b><p>Welke zorgen gingen over het werk zelf, zoals meer werkdruk of minder afwisseling en zeggenschap? Welke toezegging speelde daarop in?</p></div></div>
+    <div class="stap"><div class="m">5</div><div><b>Stelling en lessen</b><p>Bespreek kort de stelling <i>Je kunt nooit 100% draagvlak creëren.</i> Daarna schrijft elke projectgroep drie lessen op voor het eigen implementatieplan, bovenaan het werkblad.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Transfer naar het eigen implementatieplan (45 min)</h2>
+  <p>Het blok Implementatieplan aanscherpen bestaat uit vier stappen. Projectgroepen gebruiken het <a href="werkblad.html">werkblad</a>, dat ook de handvaten per rol en houding bevat.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Transfer in vier stappen">
+    <table><thead><tr><th>Stap</th><th>Tijd</th><th>Wat</th><th>Waar let je op?</th></tr></thead><tbody>
+      <tr><th scope="row">1. Veranderrollen</th><td class="t">10 min</td><td>Wie is bij de opdrachtgever sponsor, champion, regisseur, trekker en change agent?</td><td>Is er een zichtbare sponsor? Een lege rol is een risico voor de implementatie.</td></tr>
+      <tr><th scope="row">2. Doelgroep</th><td class="t">10 min</td><td>Betrokkenen op houding en invloed, met per persoon: feit of aanname, wat erachter zit en wat diegene nodig heeft.</td><td>Houdingen zijn vaak aannames. Hoe gaan ze die controleren bij de opdrachtgever?</td></tr>
+      <tr><th scope="row">3. Communicatiematrix</th><td class="t">15 min</td><td>Voor de 3 à 4 belangrijkste groepen: doelgroep – boodschap – afzender – middel – moment – doel.</td><td>Kiezen ze bewust de afzender? Denk aan informele leiders en collega's, net als Joyce en Henk in het spel.</td></tr>
+      <tr><th scope="row">4. Peercheck</th><td class="t">10 min</td><td>Twee groepen checken elkaars werkblad met drie vragen.</td><td>Laat groepen elkaar kritisch bevragen, niet alleen complimenteren.</td></tr>
+    </tbody></table>
+  </div>
+  <p>De uitkomst gaat direct in de communicatieparagraaf van het implementatieplan.</p>
+</section>
+
+<section>
+  <div class="callout"><strong>Didactische tips</strong>
+    <ul>
+      <li>Laat studenten in hun rol blijven. Benoem gedrag, niet goed of fout.</li>
+      <li>Gebruik stiltes: daar zit vaak weerstand.</li>
+      <li>Haal studenten na het spel bewust uit hun rol, bijvoorbeeld door de naambordjes in te leveren voordat de reflectie begint.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="bron">
+  <span><b>Bron:</b> Simulatiespel veranderrollen – docenteninstructie (Brightspace, Praktijkopdracht 5, 2026 P1N).</span>
+  <span><b>Literatuur in de syllabus:</b> Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <i>MIS Quarterly, 13</i>(3), 319–340. · Venkatesh, V., Morris, M. G., Davis, G. B., &amp; Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. <i>MIS Quarterly, 27</i>(3), 425–478. · Markus, M. L. (1983). Power, politics, and MIS implementation. <i>Communications of the ACM, 26</i>(6), 430–444.</span>
+</footer>
+
+</main>
+<div class="foot"><span>Simulatiespel veranderrollen · casus SoundWave BV</span><span class="sp"></span><span>Week 13 · projectdag 2 · blok 1</span></div>
+<script>
+const SETS=[["S", 10], ["M", 15], ["L", 20], ["XL", 26], ["Alles", 30]];
+const inp=document.getElementById('aantal'), uit=document.getElementById('uitkomst'), adv=document.getElementById('advies');
+function reken(){
+  const n=parseInt(inp.value,10);
+  if(!(n>0)){uit.innerHTML='';adv.textContent='';return}
+  let keuze=null; for(const [s,k] of SETS){ if(k<=n-2) keuze=[s,k]; }
+  if(!keuze){uit.innerHTML='';adv.textContent='Te weinig voor set S: die vraagt 10 spelers en 2 adviseurs (12 studenten).';return}
+  const [s,k]=keuze, obs=n-2-k;
+  const vtn={S:3,M:5,L:6,XL:8,Alles:9}[s];
+  uit.innerHTML=`<div><b>${s}</b><span>set</span></div><div><b>${vtn}</b><span>veranderteam</span></div><div><b>${k-vtn}</b><span>doelgroep</span></div><div><b>2</b><span>adviesteam</span></div><div><b>${obs}</b><span>observatoren</span></div>`;
+  adv.innerHTML=`<a href="pdf/Spelkaarten_SoundWave_set-${s}.pdf" download>Download de kaarten van set ${s}</a>`+((obs<1||obs>4)?' · De spelinstructie gaat uit van één tot vier observatoren.':'');
+}
+inp.addEventListener('input',reken); reken();
+</script>
+</body>
+</html>

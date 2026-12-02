@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bord · simulatiespel SoundWave</title>
+<style>
+:root{
+  /* HAN-huisstijl: één schreeuwende kleur op zwart-wit */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0; --panel2:#E6E6E3;
+  --mens2:#FFE875;
+  /* kaartkleuren uit de docenteninstructie: groen, grijs, blauw, geel */
+  --vt:#8FDAAB; --dg:#D9D9D5; --at:#A8D0FF; --ob:#FFE875;
+  /* houdingen */
+  --rood:#D7261E; --oranje:#F08A00; --groen:#23945A;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;display:grid;gap:44px;padding:32px 16px 64px}
+h1,h2,h3{text-wrap:balance;margin:0;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(32px,6vw,56px);line-height:.96;letter-spacing:-.035em;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.05;letter-spacing:-.025em;font-weight:800;
+  display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:var(--bw) solid var(--ink)}
+h2::before{content:"";flex:none;width:16px;height:16px;background:var(--han)}
+h3{font-size:18px;line-height:1.2;font-weight:800;margin-top:4px}
+p{margin:0;max-width:68ch}
+b,strong{font-weight:700}
+section{display:grid;gap:18px}
+
+/* ---------- logobalk en navigatie ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 908px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px;font:700 12px/1.3 var(--fm);letter-spacing:.06em}
+.logo{flex:none;display:block;height:26px;width:auto}
+.who{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.sitenav{background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
+.sitenav .rij{max-width:940px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.sitenav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sitenav .groep{font:700 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--grey2);margin-right:4px}
+.sitenav a{display:inline-block;padding:7px 10px;font:700 12.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent}
+.sitenav a:hover{border-color:var(--ink)}
+.sitenav a:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.sitenav a[aria-current=page]{background:var(--han);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- kop ---------- */
+header.kop{background:var(--han);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  padding:28px clamp(18px,4vw,40px) 30px;display:grid;gap:16px}
+.eyebrow{justify-self:start;background:var(--ink);color:var(--paper);padding:6px 12px 5px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+header.kop .eyebrow{background:var(--paper);color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid currentColor;padding:7px 12px;font:700 13px/1.15 var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.lede{font-size:19px;line-height:1.45;font-weight:600;max-width:64ch}
+header.kop .callout{color:var(--ink)}
+
+/* ---------- blokken ---------- */
+.callout{background:var(--mens2);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.callout>strong{justify-self:start;background:var(--ink);color:var(--paper);padding:5px 11px 4px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.callout.han{background:var(--han);color:var(--paper)}
+.callout.han>strong{background:var(--paper);color:var(--han)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.box{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.box h3{margin:0}
+.box.vt{border-top:12px solid var(--vt)} .box.dg{border-top:12px solid var(--dg)}
+.box.at{border-top:12px solid var(--at)} .box.ob{border-top:12px solid var(--ob)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+li{max-width:66ch}
+main ul:not(.check):not(.plain){list-style:none;padding-left:24px}
+main ul:not(.check):not(.plain)>li{position:relative}
+main ul:not(.check):not(.plain)>li::before{content:"";position:absolute;left:-22px;top:.5em;width:10px;height:10px;background:var(--han)}
+ol li::marker{font:800 14px var(--fm);color:var(--han)}
+.check{list-style:none;padding-left:26px}
+.check li{position:relative}
+.check li::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border:2.5px solid var(--ink);background:var(--paper)}
+.plain{list-style:none;padding:0}
+.muted{color:var(--grey)}
+.small{font-size:14.5px}
+.note{background:var(--paper);border:var(--bw) solid var(--ink);border-top:9px solid var(--han);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.emo{font-style:normal}
+
+/* ---------- tabellen ---------- */
+.tablewrap{overflow-x:auto;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.tablewrap:focus-visible{outline:3px solid var(--han);outline-offset:3px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:2px solid var(--ink)}
+thead th{font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-top:0}
+tbody th{font-weight:700}
+td.t{font:800 14px/1.4 var(--fm);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--han)}
+tr.accent td,tr.accent th{background:var(--han2)}
+
+/* ---------- houdingsbolletjes ---------- */
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-.05em;margin:0 .15em}
+.dot.rood{background:var(--rood)} .dot.oranje{background:var(--oranje)} .dot.groen{background:var(--groen)}
+
+/* ---------- tijdbalk (proportioneel) ---------- */
+.tl{display:flex;border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
+.tl>div{flex:var(--m) 1 0;min-width:74px;padding:10px 10px 12px;border-right:2px solid var(--ink);display:grid;align-content:space-between;gap:8px}
+.tl>div:last-child{border-right:0}
+.tl b{font-size:14px;line-height:1.15;hyphens:auto}
+.tl .min{font:800 13px/1 var(--fm);color:var(--han)}
+.tl .hl{background:var(--han);color:var(--paper)} .tl .hl .min{color:var(--paper)}
+.tl .meet{background:var(--han2)}
+@media (max-width:700px){.tl{flex-direction:column}.tl>div{border-right:0;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}.tl>div:last-child{border-bottom:0}}
+
+/* ---------- knoppen ---------- */
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+.knoppen{display:flex;gap:8px}
+.knop{font:700 13px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink);
+  border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.knop:hover{background:var(--han2)}
+.knop:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.knop.zwart{background:var(--ink);color:var(--paper)} .knop.zwart:hover{background:var(--han)}
+.knop[aria-pressed=true]{background:var(--han);color:var(--paper)}
+a{color:inherit;text-decoration-color:var(--han);text-decoration-thickness:2px;text-underline-offset:3px}
+footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--ink);padding-top:16px;display:grid;gap:6px}
+@media (max-width:640px){.topbar .who{display:none}.pdfknop{padding:8px 9px;letter-spacing:.04em}}
+@media (max-width:440px){.pdfknop .lbl{display:none}.pdfknop svg{width:16px;height:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  .sitenav,.pdfknop,.knoppen,.noprint{display:none!important}
+  body{background:#fff;font-size:13.5px}
+  .wrap{display:block;padding:12px 0 0;max-width:none}
+  .wrap>section,.wrap>header{margin-top:24px}
+  .wrap>header:first-child{margin-top:0}
+  section>*+*{margin-top:12px}
+  header.kop,.box,.tablewrap,.callout,.note,.tl,.stat{box-shadow:none!important}
+  .box,.note,.callout,tr,h3,.tl,.stat,figure{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  th,td{padding:8px 10px}
+  .topbar{padding-left:16px}
+  .lede{font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.wrap{max-width:1180px;gap:28px}
+.bordkop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.bordkop h1{font-size:clamp(28px,4vw,44px)}
+.setkeuze{display:flex;flex-wrap:wrap;gap:8px}
+.norm{font:700 15px/1.3 var(--fm)}
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px}
+.fasen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fasen button{font:700 14px/1.2 var(--f);text-align:left;background:var(--paper);border:var(--bw) solid var(--ink);padding:10px;cursor:pointer;display:grid;gap:4px}
+.fasen button span{font:800 13px/1 var(--fm);color:var(--han)}
+.fasen button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.fasen button[aria-pressed=true] span{color:var(--paper)}
+.fasen button:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.klok{background:var(--ink);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);display:grid;gap:10px;padding:16px;align-content:center;justify-items:center}
+.klok .fase{font:700 13px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.klok .tijd{font:800 clamp(64px,9vw,110px)/1 var(--fm);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.klok.af{background:var(--han)}
+.klok .knop{box-shadow:none}
+.metingen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.meting{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 16px;display:grid;gap:12px;align-content:start}
+.meting h3{margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.teller{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:8px}
+.teller .dot{width:22px;height:22px;border-width:2px}
+.teller output{font:800 26px/1 var(--fm);min-width:2ch;text-align:center}
+.teller button{width:38px;height:38px;font:800 20px/1 var(--fm);background:var(--paper);border:var(--bw) solid var(--ink);cursor:pointer}
+.teller button:hover{background:var(--han2)}
+.teller button:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.balk{position:relative;display:flex;height:34px;margin-top:20px;border:var(--bw) solid var(--ink);background:var(--wash)}
+.balk>i{display:block;height:100%}
+.balk .r{background:var(--rood)} .balk .o{background:var(--oranje)} .balk .g{background:var(--groen)}
+.balk .lijn{position:absolute;top:-8px;bottom:-8px;width:0;border-left:4px solid var(--ink)}
+.balk .lijn::after{content:"70%";position:absolute;top:-18px;left:-14px;font:800 11px/1 var(--fm)}
+.uitslag{font:700 15px/1.35 var(--fm)}
+.uitslag.ok{color:var(--groen)} .uitslag.fout{color:var(--han)}
+.tip{font-size:14px;background:var(--han2);border:2px solid var(--ink);padding:8px 10px}
+@media (max-width:900px){.timer,.metingen{grid-template-columns:1fr}.fasen{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.klok.af{animation:knipper 1s steps(2) 3}}
+@keyframes knipper{50%{background:var(--ink)}}
+</style>
+</head>
+<body class="">
+<div class="topbar"><svg class="logo" viewBox="0 0 82 34" role="img" aria-label="Logo HAN"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><span class="knoppen"></span></div>
+<nav class="sitenav" aria-label="Simulatiespel"><div class="rij"><div style="display:flex;align-items:center;gap:6px"><ul><li><a href="index.html">Start</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-docent">Docent</span><ul aria-labelledby="nav-docent"><li><a href="docent.html">Docentinstructie</a></li><li><a href="kaarten.html">Spelkaarten</a></li><li><a href="bord.html" aria-current="page">Bord</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-student">Student</span><ul aria-labelledby="nav-student"><li><a href="student.html">Spelinstructie</a></li><li><a href="werkblad.html">Werkblad</a></li></ul></div></div></nav>
+<main class="wrap">
+
+<div class="bordkop">
+  <h1>Bord · draagvlak</h1>
+  <div style="display:grid;gap:8px;justify-items:end">
+    <div class="setkeuze" role="group" aria-label="Set"><button type="button" class="knop" data-set="S" aria-pressed="false">S</button><button type="button" class="knop" data-set="M" aria-pressed="false">M</button><button type="button" class="knop" data-set="L" aria-pressed="false">L</button><button type="button" class="knop" data-set="XL" aria-pressed="false">XL</button><button type="button" class="knop" data-set="Alles" aria-pressed="false">Alles</button></div>
+    <span class="norm" id="norm" aria-live="polite"></span>
+  </div>
+</div>
+
+<section aria-label="Timer">
+  <div class="timer">
+    <div class="fasen"><button type="button" data-min="8" aria-pressed="false">Voorbereiding<span>8 min</span></button><button type="button" data-min="8" aria-pressed="false">Ronde 1: startbijeenkomst<span>8 min</span></button><button type="button" data-min="2" aria-pressed="false">Tussenmeting<span>2 min</span></button><button type="button" data-min="15" aria-pressed="false">Ronde 2: beïnvloeding<span>15 min</span></button><button type="button" data-min="3" aria-pressed="false">Gebeurtenis<span>3 min</span></button><button type="button" data-min="10" aria-pressed="false">Ronde 3: slotbijeenkomst<span>10 min</span></button><button type="button" data-min="2" aria-pressed="false">Eindmeting<span>2 min</span></button><button type="button" data-min="7" aria-pressed="false">Ronde 4: opstelling<span>7 min</span></button></div>
+    <div class="klok" id="klok">
+      <span class="fase" id="fasenaam">Kies een fase</span>
+      <span class="tijd" id="tijd" role="timer" aria-live="off">0:00</span>
+      <div style="display:flex;gap:8px"><button type="button" class="knop" id="startknop">Start</button><button type="button" class="knop" id="resetknop">Opnieuw</button></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Metingen">
+  <div class="metingen">
+    <div class="meting" id="m-start"><h3>Start (kaarten)<span class="small muted" id="som-start"></span></h3><div class="teller"><span class="dot rood" aria-hidden="true"></span><span>rood</span><button type="button" data-m="start" data-i="0" data-d="-1" aria-label="Start (kaarten): één rood minder">−</button><output id="start-0" aria-label="Start (kaarten) rood">0</output><button type="button" data-m="start" data-i="0" data-d="1" aria-label="Start (kaarten): één rood meer">+</button></div><div class="teller"><span class="dot oranje" aria-hidden="true"></span><span>oranje</span><button type="button" data-m="start" data-i="1" data-d="-1" aria-label="Start (kaarten): één oranje minder">−</button><output id="start-1" aria-label="Start (kaarten) oranje">0</output><button type="button" data-m="start" data-i="1" data-d="1" aria-label="Start (kaarten): één oranje meer">+</button></div><div class="teller"><span class="dot groen" aria-hidden="true"></span><span>groen</span><button type="button" data-m="start" data-i="2" data-d="-1" aria-label="Start (kaarten): één groen minder">−</button><output id="start-2" aria-label="Start (kaarten) groen">0</output><button type="button" data-m="start" data-i="2" data-d="1" aria-label="Start (kaarten): één groen meer">+</button></div><div class="balk" aria-hidden="true"><i class="r"></i><i class="o"></i><i class="g"></i><span class="lijn" style="left:70%"></span></div><p class="uitslag" id="uit-start" aria-live="polite"></p></div>
+    <div class="meting" id="m-tussen"><h3>Tussenmeting<span class="small muted" id="som-tussen"></span></h3><div class="teller"><span class="dot rood" aria-hidden="true"></span><span>rood</span><button type="button" data-m="tussen" data-i="0" data-d="-1" aria-label="Tussenmeting: één rood minder">−</button><output id="tussen-0" aria-label="Tussenmeting rood">0</output><button type="button" data-m="tussen" data-i="0" data-d="1" aria-label="Tussenmeting: één rood meer">+</button></div><div class="teller"><span class="dot oranje" aria-hidden="true"></span><span>oranje</span><button type="button" data-m="tussen" data-i="1" data-d="-1" aria-label="Tussenmeting: één oranje minder">−</button><output id="tussen-1" aria-label="Tussenmeting oranje">0</output><button type="button" data-m="tussen" data-i="1" data-d="1" aria-label="Tussenmeting: één oranje meer">+</button></div><div class="teller"><span class="dot groen" aria-hidden="true"></span><span>groen</span><button type="button" data-m="tussen" data-i="2" data-d="-1" aria-label="Tussenmeting: één groen minder">−</button><output id="tussen-2" aria-label="Tussenmeting groen">0</output><button type="button" data-m="tussen" data-i="2" data-d="1" aria-label="Tussenmeting: één groen meer">+</button></div><div class="balk" aria-hidden="true"><i class="r"></i><i class="o"></i><i class="g"></i><span class="lijn" style="left:70%"></span></div><p class="uitslag" id="uit-tussen" aria-live="polite"></p><p class="tip"><b>Gebeurteniskaart:</b> veel <span class="dot groen" aria-hidden="true"></span>groen → kaart 2 (gerucht); veel <span class="dot rood" aria-hidden="true"></span>rood → kaart 1 (resultaat); daartussen → kaart 3 (klant).</p></div>
+    <div class="meting" id="m-eind"><h3>Eindmeting<span class="small muted" id="som-eind"></span></h3><div class="teller"><span class="dot rood" aria-hidden="true"></span><span>rood</span><button type="button" data-m="eind" data-i="0" data-d="-1" aria-label="Eindmeting: één rood minder">−</button><output id="eind-0" aria-label="Eindmeting rood">0</output><button type="button" data-m="eind" data-i="0" data-d="1" aria-label="Eindmeting: één rood meer">+</button></div><div class="teller"><span class="dot oranje" aria-hidden="true"></span><span>oranje</span><button type="button" data-m="eind" data-i="1" data-d="-1" aria-label="Eindmeting: één oranje minder">−</button><output id="eind-1" aria-label="Eindmeting oranje">0</output><button type="button" data-m="eind" data-i="1" data-d="1" aria-label="Eindmeting: één oranje meer">+</button></div><div class="teller"><span class="dot groen" aria-hidden="true"></span><span>groen</span><button type="button" data-m="eind" data-i="2" data-d="-1" aria-label="Eindmeting: één groen minder">−</button><output id="eind-2" aria-label="Eindmeting groen">0</output><button type="button" data-m="eind" data-i="2" data-d="1" aria-label="Eindmeting: één groen meer">+</button></div><div class="balk" aria-hidden="true"><i class="r"></i><i class="o"></i><i class="g"></i><span class="lijn" style="left:70%"></span></div><p class="uitslag" id="uit-eind" aria-live="polite"></p></div>
+  </div>
+  <p class="small muted">Alleen de doelgroep telt mee voor het draagvlak. De startverdeling volgt uit de rolkaarten van de gekozen set. <button type="button" class="knop" id="wismeting" style="margin-left:6px">Metingen leegmaken</button></p>
+</section>
+
+</main>
+<div class="foot"><span>Simulatiespel veranderrollen · casus SoundWave BV</span><span class="sp"></span><span>Week 13 · projectdag 2 · blok 1</span></div>
+<script>
+const SETS={"S": {"n": 7, "start": [4, 2, 1]}, "M": {"n": 10, "start": [5, 3, 2]}, "L": {"n": 14, "start": [6, 5, 3]}, "XL": {"n": 18, "start": [9, 5, 4]}, "Alles": {"n": 21, "start": [9, 7, 5]}}, SLEUTEL='soundwave-bord';
+let st={set:'XL',m:{tussen:[0,0,0],eind:[0,0,0]}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(SLEUTEL)||'{}'))}catch(e){}
+const bewaar=()=>localStorage.setItem(SLEUTEL,JSON.stringify(st));
+const $=id=>document.getElementById(id);
+function teken(){
+  const s=SETS[st.set], n=s.n, nodig=Math.ceil(n*0.7-1e-9);
+  document.querySelectorAll('.setkeuze .knop').forEach(k=>k.setAttribute('aria-pressed',k.dataset.set===st.set));
+  $('norm').textContent='Set '+st.set+' · doelgroep '+n+' · 70% = '+nodig+' groen';
+  const data={start:s.start,tussen:st.m.tussen,eind:st.m.eind};
+  for(const [k,v] of Object.entries(data)){
+    v.forEach((x,i)=>$(k+'-'+i).textContent=x);
+    const som=v[0]+v[1]+v[2], el=$('m-'+k);
+    const b=el.querySelectorAll('.balk i'); v.forEach((x,i)=>b[i].style.width=(n?100*x/n:0)+'%');
+    $('som-'+k).textContent=som+' / '+n;
+    const u=$('uit-'+k);
+    if(som===0){u.textContent='';u.className='uitslag';continue}
+    const pct=Math.round(100*v[2]/n);
+    u.textContent=(som!==n?'Telt '+som+' van '+n+'. ':'')+'Groen: '+v[2]+' ('+pct+'%) · '+(v[2]>=nodig?'70% gehaald':'nog '+(nodig-v[2])+' groen nodig');
+    u.className='uitslag '+(v[2]>=nodig?'ok':'fout');
+  }
+}
+document.querySelectorAll('.setkeuze .knop').forEach(k=>k.addEventListener('click',()=>{st.set=k.dataset.set;bewaar();teken()}));
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{
+  const m=b.dataset.m; if(m==='start') return;
+  const v=st.m[m], i=+b.dataset.i, n=SETS[st.set].n;
+  const nieuw=v[i]+(+b.dataset.d); if(nieuw<0) return;
+  if(+b.dataset.d>0 && v[0]+v[1]+v[2]>=n) return;
+  v[i]=nieuw; bewaar(); teken();
+}));
+document.querySelectorAll('#m-start button').forEach(b=>b.hidden=true);
+$('wismeting').addEventListener('click',()=>{st.m={tussen:[0,0,0],eind:[0,0,0]};bewaar();teken()});
+// timer
+let rest=0, eind=0, loopt=false, tik=null, gekozen=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function toon(){ $('tijd').textContent=fmt(Math.max(0,Math.ceil(rest))); }
+function stap(){ rest=(eind-Date.now())/1000; if(rest<=0){rest=0;stop();$('klok').classList.add('af');} toon(); }
+function stop(){ loopt=false; clearInterval(tik); $('startknop').textContent='Start'; }
+document.querySelectorAll('.fasen button').forEach(b=>b.addEventListener('click',()=>{
+  stop(); gekozen=b; document.querySelectorAll('.fasen button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  rest=60*(+b.dataset.min); $('fasenaam').textContent=b.firstChild.textContent; $('klok').classList.remove('af'); toon();
+}));
+$('startknop').addEventListener('click',()=>{
+  if(!gekozen) return;
+  if(loopt){stop();return}
+  if(rest<=0) return;
+  eind=Date.now()+rest*1000; loopt=true; $('startknop').textContent='Pauze'; tik=setInterval(stap,250);
+});
+$('resetknop').addEventListener('click',()=>{ if(gekozen) gekozen.click(); });
+teken();
+</script>
+</body>
+</html>

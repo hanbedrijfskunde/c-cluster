@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkblad simulatiespel veranderrollen · SoundWave</title>
+<style>
+:root{
+  /* HAN-huisstijl: één schreeuwende kleur op zwart-wit */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0; --panel2:#E6E6E3;
+  --mens2:#FFE875;
+  /* kaartkleuren uit de docenteninstructie: groen, grijs, blauw, geel */
+  --vt:#8FDAAB; --dg:#D9D9D5; --at:#A8D0FF; --ob:#FFE875;
+  /* houdingen */
+  --rood:#D7261E; --oranje:#F08A00; --groen:#23945A;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;display:grid;gap:44px;padding:32px 16px 64px}
+h1,h2,h3{text-wrap:balance;margin:0;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(32px,6vw,56px);line-height:.96;letter-spacing:-.035em;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.05;letter-spacing:-.025em;font-weight:800;
+  display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:var(--bw) solid var(--ink)}
+h2::before{content:"";flex:none;width:16px;height:16px;background:var(--han)}
+h3{font-size:18px;line-height:1.2;font-weight:800;margin-top:4px}
+p{margin:0;max-width:68ch}
+b,strong{font-weight:700}
+section{display:grid;gap:18px}
+
+/* ---------- logobalk en navigatie ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 908px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px;font:700 12px/1.3 var(--fm);letter-spacing:.06em}
+.logo{flex:none;display:block;height:26px;width:auto}
+.who{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.sitenav{background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
+.sitenav .rij{max-width:940px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.sitenav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sitenav .groep{font:700 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--grey2);margin-right:4px}
+.sitenav a{display:inline-block;padding:7px 10px;font:700 12.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent}
+.sitenav a:hover{border-color:var(--ink)}
+.sitenav a:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.sitenav a[aria-current=page]{background:var(--han);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- kop ---------- */
+header.kop{background:var(--han);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  padding:28px clamp(18px,4vw,40px) 30px;display:grid;gap:16px}
+.eyebrow{justify-self:start;background:var(--ink);color:var(--paper);padding:6px 12px 5px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+header.kop .eyebrow{background:var(--paper);color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid currentColor;padding:7px 12px;font:700 13px/1.15 var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.lede{font-size:19px;line-height:1.45;font-weight:600;max-width:64ch}
+header.kop .callout{color:var(--ink)}
+
+/* ---------- blokken ---------- */
+.callout{background:var(--mens2);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.callout>strong{justify-self:start;background:var(--ink);color:var(--paper);padding:5px 11px 4px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.callout.han{background:var(--han);color:var(--paper)}
+.callout.han>strong{background:var(--paper);color:var(--han)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.box{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.box h3{margin:0}
+.box.vt{border-top:12px solid var(--vt)} .box.dg{border-top:12px solid var(--dg)}
+.box.at{border-top:12px solid var(--at)} .box.ob{border-top:12px solid var(--ob)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+li{max-width:66ch}
+main ul:not(.check):not(.plain){list-style:none;padding-left:24px}
+main ul:not(.check):not(.plain)>li{position:relative}
+main ul:not(.check):not(.plain)>li::before{content:"";position:absolute;left:-22px;top:.5em;width:10px;height:10px;background:var(--han)}
+ol li::marker{font:800 14px var(--fm);color:var(--han)}
+.check{list-style:none;padding-left:26px}
+.check li{position:relative}
+.check li::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border:2.5px solid var(--ink);background:var(--paper)}
+.plain{list-style:none;padding:0}
+.muted{color:var(--grey)}
+.small{font-size:14.5px}
+.note{background:var(--paper);border:var(--bw) solid var(--ink);border-top:9px solid var(--han);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.emo{font-style:normal}
+
+/* ---------- tabellen ---------- */
+.tablewrap{overflow-x:auto;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.tablewrap:focus-visible{outline:3px solid var(--han);outline-offset:3px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:2px solid var(--ink)}
+thead th{font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-top:0}
+tbody th{font-weight:700}
+td.t{font:800 14px/1.4 var(--fm);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--han)}
+tr.accent td,tr.accent th{background:var(--han2)}
+
+/* ---------- houdingsbolletjes ---------- */
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-.05em;margin:0 .15em}
+.dot.rood{background:var(--rood)} .dot.oranje{background:var(--oranje)} .dot.groen{background:var(--groen)}
+
+/* ---------- tijdbalk (proportioneel) ---------- */
+.tl{display:flex;border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
+.tl>div{flex:var(--m) 1 0;min-width:74px;padding:10px 10px 12px;border-right:2px solid var(--ink);display:grid;align-content:space-between;gap:8px}
+.tl>div:last-child{border-right:0}
+.tl b{font-size:14px;line-height:1.15;hyphens:auto}
+.tl .min{font:800 13px/1 var(--fm);color:var(--han)}
+.tl .hl{background:var(--han);color:var(--paper)} .tl .hl .min{color:var(--paper)}
+.tl .meet{background:var(--han2)}
+@media (max-width:700px){.tl{flex-direction:column}.tl>div{border-right:0;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}.tl>div:last-child{border-bottom:0}}
+
+/* ---------- knoppen ---------- */
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+.knoppen{display:flex;gap:8px}
+.knop{font:700 13px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink);
+  border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.knop:hover{background:var(--han2)}
+.knop:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.knop.zwart{background:var(--ink);color:var(--paper)} .knop.zwart:hover{background:var(--han)}
+.knop[aria-pressed=true]{background:var(--han);color:var(--paper)}
+a{color:inherit;text-decoration-color:var(--han);text-decoration-thickness:2px;text-underline-offset:3px}
+footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--ink);padding-top:16px;display:grid;gap:6px}
+@media (max-width:640px){.topbar .who{display:none}.pdfknop{padding:8px 9px;letter-spacing:.04em}}
+@media (max-width:440px){.pdfknop .lbl{display:none}.pdfknop svg{width:16px;height:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  .sitenav,.pdfknop,.knoppen,.noprint{display:none!important}
+  body{background:#fff;font-size:13.5px}
+  .wrap{display:block;padding:12px 0 0;max-width:none}
+  .wrap>section,.wrap>header{margin-top:24px}
+  .wrap>header:first-child{margin-top:0}
+  section>*+*{margin-top:12px}
+  header.kop,.box,.tablewrap,.callout,.note,.tl,.stat{box-shadow:none!important}
+  .box,.note,.callout,tr,h3,.tl,.stat,figure{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  th,td{padding:8px 10px}
+  .topbar{padding-left:16px}
+  .lede{font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.invul td{height:58px;background:#fff;cursor:text}
+.invul td:focus{outline:3px solid var(--han);outline-offset:-3px;background:var(--han2)}
+.invul td:empty::after{content:"";}
+.invul th[scope=row]{white-space:nowrap;background:var(--wash)}
+.groepnaam{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:700 13px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.groepnaam span[contenteditable]{min-width:280px;border-bottom:var(--bw) solid var(--ink);padding:6px 4px;font:700 18px/1.2 var(--f);text-transform:none;letter-spacing:0}
+.groepnaam span[contenteditable]:focus{outline:3px solid var(--han);outline-offset:2px}
+.opslag{font-size:13.5px;color:var(--grey)}
+.vragen{counter-reset:v;list-style:none;padding:0;display:grid;gap:10px}
+.vragen li{counter-increment:v;max-width:none;background:var(--paper);border:2px solid var(--ink);padding:10px 12px 10px 50px;position:relative}
+.vragen li::before{content:counter(v);position:absolute;left:0;top:0;bottom:0;width:38px;display:grid;place-content:center;background:var(--han);color:var(--paper);font:800 15px/1 var(--fm)}
+@media print{
+  .invul td{height:12mm}
+  .opslag{display:none}
+  .tablewrap,.vragen,.wrap>section{break-inside:avoid}
+}
+</style>
+</head>
+<body class="">
+<div class="topbar"><svg class="logo" viewBox="0 0 82 34" role="img" aria-label="Logo HAN"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><span class="knoppen"><a class="pdfknop" href="pdf/Werkblad_SoundWave.pdf" download ><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg><span class="lbl">Leeg werkblad</span></a><button type="button" class="pdfknop" id="print" title="Opent het afdrukvenster; kies daar Opslaan als PDF"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6V1h8v5M4 12H2V6h12v6h-2M4 9h8v6H4z"/></svg><span class="lbl">Opslaan als pdf</span></button></span></div>
+<nav class="sitenav" aria-label="Simulatiespel"><div class="rij"><div style="display:flex;align-items:center;gap:6px"><ul><li><a href="index.html">Start</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-docent">Docent</span><ul aria-labelledby="nav-docent"><li><a href="docent.html">Docentinstructie</a></li><li><a href="kaarten.html">Spelkaarten</a></li><li><a href="bord.html">Bord</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-student">Student</span><ul aria-labelledby="nav-student"><li><a href="student.html">Spelinstructie</a></li><li><a href="werkblad.html" aria-current="page">Werkblad</a></li></ul></div></div></nav>
+<main class="wrap">
+
+<header class="kop">
+  <div class="eyebrow">Werkblad · per projectgroep</div>
+  <h1>Van simulatie naar je eigen implementatieplan</h1>
+  <div class="meta"><span class="chip">Transfer · 45 min</span><span class="chip">Eén werkblad per projectgroep</span></div>
+  <p class="lede">De uitkomst verwerk je in de communicatieparagraaf van je implementatieplan.</p>
+  <p class="groepnaam">Projectgroep <span contenteditable="plaintext-only" data-k="groep" aria-label="Naam projectgroep"></span></p>
+</header>
+
+<section class="noprint">
+  <p class="opslag">Je kunt op het scherm typen in de vakken. Wat je typt, blijft bewaard in deze browser. Klaar? Kies <b>Opslaan als pdf</b> rechtsboven. <button type="button" class="knop" id="wis" style="margin-left:6px">Werkblad leegmaken</button></p>
+</section>
+
+<section>
+  <h2>Onze drie lessen uit de simulatie</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Drie lessen"><table class="invul"><thead><tr><th>Les</th><th>Wat betekent dit voor ons implementatieplan?</th></tr></thead><tbody><tr><th scope="row">1</th><td contenteditable="plaintext-only" data-k="les-0-1" aria-label="1: Wat betekent dit voor ons implementatieplan?"></td></tr><tr><th scope="row">2</th><td contenteditable="plaintext-only" data-k="les-1-1" aria-label="2: Wat betekent dit voor ons implementatieplan?"></td></tr><tr><th scope="row">3</th><td contenteditable="plaintext-only" data-k="les-2-1" aria-label="3: Wat betekent dit voor ons implementatieplan?"></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Stap 1: veranderrollen bij onze opdrachtgever (10 min)</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Veranderrollen"><table class="invul"><thead><tr><th>Rol</th><th>Wie is dat bij onze opdrachtgever?</th><th>Zeker of aanname?</th><th>Wat als deze rol leeg of onzichtbaar is?</th></tr></thead><tbody><tr><th scope="row">🎯 Sponsor</th><td contenteditable="plaintext-only" data-k="rol-0-1" aria-label="🎯 Sponsor: Wie is dat bij onze opdrachtgever?"></td><td contenteditable="plaintext-only" data-k="rol-0-2" aria-label="🎯 Sponsor: Zeker of aanname?"></td><td contenteditable="plaintext-only" data-k="rol-0-3" aria-label="🎯 Sponsor: Wat als deze rol leeg of onzichtbaar is?"></td></tr><tr><th scope="row">🌟 Champion</th><td contenteditable="plaintext-only" data-k="rol-1-1" aria-label="🌟 Champion: Wie is dat bij onze opdrachtgever?"></td><td contenteditable="plaintext-only" data-k="rol-1-2" aria-label="🌟 Champion: Zeker of aanname?"></td><td contenteditable="plaintext-only" data-k="rol-1-3" aria-label="🌟 Champion: Wat als deze rol leeg of onzichtbaar is?"></td></tr><tr><th scope="row">🧭 Regisseur</th><td contenteditable="plaintext-only" data-k="rol-2-1" aria-label="🧭 Regisseur: Wie is dat bij onze opdrachtgever?"></td><td contenteditable="plaintext-only" data-k="rol-2-2" aria-label="🧭 Regisseur: Zeker of aanname?"></td><td contenteditable="plaintext-only" data-k="rol-2-3" aria-label="🧭 Regisseur: Wat als deze rol leeg of onzichtbaar is?"></td></tr><tr><th scope="row">🚀 Trekker</th><td contenteditable="plaintext-only" data-k="rol-3-1" aria-label="🚀 Trekker: Wie is dat bij onze opdrachtgever?"></td><td contenteditable="plaintext-only" data-k="rol-3-2" aria-label="🚀 Trekker: Zeker of aanname?"></td><td contenteditable="plaintext-only" data-k="rol-3-3" aria-label="🚀 Trekker: Wat als deze rol leeg of onzichtbaar is?"></td></tr><tr><th scope="row">🔧 Change agent(s)</th><td contenteditable="plaintext-only" data-k="rol-4-1" aria-label="🔧 Change agent(s): Wie is dat bij onze opdrachtgever?"></td><td contenteditable="plaintext-only" data-k="rol-4-2" aria-label="🔧 Change agent(s): Zeker of aanname?"></td><td contenteditable="plaintext-only" data-k="rol-4-3" aria-label="🔧 Change agent(s): Wat als deze rol leeg of onzichtbaar is?"></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Stap 2: de doelgroep (10 min)</h2>
+  <p>Zet de betrokkenen eerst op een A3 met de assen houding (tegen → voor) en invloed (weinig → veel), net als in ronde 4 (<a href="pdf/Poster_houding-invloed_A3.pdf" download>poster A3</a>). Vul daarna de tabel in.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Doelgroep"><table class="invul"><thead><tr><th>Betrokkene</th><th>Houding</th><th>Feit of aanname?</th><th>Invloed</th><th>Wat zit erachter?*</th><th>Wat heeft diegene nodig?</th></tr></thead><tbody><tr><td contenteditable="plaintext-only" data-k="dg-0-0" aria-label="Betrokkene, rij 1"></td><td contenteditable="plaintext-only" data-k="dg-0-1" aria-label="Houding, rij 1"></td><td contenteditable="plaintext-only" data-k="dg-0-2" aria-label="Feit of aanname?, rij 1"></td><td contenteditable="plaintext-only" data-k="dg-0-3" aria-label="Invloed, rij 1"></td><td contenteditable="plaintext-only" data-k="dg-0-4" aria-label="Wat zit erachter?*, rij 1"></td><td contenteditable="plaintext-only" data-k="dg-0-5" aria-label="Wat heeft diegene nodig?, rij 1"></td></tr><tr><td contenteditable="plaintext-only" data-k="dg-1-0" aria-label="Betrokkene, rij 2"></td><td contenteditable="plaintext-only" data-k="dg-1-1" aria-label="Houding, rij 2"></td><td contenteditable="plaintext-only" data-k="dg-1-2" aria-label="Feit of aanname?, rij 2"></td><td contenteditable="plaintext-only" data-k="dg-1-3" aria-label="Invloed, rij 2"></td><td contenteditable="plaintext-only" data-k="dg-1-4" aria-label="Wat zit erachter?*, rij 2"></td><td contenteditable="plaintext-only" data-k="dg-1-5" aria-label="Wat heeft diegene nodig?, rij 2"></td></tr><tr><td contenteditable="plaintext-only" data-k="dg-2-0" aria-label="Betrokkene, rij 3"></td><td contenteditable="plaintext-only" data-k="dg-2-1" aria-label="Houding, rij 3"></td><td contenteditable="plaintext-only" data-k="dg-2-2" aria-label="Feit of aanname?, rij 3"></td><td contenteditable="plaintext-only" data-k="dg-2-3" aria-label="Invloed, rij 3"></td><td contenteditable="plaintext-only" data-k="dg-2-4" aria-label="Wat zit erachter?*, rij 3"></td><td contenteditable="plaintext-only" data-k="dg-2-5" aria-label="Wat heeft diegene nodig?, rij 3"></td></tr><tr><td contenteditable="plaintext-only" data-k="dg-3-0" aria-label="Betrokkene, rij 4"></td><td contenteditable="plaintext-only" data-k="dg-3-1" aria-label="Houding, rij 4"></td><td contenteditable="plaintext-only" data-k="dg-3-2" aria-label="Feit of aanname?, rij 4"></td><td contenteditable="plaintext-only" data-k="dg-3-3" aria-label="Invloed, rij 4"></td><td contenteditable="plaintext-only" data-k="dg-3-4" aria-label="Wat zit erachter?*, rij 4"></td><td contenteditable="plaintext-only" data-k="dg-3-5" aria-label="Wat heeft diegene nodig?, rij 4"></td></tr><tr><td contenteditable="plaintext-only" data-k="dg-4-0" aria-label="Betrokkene, rij 5"></td><td contenteditable="plaintext-only" data-k="dg-4-1" aria-label="Houding, rij 5"></td><td contenteditable="plaintext-only" data-k="dg-4-2" aria-label="Feit of aanname?, rij 5"></td><td contenteditable="plaintext-only" data-k="dg-4-3" aria-label="Invloed, rij 5"></td><td contenteditable="plaintext-only" data-k="dg-4-4" aria-label="Wat zit erachter?*, rij 5"></td><td contenteditable="plaintext-only" data-k="dg-4-5" aria-label="Wat heeft diegene nodig?, rij 5"></td></tr><tr><td contenteditable="plaintext-only" data-k="dg-5-0" aria-label="Betrokkene, rij 6"></td><td contenteditable="plaintext-only" data-k="dg-5-1" aria-label="Houding, rij 6"></td><td contenteditable="plaintext-only" data-k="dg-5-2" aria-label="Feit of aanname?, rij 6"></td><td contenteditable="plaintext-only" data-k="dg-5-3" aria-label="Invloed, rij 6"></td><td contenteditable="plaintext-only" data-k="dg-5-4" aria-label="Wat zit erachter?*, rij 6"></td><td contenteditable="plaintext-only" data-k="dg-5-5" aria-label="Wat heeft diegene nodig?, rij 6"></td></tr></tbody></table></div>
+  <p class="small">*Nut, gebruiksgemak, sociale invloed, faciliterende condities, of macht en belangen (Davis, Venkatesh, Markus). Is de houding een aanname? Noteer hoe je die controleert bij je opdrachtgever.</p>
+</section>
+
+<section>
+  <h2>Stap 3: communicatiematrix (15 min)</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Communicatiematrix"><table class="invul"><thead><tr><th>Doelgroep</th><th>Boodschap</th><th>Afzender (via wie?)</th><th>Middel</th><th>Moment</th><th>Wat willen we bereiken?</th></tr></thead><tbody><tr><td contenteditable="plaintext-only" data-k="cm-0-0" aria-label="Doelgroep, rij 1"></td><td contenteditable="plaintext-only" data-k="cm-0-1" aria-label="Boodschap, rij 1"></td><td contenteditable="plaintext-only" data-k="cm-0-2" aria-label="Afzender (via wie?), rij 1"></td><td contenteditable="plaintext-only" data-k="cm-0-3" aria-label="Middel, rij 1"></td><td contenteditable="plaintext-only" data-k="cm-0-4" aria-label="Moment, rij 1"></td><td contenteditable="plaintext-only" data-k="cm-0-5" aria-label="Wat willen we bereiken?, rij 1"></td></tr><tr><td contenteditable="plaintext-only" data-k="cm-1-0" aria-label="Doelgroep, rij 2"></td><td contenteditable="plaintext-only" data-k="cm-1-1" aria-label="Boodschap, rij 2"></td><td contenteditable="plaintext-only" data-k="cm-1-2" aria-label="Afzender (via wie?), rij 2"></td><td contenteditable="plaintext-only" data-k="cm-1-3" aria-label="Middel, rij 2"></td><td contenteditable="plaintext-only" data-k="cm-1-4" aria-label="Moment, rij 2"></td><td contenteditable="plaintext-only" data-k="cm-1-5" aria-label="Wat willen we bereiken?, rij 2"></td></tr><tr><td contenteditable="plaintext-only" data-k="cm-2-0" aria-label="Doelgroep, rij 3"></td><td contenteditable="plaintext-only" data-k="cm-2-1" aria-label="Boodschap, rij 3"></td><td contenteditable="plaintext-only" data-k="cm-2-2" aria-label="Afzender (via wie?), rij 3"></td><td contenteditable="plaintext-only" data-k="cm-2-3" aria-label="Middel, rij 3"></td><td contenteditable="plaintext-only" data-k="cm-2-4" aria-label="Moment, rij 3"></td><td contenteditable="plaintext-only" data-k="cm-2-5" aria-label="Wat willen we bereiken?, rij 3"></td></tr><tr><td contenteditable="plaintext-only" data-k="cm-3-0" aria-label="Doelgroep, rij 4"></td><td contenteditable="plaintext-only" data-k="cm-3-1" aria-label="Boodschap, rij 4"></td><td contenteditable="plaintext-only" data-k="cm-3-2" aria-label="Afzender (via wie?), rij 4"></td><td contenteditable="plaintext-only" data-k="cm-3-3" aria-label="Middel, rij 4"></td><td contenteditable="plaintext-only" data-k="cm-3-4" aria-label="Moment, rij 4"></td><td contenteditable="plaintext-only" data-k="cm-3-5" aria-label="Wat willen we bereiken?, rij 4"></td></tr><tr><td contenteditable="plaintext-only" data-k="cm-4-0" aria-label="Doelgroep, rij 5"></td><td contenteditable="plaintext-only" data-k="cm-4-1" aria-label="Boodschap, rij 5"></td><td contenteditable="plaintext-only" data-k="cm-4-2" aria-label="Afzender (via wie?), rij 5"></td><td contenteditable="plaintext-only" data-k="cm-4-3" aria-label="Middel, rij 5"></td><td contenteditable="plaintext-only" data-k="cm-4-4" aria-label="Moment, rij 5"></td><td contenteditable="plaintext-only" data-k="cm-4-5" aria-label="Wat willen we bereiken?, rij 5"></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Stap 4: peercheck (10 min)</h2>
+  <p>Wissel van werkblad met een andere projectgroep en beantwoord samen:</p>
+  <ol class="vragen">
+    <li>Is er een sponsor die zichtbaar is en de verandering uitdraagt? Zo niet: wat doen jullie daaraan?</li>
+    <li>Worden de tegenstanders met veel invloed vroeg en persoonlijk benaderd, en door de juiste afzender?</li>
+    <li>Welke houdingen zijn nog een aanname, en hoe controleren jullie die bij de opdrachtgever?</li>
+  </ol>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Peercheck"><table class="invul"><thead><tr><th>Vraag</th><th>Antwoord van de andere groep</th></tr></thead><tbody><tr><th scope="row">1</th><td contenteditable="plaintext-only" data-k="peer-0-1" aria-label="1: Antwoord van de andere groep"></td></tr><tr><th scope="row">2</th><td contenteditable="plaintext-only" data-k="peer-1-1" aria-label="2: Antwoord van de andere groep"></td></tr><tr><th scope="row">3</th><td contenteditable="plaintext-only" data-k="peer-2-1" aria-label="3: Antwoord van de andere groep"></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Handvaten per rol en houding</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Handvaten per rol en houding">
+    <table><thead><tr><th>Rol of houding</th><th>Heeft vaak nodig</th><th>Valkuil</th><th>Passende interventie</th></tr></thead><tbody>
+      <tr><th scope="row">⛔ Tegenstander</th><td>Gehoord worden, erkenning, invloed op het eigen werk, zekerheid</td><td>In discussie gaan of overtuigen met argumenten</td><td>Erkennen, betrekken</td></tr>
+      <tr><th scope="row">❓ Twijfelaar</th><td>Duidelijkheid, wat betekent het voor mij, voorbeelden, oefenen</td><td>Vaag blijven: „dat komt wel goed”</td><td>Informeren, ondersteunen</td></tr>
+      <tr><th scope="row">🤝 Medestander</th><td>Betrokken blijven, een rol krijgen, eerlijke informatie</td><td>Vergeten, omdat ze toch al voor zijn</td><td>Betrekken, informeren</td></tr>
+      <tr><th scope="row">🔧 Change agent</th><td>Ruimte, erkenning, middelen om anderen te helpen</td><td>Overvragen of niet erkennen</td><td>Erkennen, ondersteunen</td></tr>
+      <tr><th scope="row">Informele leider</th><td>Vroeg betrokken worden</td><td>Pas laat benaderen</td><td>Betrekken, onderhandelen</td></tr>
+      <tr><th scope="row">🎯 Sponsor</th><td>Luisteren en consequent zijn</td><td>Alleen zenden</td><td>Zichtbaar uitdragen</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – studenten, werkblad (Brightspace, Praktijkopdracht 5, 2026 P1N).</span></footer>
+
+</main>
+<div class="foot"><span>Simulatiespel veranderrollen · casus SoundWave BV</span><span class="sp"></span><span>Week 13 · projectdag 2 · blok 1</span></div>
+<script>
+const SLEUTEL='soundwave-werkblad';
+const velden=[...document.querySelectorAll('[data-k]')];
+let opgeslagen={}; try{opgeslagen=JSON.parse(localStorage.getItem(SLEUTEL)||'{}')}catch(e){}
+velden.forEach(v=>{ if(opgeslagen[v.dataset.k]) v.textContent=opgeslagen[v.dataset.k];
+  v.addEventListener('input',()=>{opgeslagen[v.dataset.k]=v.textContent; localStorage.setItem(SLEUTEL,JSON.stringify(opgeslagen))}); });
+document.getElementById('wis').addEventListener('click',()=>{
+  if(!confirm('Alles wat jullie op dit werkblad hebben getypt, wordt gewist. Doorgaan?')) return;
+  localStorage.removeItem(SLEUTEL); opgeslagen={}; velden.forEach(v=>v.textContent='');
+});
+document.getElementById('print').addEventListener('click',()=>{
+  const t=document.title, g=(opgeslagen.groep||'').trim();
+  document.title='Werkblad_SoundWave'+(g?'_'+g.replace(/[^\w-]+/g,'-'):'');
+  addEventListener('afterprint',()=>{document.title=t},{once:true}); print();
+});
+</script>
+</body>
+</html>

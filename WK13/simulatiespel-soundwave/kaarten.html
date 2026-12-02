@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelkaarten SoundWave</title>
+<style>
+:root{
+  /* HAN-huisstijl: één schreeuwende kleur op zwart-wit */
+  --han:#E50056; --han2:#FFE1EC; --ink:#000000; --paper:#FFFFFF;
+  --grey:#454545; --grey2:#767676; --wash:#F2F2F0; --panel2:#E6E6E3;
+  --mens2:#FFE875;
+  /* kaartkleuren uit de docenteninstructie: groen, grijs, blauw, geel */
+  --vt:#8FDAAB; --dg:#D9D9D5; --at:#A8D0FF; --ob:#FFE875;
+  /* houdingen */
+  --rood:#D7261E; --oranje:#F08A00; --groen:#23945A;
+  --bw:3px; --sh:5px 5px 0 var(--ink);
+  --f:"Avenir Next","Avenir","Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --fm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;display:grid;gap:44px;padding:32px 16px 64px}
+h1,h2,h3{text-wrap:balance;margin:0;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(32px,6vw,56px);line-height:.96;letter-spacing:-.035em;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.05;letter-spacing:-.025em;font-weight:800;
+  display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:var(--bw) solid var(--ink)}
+h2::before{content:"";flex:none;width:16px;height:16px;background:var(--han)}
+h3{font-size:18px;line-height:1.2;font-weight:800;margin-top:4px}
+p{margin:0;max-width:68ch}
+b,strong{font-weight:700}
+section{display:grid;gap:18px}
+
+/* ---------- logobalk en navigatie ---------- */
+.topbar,.foot{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 20px 0 max(16px,calc((100% - 908px)/2))}
+.topbar{height:56px;border-bottom:4px solid var(--han)}
+.foot{min-height:52px;font:700 12px/1.3 var(--fm);letter-spacing:.06em}
+.logo{flex:none;display:block;height:26px;width:auto}
+.who{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+.sp{flex:1}
+.sitenav{background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
+.sitenav .rij{max-width:940px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.sitenav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sitenav .groep{font:700 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--grey2);margin-right:4px}
+.sitenav a{display:inline-block;padding:7px 10px;font:700 12.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent}
+.sitenav a:hover{border-color:var(--ink)}
+.sitenav a:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.sitenav a[aria-current=page]{background:var(--han);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- kop ---------- */
+header.kop{background:var(--han);color:var(--paper);border:var(--bw) solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  padding:28px clamp(18px,4vw,40px) 30px;display:grid;gap:16px}
+.eyebrow{justify-self:start;background:var(--ink);color:var(--paper);padding:6px 12px 5px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+header.kop .eyebrow{background:var(--paper);color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid currentColor;padding:7px 12px;font:700 13px/1.15 var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.lede{font-size:19px;line-height:1.45;font-weight:600;max-width:64ch}
+header.kop .callout{color:var(--ink)}
+
+/* ---------- blokken ---------- */
+.callout{background:var(--mens2);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.callout>strong{justify-self:start;background:var(--ink);color:var(--paper);padding:5px 11px 4px;
+  font:700 12px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.callout.han{background:var(--han);color:var(--paper)}
+.callout.han>strong{background:var(--paper);color:var(--han)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.box{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.box h3{margin:0}
+.box.vt{border-top:12px solid var(--vt)} .box.dg{border-top:12px solid var(--dg)}
+.box.at{border-top:12px solid var(--at)} .box.ob{border-top:12px solid var(--ob)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+li{max-width:66ch}
+main ul:not(.check):not(.plain){list-style:none;padding-left:24px}
+main ul:not(.check):not(.plain)>li{position:relative}
+main ul:not(.check):not(.plain)>li::before{content:"";position:absolute;left:-22px;top:.5em;width:10px;height:10px;background:var(--han)}
+ol li::marker{font:800 14px var(--fm);color:var(--han)}
+.check{list-style:none;padding-left:26px}
+.check li{position:relative}
+.check li::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border:2.5px solid var(--ink);background:var(--paper)}
+.plain{list-style:none;padding:0}
+.muted{color:var(--grey)}
+.small{font-size:14.5px}
+.note{background:var(--paper);border:var(--bw) solid var(--ink);border-top:9px solid var(--han);box-shadow:var(--sh);padding:14px 18px;display:grid;gap:8px}
+.emo{font-style:normal}
+
+/* ---------- tabellen ---------- */
+.tablewrap{overflow-x:auto;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.tablewrap:focus-visible{outline:3px solid var(--han);outline-offset:3px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:2px solid var(--ink)}
+thead th{font:700 12px/1.2 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-top:0}
+tbody th{font-weight:700}
+td.t{font:800 14px/1.4 var(--fm);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--han)}
+tr.accent td,tr.accent th{background:var(--han2)}
+
+/* ---------- houdingsbolletjes ---------- */
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-.05em;margin:0 .15em}
+.dot.rood{background:var(--rood)} .dot.oranje{background:var(--oranje)} .dot.groen{background:var(--groen)}
+
+/* ---------- tijdbalk (proportioneel) ---------- */
+.tl{display:flex;border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
+.tl>div{flex:var(--m) 1 0;min-width:74px;padding:10px 10px 12px;border-right:2px solid var(--ink);display:grid;align-content:space-between;gap:8px}
+.tl>div:last-child{border-right:0}
+.tl b{font-size:14px;line-height:1.15;hyphens:auto}
+.tl .min{font:800 13px/1 var(--fm);color:var(--han)}
+.tl .hl{background:var(--han);color:var(--paper)} .tl .hl .min{color:var(--paper)}
+.tl .meet{background:var(--han2)}
+@media (max-width:700px){.tl{flex-direction:column}.tl>div{border-right:0;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}.tl>div:last-child{border-bottom:0}}
+
+/* ---------- knoppen ---------- */
+.pdfknop{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:transparent;
+  border:2px solid var(--paper);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pdfknop:hover,.pdfknop:focus-visible{background:var(--han);border-color:var(--han);outline:none}
+.pdfknop svg{width:14px;height:14px}
+.knoppen{display:flex;gap:8px}
+.knop{font:700 13px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink);
+  border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.knop:hover{background:var(--han2)}
+.knop:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.knop.zwart{background:var(--ink);color:var(--paper)} .knop.zwart:hover{background:var(--han)}
+.knop[aria-pressed=true]{background:var(--han);color:var(--paper)}
+a{color:inherit;text-decoration-color:var(--han);text-decoration-thickness:2px;text-underline-offset:3px}
+footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--ink);padding-top:16px;display:grid;gap:6px}
+@media (max-width:640px){.topbar .who{display:none}.pdfknop{padding:8px 9px;letter-spacing:.04em}}
+@media (max-width:440px){.pdfknop .lbl{display:none}.pdfknop svg{width:16px;height:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  .sitenav,.pdfknop,.knoppen,.noprint{display:none!important}
+  body{background:#fff;font-size:13.5px}
+  .wrap{display:block;padding:12px 0 0;max-width:none}
+  .wrap>section,.wrap>header{margin-top:24px}
+  .wrap>header:first-child{margin-top:0}
+  section>*+*{margin-top:12px}
+  header.kop,.box,.tablewrap,.callout,.note,.tl,.stat{box-shadow:none!important}
+  .box,.note,.callout,tr,h3,.tl,.stat,figure{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  th,td{padding:8px 10px}
+  .topbar{padding-left:16px}
+  .lede{font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.setkeuze{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setinfo{font:700 14px/1.4 var(--fm)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px}
+.legenda span{display:inline-flex;align-items:center;gap:8px}
+.legenda i{width:22px;height:14px;border:2px solid var(--ink);display:inline-block}
+.vel{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.kaart{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);display:flex;flex-direction:column;font-size:14px;line-height:1.4}
+.kband{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:2px solid var(--ink);
+  font:700 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.knr{font-size:13px;background:var(--ink);color:var(--paper);padding:4px 7px;letter-spacing:.04em}
+.kaart.vt .kband{background:var(--vt)} .kaart.dg .kband{background:var(--dg)}
+.kaart.at .kband{background:var(--at)} .kaart.ob .kband{background:var(--ob)}
+.kaart.tz .kband{background:var(--han);color:var(--paper)} .kaart.tz .knr{background:var(--paper);color:var(--han)}
+.kaart.gb .kband{background:var(--ink);color:var(--paper)} .kaart.gb .knr{background:var(--han)}
+.kbody{padding:10px 12px 12px;display:grid;gap:7px;align-content:start;flex:1}
+.kbody h3{font-size:17px;margin:0}
+.kbody p{max-width:none}
+.kdesc{font-style:italic}
+.khouding{background:var(--wash);padding:6px 8px;border-left:4px solid var(--ink)}
+.kfactoren{gap:5px}
+.kstreep{gap:4px;padding-left:14px!important;list-style:"– "!important}
+.kstreep li::before{display:none}
+.kkleur{display:flex;gap:6px;align-items:end;padding:8px 12px 10px;border-top:2px dashed var(--ink);font-size:12px}
+.kkleur b{margin-right:4px;font:700 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.kkleur span{flex:1;border-bottom:2px solid var(--ink);padding-bottom:12px;font:600 11px/1 var(--fm);color:var(--grey)}
+.kaart.tz .kbody h3{font-size:16px}
+.gbtekst{font-size:16px;font-weight:600}
+.gbeffect{background:var(--wash);padding:8px}
+.naambord{min-height:250px}
+.nhelft{flex:1;display:grid;place-content:center;text-align:center;gap:4px;padding:14px}
+.nhelft b{font-size:30px;line-height:1;letter-spacing:-.02em}
+.nhelft span{font:700 13px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.nhelft.omgekeerd{transform:rotate(180deg);border-bottom:2px dashed var(--ink)}
+.kijkwijzer{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px;display:grid;gap:12px;overflow-x:auto}
+.kwkop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kijkwijzer td{height:44px}
+.kwvoet{font-size:13px;max-width:none}
+
+@page{size:A4;margin:8mm}
+@media print{
+  .topbar,.foot,.kop,.uitleg,.groepkop{display:none!important}
+  .wrap{padding:0}
+  .wrap>section{margin:0}
+  section>*+*{margin-top:0}
+  .groep{break-before:page}
+  .groep:first-of-type{break-before:auto}
+  .vel{display:grid;grid-template-columns:97mm 97mm;grid-auto-rows:136mm;gap:0;justify-content:center}
+  .kaart{box-shadow:none;border:.3mm dashed #444;font-size:10.6pt;line-height:1.34;break-inside:avoid;overflow:hidden}
+  .kband{border-bottom:.4mm solid #000}
+  .kbody{padding:3mm 3.6mm;gap:2mm}
+  .kbody h3{font-size:13pt}
+  .kband{padding:2mm 3mm;font-size:8.5pt}
+  .kkleur{border-top:.3mm dashed #000;padding:2mm 3.4mm 3mm}
+  .vel.klein{grid-auto-rows:67mm}
+  .kaart.tz .kbody h3{font-size:13pt}
+  .kaart.tz p{font-size:11.5pt}
+  .gbtekst{font-size:14pt}
+  .naambord{min-height:0}
+  .nhelft b{font-size:24pt}
+  .nhelft{padding:4mm}
+  .nhelft.omgekeerd{border-bottom:.3mm dashed #000}
+  .kijkwijzer{box-shadow:none;border:0;padding:0;font-size:10pt}
+  .kijkwijzer td{height:15.5mm}
+  .kijkwijzer th,.kijkwijzer td{border:.3mm solid #000;padding:2mm}
+}
+body[data-set="1"] .lvl2,body[data-set="1"] .lvl3,body[data-set="1"] .lvl4,body[data-set="1"] .lvl5{display:none!important}
+body[data-set="2"] .lvl3,body[data-set="2"] .lvl4,body[data-set="2"] .lvl5{display:none!important}
+body[data-set="3"] .lvl4,body[data-set="3"] .lvl5{display:none!important}
+body[data-set="4"] .lvl5{display:none!important}</style>
+</head>
+<body class="">
+<div class="topbar"><svg class="logo" viewBox="0 0 82 34" role="img" aria-label="Logo HAN"><g fill="currentColor"><path d="m82 34h-19v-3h18.9895719z"/><path d="m13.2527473 28v-12.420318h-8.48351653v12.420318h-4.76923077v-28h4.75824176v11.3563397h8.48351644v-11.3563397h4.7582418v28z"/><path d="m55.5599506 28-8.1433869-19.77045366h-.1223733l.0778739 19.77045366h-4.3720643v-28h5.5624227l8.065513 19.8898798h.1557479v-19.8898798h4.2163164v28z"/><path d="m33.1342079 0h-5.7320888l-4.5665994 18.7860465-3.8355197 1.324031 1.1972755 3.6682171 1.5469223-.531783-1.1548941 4.7534884h4.2381433l1.536327-6.3271318 7.2790111-2.496124 2.1190716 8.8232558h4.2381433zm-5.7320888 17.2015504 2.723007-11.17829459h.2754793l2.2780021 9.36589149z"/></g></svg><span class="who">Praktijkopdracht 5 · C-cluster</span><span class="sp"></span><span class="knoppen"><a class="pdfknop" href="pdf/Spelkaarten_SoundWave_set-Alles.pdf" download id="pdfset"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg><span class="lbl">Download PDF</span></a></span></div>
+<nav class="sitenav" aria-label="Simulatiespel"><div class="rij"><div style="display:flex;align-items:center;gap:6px"><ul><li><a href="index.html">Start</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-docent">Docent</span><ul aria-labelledby="nav-docent"><li><a href="docent.html">Docentinstructie</a></li><li><a href="kaarten.html" aria-current="page">Spelkaarten</a></li><li><a href="bord.html">Bord</a></li></ul></div><div style="display:flex;align-items:center;gap:6px"><span class="groep" id="nav-student">Student</span><ul aria-labelledby="nav-student"><li><a href="student.html">Spelinstructie</a></li><li><a href="werkblad.html">Werkblad</a></li></ul></div></div></nav>
+<main class="wrap">
+
+<header class="kop">
+  <div class="eyebrow">Printmateriaal · docent</div>
+  <h1>Spelkaarten</h1>
+  <div class="meta"><span class="chip">Rolkaarten</span><span class="chip">Toezeggingen</span><span class="chip">Gebeurtenissen</span><span class="chip">Kijkwijzer</span><span class="chip">Naambordjes</span></div>
+  <p class="lede">Print op stevig papier en knip uit langs de stippellijnen. Kies eerst de set die past bij je groep: de pdf bevat dan alleen de kaarten en naambordjes van die set.</p>
+</header>
+
+<section class="uitleg noprint">
+  <h2>Kies de set</h2>
+  <div class="setkeuze" role="group" aria-label="Set"><button type="button" class="knop" data-set="S" aria-pressed="false">S · 10</button><button type="button" class="knop" data-set="M" aria-pressed="false">M · 15</button><button type="button" class="knop" data-set="L" aria-pressed="false">L · 20</button><button type="button" class="knop" data-set="XL" aria-pressed="false">XL · 26</button><button type="button" class="knop" data-set="Alles" aria-pressed="false">Alles · 30</button></div>
+  <p class="setinfo" id="setinfo" aria-live="polite"></p>
+  <div class="legenda" aria-label="Kleuren">
+    <span><i style="background:var(--vt)"></i>Veranderteam</span><span><i style="background:var(--dg)"></i>Doelgroep</span>
+    <span><i style="background:var(--at)"></i>Adviesteam</span><span><i style="background:var(--ob)"></i>Observator</span>
+    <span><i style="background:var(--han)"></i>Toezegging</span><span><i style="background:var(--ink)"></i>Gebeurtenis</span>
+  </div>
+  <p class="small muted">Staat de persoon naar wie iemand luistert niet in het spel, dan vervalt die regel. Vier kaarten per A4; toezeggingen acht per A4; naambordjes vouwen in het midden.</p>
+  <p><a class="knop zwart" id="pdfset2" href="pdf/Spelkaarten_SoundWave_set-Alles.pdf" download>Download pdf van deze set</a></p>
+</section>
+
+<section class="groep"><h2 class="groepkop">Veranderteam</h2><div class="vel"><article class="kaart vt lvl1">
+<div class="kband"><span>Veranderteam</span><span class="knr">1</span></div>
+<div class="kbody">
+<h3><span class="emo">🎯</span> Eva, algemeen directeur</h3>
+<p class="krol">Rol: <b>Sponsor</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je bent de hoogste baas en geeft de aanzet tot de verandering. Je presenteert de verandering in ronde 1 (max. 2 min) en sluit af in ronde 3. Jij beslist over de toezeggingen: je mag er maximaal drie gebruiken.</p>
+<p><b>Wat jij weet:</b> Zonder verbetering dreigt Coolblue orders weg te halen. Het systeem is al gekocht en gaat door; de vorm van de invoering ligt nog open.</p>
+<p><b>Let op jezelf:</b> Je wilt graag overtuigen en zenden. Lukt het je om eerst te luisteren?</p>
+</div>
+</article><article class="kaart vt lvl1">
+<div class="kband"><span>Veranderteam</span><span class="knr">2</span></div>
+<div class="kbody">
+<h3><span class="emo">🌟</span> Sophie, HR-directeur (managementteam)</h3>
+<p class="krol">Rol: <b>Champion</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je onderschrijft de verandering openlijk vanuit het managementteam. Je let er vooral op dat zorgen van medewerkers serieus worden genomen.</p>
+<p><b>Wat jij weet:</b> Er zijn geen ontslagen gepland, maar dat is nog niet officieel toegezegd. Alleen de sponsor kan dat beloven.</p>
+<p><b>Let op jezelf:</b> Je wilt aandacht voor zorgen. Merk je dat die worden weggewuifd, dan zeg je daar iets van tegen het veranderteam.</p>
+</div>
+</article><article class="kaart vt lvl2">
+<div class="kband"><span>Veranderteam</span><span class="knr">3</span></div>
+<div class="kbody">
+<h3><span class="emo">🧭</span> Tom, engineer</h3>
+<p class="krol">Rol: <b>Regisseur</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je hebt het totale veranderproces doordacht en vormgegeven, en bewaakt de structuur. Je legt uit hoe het systeem werkt.</p>
+<p><b>Wat jij weet:</b> Registratie kost per handeling ongeveer 5 seconden. Een pilot in één team is technisch goed mogelijk.</p>
+<p><b>Let op jezelf:</b> Je houdt van structuur en details. Verlies de mensen niet uit het oog.</p>
+</div>
+</article><article class="kaart vt lvl3">
+<div class="kband"><span>Veranderteam</span><span class="knr">4</span></div>
+<div class="kbody">
+<h3><span class="emo">🚀</span> Ahmed, projectleider invoering</h3>
+<p class="krol">Rol: <b>Trekker</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je leidt de invoering praktisch: planning, acties en voortgang. Je laat zien wat het systeem oplevert en wilt snel aan de slag.</p>
+<p><b>Wat jij weet:</b> De eerste zes weken na de invoering verwacht je ongeveer 10% minder productie. Een tijdelijk lagere norm is haalbaar.</p>
+<p><b>Let op jezelf:</b> Je wilt praktische voordelen zien. Pas op dat je niet over twijfels heen walst.</p>
+</div>
+</article><article class="kaart vt lvl2">
+<div class="kband"><span>Veranderteam</span><span class="knr">5</span></div>
+<div class="kbody">
+<h3><span class="emo">🔧</span> Lisa, operator</h3>
+<p class="krol">Rol: <b>Change agent</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je hebt in een demo met het systeem gewerkt en vond het prettig. Je wilt collega's helpen.</p>
+<p><b>Wat jij weet:</b> In de demo merkte je dat het systeem fouten direct laat zien, zodat je ze meteen kunt herstellen.</p>
+<p><b>Let op jezelf:</b> Je komt het best tot je recht als je collega's echt mag helpen, bijvoorbeeld als buddy.</p>
+</div>
+</article><article class="kaart vt lvl4">
+<div class="kband"><span>Veranderteam</span><span class="knr">6</span></div>
+<div class="kbody">
+<h3><span class="emo">🔧</span> Kevin, operator</h3>
+<p class="krol">Rol: <b>Change agent</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je bent jong en digitaal vaardig en helpt collega's op weg.</p>
+<p><b>Wat jij weet:</b> Je kent het systeem van een vorige werkgever.</p>
+<p><b>Let op jezelf:</b> Een negatieve sfeer raakt je. Negeert het veranderteam de weerstand, dan haak je af en zwijg je de rest van het spel.</p>
+</div>
+</article><article class="kaart vt lvl4">
+<div class="kband"><span>Veranderteam</span><span class="knr">7</span></div>
+<div class="kbody">
+<h3><span class="emo">🔧</span> Rashid, operator</h3>
+<p class="krol">Rol: <b>Change agent</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je leert snel nieuwe systemen en denkt mee over de invoering.</p>
+<p><b>Wat jij weet:</b> Je hebt al ideeën voor handige werkinstructies.</p>
+<p><b>Let op jezelf:</b> Je wilt erkenning voor wat je bijdraagt. Krijg je die niet, dan doe je minder moeite.</p>
+</div>
+</article><article class="kaart vt lvl5">
+<div class="kband"><span>Veranderteam</span><span class="knr">24</span></div>
+<div class="kbody">
+<h3><span class="emo">🔧</span> Elise, trainer</h3>
+<p class="krol">Rol: <b>Change agent</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je geeft straks de trainingen voor het systeem.</p>
+<p><b>Wat jij weet:</b> Training in kleine groepen op eigen tempo is mogelijk, mits de sponsor er tijd voor vrijmaakt.</p>
+<p><b>Let op jezelf:</b> Je wilt een echte rol in de invoering. Zorg dat je die krijgt.</p>
+</div>
+</article><article class="kaart vt lvl1">
+<div class="kband"><span>Veranderteam</span><span class="knr">28</span></div>
+<div class="kbody">
+<h3><span class="emo">🔧</span> Theo, senior operator</h3>
+<p class="krol">Rol: <b>Change agent</b> (veranderteam)</p>
+<p><b>Jouw taak:</b> Je bent ervaren en gerespecteerd. Collega's luisteren naar je.</p>
+<p><b>Wat jij weet:</b> Je zag eerdere veranderingen mislukken en snapt de twijfels, maar gelooft dat deze kan slagen.</p>
+<p><b>Let op jezelf:</b> Je wilt erkenning voor je ervaring. Je bent het sterkst als je eerlijk bent over de risico's.</p>
+</div>
+</article></div></section>
+<section class="groep"><h2 class="groepkop">Doelgroep</h2><div class="vel"><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">8</span></div>
+<div class="kbody">
+<h3><span class="emo">🤝</span> Joyce, operator</h3>
+<p class="kdesc">Informele leider op de vloer.</p>
+<p class="khouding"><b>Houding: Medestander</b> · Start <span class="dot groen" aria-hidden="true"></span>groen · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Als het ons echt helpt, ben ik de eerste die meedoet.”</p>
+<p><b>Wat jou over de streep trekt:</b> Blijf je <span class="dot groen" aria-hidden="true"></span>groen houden? Dan moet het veranderteam eerlijk zijn over wat er met de prestatiedata gebeurt.</p>
+<p><b>Afknapper:</b> Als iets wordt verzwegen of mooier voorgesteld → <span class="dot oranje" aria-hidden="true"></span>oranje.</p>
+<p><b>Je luistert naar:</b> niemand; Brigitte en Kim luisteren naar jou.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl2">
+<div class="kband"><span>Doelgroep</span><span class="knr">9</span></div>
+<div class="kbody">
+<h3><span class="emo">🤝</span> Sanne, QC-medewerker</h3>
+<p class="kdesc">Je controleert de kwaliteit.</p>
+<p class="khouding"><b>Houding: Medestander</b> · Start <span class="dot groen" aria-hidden="true"></span>groen · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Eindelijk minder fouten.”</p>
+<p><b>Wat jou over de streep trekt:</b> Blijf je <span class="dot groen" aria-hidden="true"></span>groen houden? Dan wil je een realistische planning voor de invoering.</p>
+<p><b>Afknapper:</b> Invoering midden in de drukke decemberperiode → <span class="dot oranje" aria-hidden="true"></span>oranje.</p>
+<p><b>Je luistert naar:</b> Lara.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl5">
+<div class="kband"><span>Doelgroep</span><span class="knr">10</span></div>
+<div class="kbody">
+<h3><span class="emo">🤝</span> Anja, logistiek medewerker</h3>
+<p class="kdesc">Je verwerkt de goederen.</p>
+<p class="khouding"><b>Houding: Medestander</b> · Start <span class="dot groen" aria-hidden="true"></span>groen · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Klinkt goed, maar laat maar zien.”</p>
+<p><b>Wat jou over de streep trekt:</b> Concrete voorbeelden van hoe het in de praktijk werkt.</p>
+<p><b>Afknapper:</b> Een vaag verhaal zonder voorbeelden → <span class="dot oranje" aria-hidden="true"></span>oranje.</p>
+<p><b>Je luistert naar:</b> Milan.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl3">
+<div class="kband"><span>Doelgroep</span><span class="knr">25</span></div>
+<div class="kbody">
+<h3><span class="emo">🤝</span> Milan, teamondersteuner</h3>
+<p class="kdesc">Je helpt teams waar nodig.</p>
+<p class="khouding"><b>Houding: Medestander</b> · Start <span class="dot groen" aria-hidden="true"></span>groen · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Prima, als het maar goed georganiseerd wordt.”</p>
+<p><b>Wat jou over de streep trekt:</b> Een duidelijk stappenplan: wie doet wat en wanneer?</p>
+<p><b>Afknapper:</b> Chaos of onduidelijkheid over wie aanspreekpunt is → <span class="dot oranje" aria-hidden="true"></span>oranje.</p>
+<p><b>Je luistert naar:</b> Tom.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl4">
+<div class="kband"><span>Doelgroep</span><span class="knr">29</span></div>
+<div class="kbody">
+<h3><span class="emo">🤝</span> Lara, QC-medewerker</h3>
+<p class="kdesc">Je bent gericht op kwaliteit.</p>
+<p class="khouding"><b>Houding: Medestander</b> · Start <span class="dot groen" aria-hidden="true"></span>groen · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Minder retouren, daar teken ik voor.”</p>
+<p><b>Wat jou over de streep trekt:</b> Cijfers over hoeveel fouten het systeem voorkomt.</p>
+<p><b>Afknapper:</b> Als tempo belangrijker lijkt dan kwaliteit → <span class="dot oranje" aria-hidden="true"></span>oranje.</p>
+<p><b>Je luistert naar:</b> Sanne.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">11</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Peter, shiftleader</h3>
+<p class="kdesc">Je stuurt een team aan.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Wat betekent dit voor mijn rol als shiftleader?”</p>
+<p><b>Wat jou over de streep trekt:</b> Duidelijkheid over je eigen rol en het tijdpad.</p>
+<p><b>Afknapper:</b> “Dat zien we later wel.” → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Kees. Daan luistert naar jou.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl3">
+<div class="kband"><span>Doelgroep</span><span class="knr">12</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Jan, planner</h3>
+<p class="kdesc">Je werkt al 15 jaar met Excel.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Ik ben niet zo digitaal.”</p>
+<p><b>Wat jou over de streep trekt:</b> Training op je eigen tempo.</p>
+<p><b>Afknapper:</b> “Het is heel intuïtief, dat leer je zo.” → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Ahmed.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl5">
+<div class="kband"><span>Doelgroep</span><span class="knr">13</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Fatima, monteur</h3>
+<p class="kdesc">Je onderhoudt de machines.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Nóg een systeem om bij te houden?”</p>
+<p><b>Wat jou over de streep trekt:</b> Laten zien dat het systeem jou tijd bespaart, bijvoorbeeld doordat storingen sneller worden gemeld.</p>
+<p><b>Afknapper:</b> Extra administratie → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Tom.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">14</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Kim, operator</h3>
+<p class="kdesc">Je werkt heel nauwkeurig.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Wat als ik een fout maak op die tablet en iedereen ziet het?”</p>
+<p><b>Wat jou over de streep trekt:</b> De zekerheid dat je fouten mag maken in de leerfase, bijvoorbeeld een oefenomgeving.</p>
+<p><b>Afknapper:</b> Nadruk op prestaties per persoon → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Joyce.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl2">
+<div class="kband"><span>Doelgroep</span><span class="knr">15</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Daan, operator</h3>
+<p class="kdesc">Je werkt in een hoog tempo en haalt altijd je norm.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Gaat dat getik op een tablet me niet ophouden?”</p>
+<p><b>Wat jou over de streep trekt:</b> Duidelijkheid over hoeveel tijd registreren kost en wat er met de normen gebeurt.</p>
+<p><b>Afknapper:</b> Een hogere norm → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Peter.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl3">
+<div class="kband"><span>Doelgroep</span><span class="knr">26</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Zoe, operator</h3>
+<p class="kdesc">Je bent net begonnen.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Ik ken het oude systeem nog niet eens.”</p>
+<p><b>Wat jou over de streep trekt:</b> Persoonlijke begeleiding, bijvoorbeeld een vaste buddy.</p>
+<p><b>Afknapper:</b> “Zoek het maar uit.” → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Theo.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl5">
+<div class="kband"><span>Doelgroep</span><span class="knr">30</span></div>
+<div class="kbody">
+<h3><span class="emo">❓</span> Jens, magazijnmedewerker</h3>
+<p class="kdesc">Je werkt in het magazijn.</p>
+<p class="khouding"><b>Houding: Twijfelaar</b> · Start <span class="dot oranje" aria-hidden="true"></span>oranje · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Geldt dit eigenlijk ook voor ons?”</p>
+<p><b>Wat jou over de streep trekt:</b> Een duidelijk beeld van wat er voor het magazijn verandert.</p>
+<p><b>Afknapper:</b> Tegenstrijdige antwoorden → <span class="dot rood" aria-hidden="true"></span>rood.</p>
+<p><b>Je luistert naar:</b> Anja.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">16</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Henk, operator</h3>
+<p class="kdesc">25 jaar in dienst, vakman. Je doet nu allerlei taken en straks de hele dienst één onderdeel.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Ik heb al drie systemen zien komen en gaan.”</p>
+<p><b>Wat jou over de streep trekt:</b> Respect voor je ervaring en invloed op je eigen werk, bijvoorbeeld zelf taken rouleren.</p>
+<p><b>Afknapper:</b> Als je als “het probleem” wordt behandeld.</p>
+<p><b>Je luistert naar:</b> niemand. Marco, Ingrid en Bart luisteren naar jou.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl3">
+<div class="kband"><span>Doelgroep</span><span class="knr">17</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Ingrid, operator</h3>
+<p class="kdesc">Je werkt al jaren op je eigen manier, met afwisseling.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Het gaat nu toch prima?”</p>
+<p><b>Wat jou over de streep trekt:</b> Bewijs dat het systeem de kwaliteit echt verbetert, en behoud van afwisseling in je werk.</p>
+<p><b>Afknapper:</b> “Het moet nu eenmaal.”</p>
+<p><b>Je luistert naar:</b> Henk.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">18</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Marco, operator</h3>
+<p class="kdesc">Je bent cynisch geworden.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot oranje" aria-hidden="true"></span>oranje</p>
+<p><b>Je denkt:</b> “Weer zo'n managementspeeltje.”</p>
+<p><b>Wat jou over de streep trekt:</b> Erkenning dat eerdere veranderingen slecht zijn verlopen.</p>
+<p><b>Afknapper:</b> Overdreven enthousiasme of marketingpraat.</p>
+<p><b>Je luistert naar:</b> Henk.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">19</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Kees, shiftleader</h3>
+<p class="kdesc">Straks bepaalt het systeem de indeling van jouw team, niet jij.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Ik raak de controle over mijn team kwijt.”</p>
+<p><b>Wat jou over de streep trekt:</b> Inspraak: een plek in de werkgroep die over de invoering meebeslist.</p>
+<p><b>Afknapper:</b> Merken dat alles al besloten is zonder jou.</p>
+<p><b>Je luistert naar:</b> niemand. Peter en Sven luisteren naar jou.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl4">
+<div class="kband"><span>Doelgroep</span><span class="knr">20</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Willem, operator</h3>
+<p class="kdesc">Je bent wantrouwend tegenover management.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Wat ze niet zeggen, is het belangrijkst.”</p>
+<p><b>Wat jou over de streep trekt:</b> Alleen collega's kunnen je overtuigen. Gesprekken met het management werken niet. Zijn minstens twee operators om je heen <span class="dot groen" aria-hidden="true"></span>groen, dan mag je een stap omhoog.</p>
+<p><b>Afknapper:</b> Als het veranderteam je probeert te “bewerken”.</p>
+<p><b>Je luistert naar:</b> je directe collega's.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl1">
+<div class="kband"><span>Doelgroep</span><span class="knr">21</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Brigitte, operator</h3>
+<p class="kdesc">Je bent bang je baan te verliezen.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Straks doet die computer mijn werk.”</p>
+<p><b>Wat jou over de streep trekt:</b> Zekerheid: een duidelijke toezegging over banen.</p>
+<p><b>Afknapper:</b> Een ontwijkend antwoord over banen.</p>
+<p><b>Je luistert naar:</b> Joyce.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl2">
+<div class="kband"><span>Doelgroep</span><span class="knr">22</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Sven, operator</h3>
+<p class="kdesc">De werkdruk is nu al hoog.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Er kan echt niks meer bij.”</p>
+<p><b>Wat jou over de streep trekt:</b> Minder werkdruk tijdens de invoering, bijvoorbeeld een tijdelijk lagere norm.</p>
+<p><b>Afknapper:</b> “Het kost je maar een paar seconden.”</p>
+<p><b>Je luistert naar:</b> Kees.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl4">
+<div class="kband"><span>Doelgroep</span><span class="knr">23</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Noura, operator</h3>
+<p class="kdesc">Je bent onzeker over je digitale vaardigheden.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot groen" aria-hidden="true"></span>groen</p>
+<p><b>Je denkt:</b> “Ik ga dit nooit snappen.”</p>
+<p><b>Wat jou over de streep trekt:</b> Training in een veilige setting, waar fouten maken mag.</p>
+<p><b>Afknapper:</b> Voor de groep aangesproken worden op je twijfels.</p>
+<p><b>Je luistert naar:</b> Theo.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article><article class="kaart dg lvl4">
+<div class="kband"><span>Doelgroep</span><span class="knr">27</span></div>
+<div class="kbody">
+<h3><span class="emo">⛔</span> Bart, operator</h3>
+<p class="kdesc">Je bent praktisch ingesteld en houdt niet van verandering.</p>
+<p class="khouding"><b>Houding: Tegenstander</b> · Start <span class="dot rood" aria-hidden="true"></span>rood · Maximaal <span class="dot oranje" aria-hidden="true"></span>oranje</p>
+<p><b>Je denkt:</b> “Laat me gewoon mijn werk doen.”</p>
+<p><b>Wat jou over de streep trekt:</b> Concreet zien wat je morgen anders moet doen, liefst met een korte demo.</p>
+<p><b>Afknapper:</b> Lange verhalen en theorie.</p>
+<p><b>Je luistert naar:</b> Henk.</p>
+</div>
+<div class="kkleur"><b>Jouw kleur</b><span>start</span><span>tussen</span><span>eind</span></div>
+</article></div></section>
+<section class="groep"><h2 class="groepkop">Adviesteam en observatoren</h2><div class="vel"><article class="kaart at">
+<div class="kband"><span>Adviesteam</span><span class="knr">A</span></div>
+<div class="kbody">
+<h3><span class="emo">💡</span> HR-adviseur (adviesteam)</h3>
+<p><b>Jouw taak:</b> je kijkt mee met het veranderteam en adviseert de sponsor over interventies om weerstand te verlagen.</p>
+<p><b>Hoe:</b> stel bij wat je ziet een diagnose. Welke factor zit achter de weerstand van deze persoon (zie kaart B), en welke interventie past erbij? Schrijf per ronde maximaal twee adviesbriefjes: <i>wie – wat zie je – welke factor – welke interventie</i>.</p>
+<p><b>Bronnen in de syllabus:</b> Davis (1989) over technologieacceptatie, Venkatesh e.a. (2003) over adoptiegedrag en Markus (1983) over macht en politiek bij IT-implementaties.</p>
+<p><b>Let op:</b> je bent geen deel van de doelgroep en je doet geen toezeggingen.</p>
+</div>
+</article>
+<article class="kaart at">
+<div class="kband"><span>Adviesteam</span><span class="knr">B</span></div>
+<div class="kbody">
+<h3><span class="emo">💡</span> HR-adviseur (adviesteam)</h3>
+<p><b>Jouw taak:</b> zie kaart A. Jullie werken samen.</p>
+<p><b>Geheugensteun: waar zit de weerstand?</b></p>
+<ul class="plain kfactoren"><li><span class='emo'>📈</span> <b>Nut</b> (Davis, Venkatesh): “Wat levert het mij op?” → laat met cijfers en voorbeelden zien wat het oplevert.</li><li><span class='emo'>🖐️</span> <b>Gebruiksgemak</b> (Davis, Venkatesh): “Kan ik dit wel?” → demo, oefenen, training op eigen tempo.</li><li><span class='emo'>👥</span> <b>Sociale invloed</b> (Venkatesh): “Wat doen de anderen?” → werk via informele leiders en collega's.</li><li><span class='emo'>🧰</span> <b>Faciliterende condities</b> (Venkatesh): “Krijg ik tijd en hulp?” → buddy, training, tijd vrijmaken.</li><li><span class='emo'>⚖️</span> <b>Macht en belangen</b> (Markus): “Wat verlies ik?” → erkennen, inspraak, onderhandelen.</li></ul>
+</div>
+</article>
+<article class="kaart ob">
+<div class="kband"><span>Observator</span><span class="knr">1</span></div>
+<div class="kbody">
+<h3><span class="emo">🔍</span> Observator</h3>
+<p><b>Jouw taak:</b> je doet niet mee. Je kijkt, luistert en noteert.</p>
+<p><b>Let op:</b></p>
+<ul class="plain kstreep">
+<li>Wie spreekt, wie blijft stil? Wie beïnvloedt wie?</li>
+<li>Wat doet het veranderteam: zenden, vragen, luisteren, onderhandelen, erkennen?</li>
+<li>Wanneer verandert iemand van houding, en wat ging eraan vooraf?</li>
+<li>Welke zorgen gaan over het werk zelf: meer werkdruk, minder afwisseling of zeggenschap?</li>
+</ul>
+<p>Gebruik de kijkwijzer observator.</p>
+</div>
+</article>
+<article class="kaart ob">
+<div class="kband"><span>Observator</span><span class="knr">2</span></div>
+<div class="kbody">
+<h3><span class="emo">🔍</span> Observator</h3>
+<p><b>Jouw taak:</b> zie de andere observatorkaart.</p>
+<p>In ronde 4 (opstelling) geef jij als eerste een reactie: klopt de opstelling met wat jij hebt gezien?</p>
+<p>In de nabespreking noem je één moment waarop een gesprek echt iets veranderde. Wat zei of deed iemand precies?</p>
+</div>
+</article></div></section>
+<section class="groep"><h2 class="groepkop">Toezeggingskaarten (voor de sponsor)</h2>
+  <p class="groepkop">De sponsor mag maximaal drie toezeggingen doen. Een gebruikte kaart geeft ze af aan de persoon of groep aan wie ze de toezegging doet.</p>
+  <div class="vel klein"><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">A</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Prestaties op teamniveau</h3><p>Op het scherm in de hal staan alleen teamprestaties, geen individuele prestaties.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">B</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Eerst een pilot</h3><p>Eén vrijwillig team test het systeem vier weken. Pas daarna volgt de rest.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">C</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Training en buddy</h3><p>Iedereen krijgt training op eigen tempo, en elk team krijgt een change agent als vaste buddy.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">D</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Werkgroep</h3><p>Een werkgroep met medewerkers en shiftleaders beslist mee over hoe de invoering verloopt.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">E</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Baangarantie</h3><p>Er vallen geen ontslagen door het nieuwe systeem.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">F</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Zelf rouleren</h3><p>Teams bepalen zelf hoe ze taken rouleren. Het systeem registreert, maar deelt niet per persoon in.</p></div>
+</article><article class="kaart tz klein">
+<div class="kband"><span>Toezegging · sponsor</span><span class="knr">G</span></div>
+<div class="kbody"><h3><span class="emo">✉️</span> Lagere norm</h3><p>De eerste zes weken geldt een productienorm die 10% lager ligt.</p></div>
+</article></div></section>
+<section class="groep"><h2 class="groepkop">Gebeurteniskaarten (voor de docent)</h2><div class="vel"><article class="kaart gb">
+<div class="kband"><span>Gebeurtenis · docent</span><span class="knr">1</span></div>
+<div class="kbody"><h3><span class="emo">⚡</span> Resultaat bij een ander bedrijf</h3><p class="gbtekst">Een vergelijkbaar bedrijf meldt: met hetzelfde systeem 35% minder fouten binnen twee maanden.</p>
+<p class="gbeffect"><b>Effect:</b> wie als trigger bewijs, cijfers of voorbeelden heeft, mag één stap omhoog als het veranderteam dit actief gebruikt.</p></div>
+</article><article class="kaart gb">
+<div class="kband"><span>Gebeurtenis · docent</span><span class="knr">2</span></div>
+<div class="kbody"><h3><span class="emo">⚡</span> Gerucht in de kantine</h3><p class="gbtekst">“De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”</p>
+<p class="gbeffect"><b>Effect:</b> wie een afknapper rond controle of zichtbaarheid heeft, gaat één stap omlaag, tenzij het veranderteam binnen 3 minuten overtuigend reageert.</p></div>
+</article><article class="kaart gb">
+<div class="kband"><span>Gebeurtenis · docent</span><span class="knr">3</span></div>
+<div class="kbody"><h3><span class="emo">⚡</span> Klant dreigt te vertrekken</h3><p class="gbtekst">Coolblue meldt: als de leveringen nog een maand te laat zijn, gaat 30% van de orders naar een concurrent.</p>
+<p class="gbeffect"><b>Effect:</b> geen automatische verschuiving. Kijk hoe het veranderteam deze urgentie gebruikt.</p></div>
+</article></div></section>
+<section class="groep"><h2 class="groepkop">Kijkwijzer observator</h2><div class="kijkwijzer">
+<div class="kwkop"><h3>Kijkwijzer observator</h3><span>Naam: ______________________</span></div>
+<table>
+<thead><tr><th style="width:9%">Ronde</th><th style="width:17%">Wie → wie</th><th>Wat deed/zei het veranderteam?</th><th style="width:20%">Reactie / houding</th><th style="width:15%">Factor?</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p class="kwvoet"><b>Factor:</b> nut · gebruiksgemak · sociale invloed · faciliterende condities · macht en belangen (Davis, Venkatesh, Markus).
+<b>Let op:</b> wie spreekt, wie blijft stil? Zenden, vragen, luisteren, onderhandelen, erkennen? Wanneer verandert iemand van houding, en wat ging eraan vooraf?</p>
+</div></section>
+<section class="groep"><h2 class="groepkop">Naambordjes</h2>
+  <p class="groepkop">Alleen naam en functie, zonder rol of houding. Vouw in het midden; de bovenste helft staat op zijn kop.</p>
+  <div class="vel"><article class="kaart naambord lvl1" aria-label="Naambordje Eva"><div class="nhelft omgekeerd"><b>Eva</b><span>algemeen directeur</span></div><div class="nhelft"><b>Eva</b><span>algemeen directeur</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Sophie"><div class="nhelft omgekeerd"><b>Sophie</b><span>HR-directeur (managementteam)</span></div><div class="nhelft"><b>Sophie</b><span>HR-directeur (managementteam)</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Joyce"><div class="nhelft omgekeerd"><b>Joyce</b><span>operator</span></div><div class="nhelft"><b>Joyce</b><span>operator</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Peter"><div class="nhelft omgekeerd"><b>Peter</b><span>shiftleader</span></div><div class="nhelft"><b>Peter</b><span>shiftleader</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Kim"><div class="nhelft omgekeerd"><b>Kim</b><span>operator</span></div><div class="nhelft"><b>Kim</b><span>operator</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Henk"><div class="nhelft omgekeerd"><b>Henk</b><span>operator</span></div><div class="nhelft"><b>Henk</b><span>operator</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Marco"><div class="nhelft omgekeerd"><b>Marco</b><span>operator</span></div><div class="nhelft"><b>Marco</b><span>operator</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Kees"><div class="nhelft omgekeerd"><b>Kees</b><span>shiftleader</span></div><div class="nhelft"><b>Kees</b><span>shiftleader</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Brigitte"><div class="nhelft omgekeerd"><b>Brigitte</b><span>operator</span></div><div class="nhelft"><b>Brigitte</b><span>operator</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje Theo"><div class="nhelft omgekeerd"><b>Theo</b><span>senior operator</span></div><div class="nhelft"><b>Theo</b><span>senior operator</span></div></article><article class="kaart naambord lvl2" aria-label="Naambordje Tom"><div class="nhelft omgekeerd"><b>Tom</b><span>engineer</span></div><div class="nhelft"><b>Tom</b><span>engineer</span></div></article><article class="kaart naambord lvl2" aria-label="Naambordje Lisa"><div class="nhelft omgekeerd"><b>Lisa</b><span>operator</span></div><div class="nhelft"><b>Lisa</b><span>operator</span></div></article><article class="kaart naambord lvl2" aria-label="Naambordje Sanne"><div class="nhelft omgekeerd"><b>Sanne</b><span>QC-medewerker</span></div><div class="nhelft"><b>Sanne</b><span>QC-medewerker</span></div></article><article class="kaart naambord lvl2" aria-label="Naambordje Daan"><div class="nhelft omgekeerd"><b>Daan</b><span>operator</span></div><div class="nhelft"><b>Daan</b><span>operator</span></div></article><article class="kaart naambord lvl2" aria-label="Naambordje Sven"><div class="nhelft omgekeerd"><b>Sven</b><span>operator</span></div><div class="nhelft"><b>Sven</b><span>operator</span></div></article><article class="kaart naambord lvl3" aria-label="Naambordje Ahmed"><div class="nhelft omgekeerd"><b>Ahmed</b><span>projectleider invoering</span></div><div class="nhelft"><b>Ahmed</b><span>projectleider invoering</span></div></article><article class="kaart naambord lvl3" aria-label="Naambordje Jan"><div class="nhelft omgekeerd"><b>Jan</b><span>planner</span></div><div class="nhelft"><b>Jan</b><span>planner</span></div></article><article class="kaart naambord lvl3" aria-label="Naambordje Ingrid"><div class="nhelft omgekeerd"><b>Ingrid</b><span>operator</span></div><div class="nhelft"><b>Ingrid</b><span>operator</span></div></article><article class="kaart naambord lvl3" aria-label="Naambordje Milan"><div class="nhelft omgekeerd"><b>Milan</b><span>teamondersteuner</span></div><div class="nhelft"><b>Milan</b><span>teamondersteuner</span></div></article><article class="kaart naambord lvl3" aria-label="Naambordje Zoe"><div class="nhelft omgekeerd"><b>Zoe</b><span>operator</span></div><div class="nhelft"><b>Zoe</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Kevin"><div class="nhelft omgekeerd"><b>Kevin</b><span>operator</span></div><div class="nhelft"><b>Kevin</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Rashid"><div class="nhelft omgekeerd"><b>Rashid</b><span>operator</span></div><div class="nhelft"><b>Rashid</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Willem"><div class="nhelft omgekeerd"><b>Willem</b><span>operator</span></div><div class="nhelft"><b>Willem</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Noura"><div class="nhelft omgekeerd"><b>Noura</b><span>operator</span></div><div class="nhelft"><b>Noura</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Bart"><div class="nhelft omgekeerd"><b>Bart</b><span>operator</span></div><div class="nhelft"><b>Bart</b><span>operator</span></div></article><article class="kaart naambord lvl4" aria-label="Naambordje Lara"><div class="nhelft omgekeerd"><b>Lara</b><span>QC-medewerker</span></div><div class="nhelft"><b>Lara</b><span>QC-medewerker</span></div></article><article class="kaart naambord lvl5" aria-label="Naambordje Anja"><div class="nhelft omgekeerd"><b>Anja</b><span>logistiek medewerker</span></div><div class="nhelft"><b>Anja</b><span>logistiek medewerker</span></div></article><article class="kaart naambord lvl5" aria-label="Naambordje Fatima"><div class="nhelft omgekeerd"><b>Fatima</b><span>monteur</span></div><div class="nhelft"><b>Fatima</b><span>monteur</span></div></article><article class="kaart naambord lvl5" aria-label="Naambordje Elise"><div class="nhelft omgekeerd"><b>Elise</b><span>trainer</span></div><div class="nhelft"><b>Elise</b><span>trainer</span></div></article><article class="kaart naambord lvl5" aria-label="Naambordje Jens"><div class="nhelft omgekeerd"><b>Jens</b><span>magazijnmedewerker</span></div><div class="nhelft"><b>Jens</b><span>magazijnmedewerker</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje HR-adviseur"><div class="nhelft omgekeerd"><b>HR-adviseur</b><span>adviesteam</span></div><div class="nhelft"><b>HR-adviseur</b><span>adviesteam</span></div></article><article class="kaart naambord lvl1" aria-label="Naambordje HR-adviseur"><div class="nhelft omgekeerd"><b>HR-adviseur</b><span>adviesteam</span></div><div class="nhelft"><b>HR-adviseur</b><span>adviesteam</span></div></article></div></section>
+
+</main>
+<div class="foot"><span>Simulatiespel veranderrollen · casus SoundWave BV</span><span class="sp"></span><span>Week 13 · projectdag 2 · blok 1</span></div>
+<script>
+const NIV={S:1,M:2,L:3,XL:4,Alles:5}, SPELERS={'S': 10, 'M': 15, 'L': 20, 'XL': 26, 'Alles': 30};
+const knoppen=[...document.querySelectorAll('.setkeuze .knop')];
+function zet(naam){
+  document.body.dataset.set=NIV[naam];
+  knoppen.forEach(k=>k.setAttribute('aria-pressed',k.dataset.set===naam));
+  const pdf='pdf/Spelkaarten_SoundWave_set-'+naam+'.pdf';
+  document.getElementById('pdfset').href=pdf; document.getElementById('pdfset2').href=pdf;
+  document.getElementById('setinfo').textContent='Set '+naam+': '+SPELERS[naam]+' rolkaarten en naambordjes, plus 2 adviseurs en 2 observatorkaarten.';
+  document.title='Spelkaarten SoundWave · set '+naam;
+}
+knoppen.forEach(k=>k.addEventListener('click',()=>{zet(k.dataset.set);history.replaceState(null,'','?set='+k.dataset.set)}));
+const p=new URLSearchParams(location.search).get('set');
+zet(NIV[p]?p:'Alles');
+</script>
+</body>
+</html>

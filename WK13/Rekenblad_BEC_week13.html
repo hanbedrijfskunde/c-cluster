@@ -84,6 +84,9 @@ td .letter,th .letter{display:inline-grid;place-items:center;width:20px;height:2
 .sw.grijs{background:var(--licht);border-color:var(--ink)}
 .inv{display:inline-block;min-width:54px;border-bottom:1.5px solid var(--ink);height:1.15em;vertical-align:-3px}
 td.formule{font:600 12.5px/1.4 var(--fm)}
+.breuk{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin-right:.3em}
+.breuk>span{padding:0 .2em;line-height:1.25}
+.breuk>span:first-child{border-bottom:1.5px solid currentColor}
 table.bc td{height:84px}
 table.bc td:first-child{width:20%}
 table.bc td.formule{width:24%}
@@ -222,8 +225,8 @@ table.kap .vb{display:block;font-size:12px;line-height:1.3;color:var(--grey)}
     <div class="tab"><table class="bc">
       <tr><th></th><th>Formule</th><th>Zoals gemeten</th><th>Helft van de baten (C ÷ 2)</th></tr>
       <tr><td class="leeg"><b>Netto per jaar</b></td><td class="formule">C − B</td><td class="bedrag leeg">€</td><td class="bedrag leeg">€</td></tr>
-      <tr><td class="leeg"><b>Terugverdientijd</b></td><td class="formule">A ÷ netto per jaar<br>× 12 = maanden</td><td class="bedrag leeg">mnd</td><td class="bedrag leeg">mnd</td></tr>
-      <tr><td class="leeg"><b>ROI over drie jaar</b></td><td class="formule">(3 × C − K) ÷ K<br>met K = A + 3 × B</td><td class="bedrag leeg">%</td><td class="bedrag leeg">%</td></tr>
+      <tr><td class="leeg"><b>Terugverdientijd</b></td><td class="formule"><span class="breuk" role="math" aria-label="A gedeeld door netto per jaar"><span>A</span><span>netto per jaar</span></span>× 12 = # maanden</td><td class="bedrag leeg">mnd</td><td class="bedrag leeg">mnd</td></tr>
+      <tr><td class="leeg"><b>ROI over drie jaar</b></td><td class="formule"><span class="breuk" role="math" aria-label="3 maal C min K, gedeeld door K"><span>3 × C − K</span><span>K</span></span><br>met K = A + 3 × B</td><td class="bedrag leeg">%</td><td class="bedrag leeg">%</td></tr>
     </table></div>
     <div class="velden">
       <div class="veld breed"><b>Onze zwakste aanname, en waarom</b><i></i><i></i><i></i></div>
