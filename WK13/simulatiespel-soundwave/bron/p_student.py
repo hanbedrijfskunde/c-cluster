@@ -1,5 +1,5 @@
 """Pagina Spelinstructie studenten (bron: 'Simulatiespel veranderrollen - studenten')."""
-from data import SPELVERLOOP
+from data import SPELVERLOOP, TOEZEGGING_REGEL
 from shell import page, pdfknop
 from p_kaarten import dot, kleuren
 import p_casus
@@ -114,7 +114,7 @@ def pagina():
     <li><b>Houding veranderen (doelgroep).</b> Je houding gaat één stap omhoog ({dot("rood")} → {dot("oranje")} → {dot("groen")}) als iemand jouw punt „Wat jou over de streep trekt” echt raakt: concreet, geloofwaardig en in gesprek met jou. Een algemene belofte telt niet. Je houding gaat één stap omlaag bij je afknapper.</li>
     <li>Per ronde ga je door gesprekken hooguit één stap omhoog. Zie je dat de persoon naar wie jij luistert van houding verandert, dan mag je één stap meebewegen.</li>
     <li><b>Plafond.</b> Je houding komt nooit hoger dan het maximum op je kaart.</li>
-    <li><b>Toezeggingen.</b> Alleen de sponsor kan toezeggingen doen, met de toezeggingskaarten. Ze mag er maximaal drie gebruiken.</li>
+    <li><b>Toezeggingen.</b> {TOEZEGGING_REGEL}</li>
     <li><b>Metingen.</b> Bij een meting steekt de doelgroep tegelijk een gekleurde kaart op ({dot("rood")}{dot("oranje")}{dot("groen")}). Alleen de doelgroep telt mee voor het draagvlak.</li>
   </ol>
 </section>

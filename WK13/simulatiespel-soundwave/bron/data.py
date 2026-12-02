@@ -5,6 +5,7 @@ Bron: 'Simulatiespel veranderrollen - docenteninstructie' en '- studenten'
 het bedrijf: SoundWave maakt hier oortjes en koptelefoons voor industrie, lucht- en ruimtevaart en defensie,
 en de klant die dreigt te vertrekken is een vliegtuigbouwer in plaats van Coolblue (ADR-WK13-BEC-TUT2, B23).
 Sanne knapt af op een invoering tijdens de jaarlijkse kwaliteitsaudit in plaats van de decemberperiode (B24).
+TOEZEGGING_REGEL en TOEZEGGING_PAST zijn toegevoegd: de bron zegt niet wanneer en hoe toezeggingen werken (B25, B26).
 lvl = kleinste set waarin de rol meedoet: 1=S, 2=M, 3=L, 4=XL, 5=Alles.
 """
 
@@ -158,6 +159,25 @@ TOEZEGGINGEN = [
     ("G", "Lagere norm", "De eerste zes weken geldt een productienorm die 10% lager ligt."),
 ]
 
+# Spelregel voor de toezeggingen, in spelinstructie en docentinstructie (B25). Niet op de rolkaarten.
+TOEZEGGING_REGEL = (
+    "Alleen de sponsor doet toezeggingen, met de toezeggingskaarten: in ronde 2 en 3, en maximaal drie. "
+    "Ze geeft de kaart aan de persoon of groep voor wie de toezegging is; die houdt hem. "
+    "Een toezegging telt als concreet en geloofwaardig. "
+    "Raakt ze wat iemand over de streep trekt, dan gaat die persoon één stap omhoog. "
+    "Ook dan geldt hooguit één stap per ronde. De sponsor kan een toezegging niet terugnemen.")
+
+# Bij wie raakt een toezegging wat hen over de streep trekt? Alleen in de docentinstructie (B26).
+TOEZEGGING_PAST = {
+    "A": ["Kim", "Joyce"],
+    "B": ["Sanne"],
+    "C": ["Jan", "Zoe", "Noura"],
+    "D": ["Kees"],
+    "E": ["Brigitte"],
+    "F": ["Henk", "Ingrid"],
+    "G": ["Sven", "Daan"],
+}
+
 GEBEURTENISSEN = [
     ("1", "Resultaat bij een ander bedrijf",
      "Een vergelijkbaar bedrijf meldt: met hetzelfde systeem 35% minder fouten binnen twee maanden.",
@@ -184,7 +204,7 @@ SPELVERLOOP = [  # fase, minuten, wat
     ("Tussenmeting", 2, "Iedereen uit de doelgroep steekt tegelijk een kleur op."),
     ("Ronde 2: beïnvloeding", 15, "Gesprekken één-op-één en in kleine groepjes. Het adviesteam stuurt adviesbriefjes naar de sponsor. De sponsor kan toezeggingen doen."),
     ("Gebeurtenis", 3, "De docent brengt een gebeurtenis in. Reageer erop vanuit je rol."),
-    ("Ronde 3: slotbijeenkomst", 10, "De sponsor sluit plenair af. Laatste kans om draagvlak te creëren."),
+    ("Ronde 3: slotbijeenkomst", 10, "De sponsor sluit plenair af. Laatste kans om draagvlak te creëren. De sponsor kan nog toezeggingen doen."),
     ("Eindmeting", 2, "Is minimaal 70% van de doelgroep 🟢?"),
     ("Ronde 4: opstelling", 7, "Iedereen stelt zich op in het lokaal: hoe verhouden de rollen zich tot elkaar?"),
 ]

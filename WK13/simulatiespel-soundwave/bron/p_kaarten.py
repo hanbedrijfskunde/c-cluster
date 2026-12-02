@@ -98,6 +98,7 @@ def kaarten_toezegging():
     return "".join(f"""<article class="kaart tz klein">
 <div class="kband"><span>Toezegging · sponsor</span><span class="knr">{l}</span></div>
 <div class="kbody"><h3><span class="emo">✉️</span> {t}</h3><p>{x}</p></div>
+<div class="tzvoet">Geef deze kaart aan de persoon of groep voor wie de toezegging is.</div>
 </article>""" for l, t, x in TOEZEGGINGEN)
 
 
@@ -171,6 +172,7 @@ CSS = r"""
 .kkleur b{margin-right:4px;font:700 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .kkleur span{flex:1;border-bottom:2px solid var(--ink);padding-bottom:12px;font:600 11px/1 var(--fm);color:var(--grey)}
 .kaart.tz .kbody h3{font-size:16px}
+.tzvoet{padding:6px 12px 8px;border-top:2px dashed var(--ink);font-size:12px;font-weight:600}
 .gbtekst{font-size:16px;font-weight:600}
 .gbeffect{background:var(--wash);padding:8px}
 .naambord{min-height:250px}
@@ -201,6 +203,7 @@ CSS = r"""
   .vel.klein{grid-auto-rows:67mm}
   .kaart.tz .kbody h3{font-size:13pt}
   .kaart.tz p{font-size:11.5pt}
+  .tzvoet{font-size:9pt;padding:1.5mm 3.4mm 2mm;border-top:.3mm dashed #000}
   .gbtekst{font-size:14pt}
   .naambord{min-height:0}
   .nhelft b{font-size:24pt}
@@ -245,7 +248,7 @@ def pagina():
 <section class="groep"><h2 class="groepkop">Doelgroep</h2><div class="vel">{dg}</div></section>
 <section class="groep"><h2 class="groepkop">Adviesteam en observatoren</h2><div class="vel">{kaarten_advies()}</div></section>
 <section class="groep"><h2 class="groepkop">Toezeggingskaarten (voor de sponsor)</h2>
-  <p class="groepkop">De sponsor mag maximaal drie toezeggingen doen. Een gebruikte kaart geeft ze af aan de persoon of groep aan wie ze de toezegging doet.</p>
+  <p class="groepkop">De sponsor doet in ronde 2 en 3 maximaal drie toezeggingen. Ze geeft een gebruikte kaart aan de persoon of groep voor wie de toezegging is.</p>
   <div class="vel klein">{kaarten_toezegging()}</div></section>
 <section class="groep"><h2 class="groepkop">Gebeurteniskaarten (voor de docent)</h2><div class="vel">{kaarten_gebeurtenis()}</div></section>
 <section class="groep"><h2 class="groepkop">Kijkwijzer observator</h2>{kijkwijzer()}</section>

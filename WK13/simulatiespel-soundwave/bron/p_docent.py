@@ -1,6 +1,6 @@
 """Pagina Docentinstructie (bron: 'Simulatiespel veranderrollen - docenteninstructie')."""
 import json
-from data import LESPLAN, SETS
+from data import LESPLAN, SETS, DOELGROEP, TOEZEGGINGEN, TOEZEGGING_REGEL, TOEZEGGING_PAST
 from shell import page, pdfknop
 from p_kaarten import dot
 from p_student import tijdbalk
@@ -10,7 +10,38 @@ NOOT = ('<p class="small muted">Deze casus staat ook bovenaan de spelinstructie.
         'de rolkaarten uitdeelt. De casus noemt bewust geen houdingen en geen veranderrol per persoon: die ontdekken '
         'studenten in het spel.</p>')
 
+SETNAAM = {i + 1: n for i, (n, *_) in enumerate(SETS)}
+LVL = {r["naam"]: r["lvl"] for r in DOELGROEP}
+assert set(TOEZEGGING_PAST) == {l for l, *_ in TOEZEGGINGEN}, "elke toezegging hoort in TOEZEGGING_PAST"
+assert all(n in LVL for ns in TOEZEGGING_PAST.values() for n in ns), "TOEZEGGING_PAST noemt iemand buiten de doelgroep"
+
+
+def _wie(namen):
+    return ", ".join(f'{n} <span class="set">{SETNAAM[LVL[n]]}</span>' for n in namen)
+
+
+def toezegging_rijen():
+    return "".join(f'<tr><th scope="row">{l} · {t}</th><td>{_wie(TOEZEGGING_PAST[l])}</td></tr>'
+                   for l, t, _ in TOEZEGGINGEN)
+
+
+def toezegging_noot():
+    """Welke kaarten in set S niemand raken, en bij wie geen toezegging past."""
+    lijst = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " en " + xs[-1]
+    leeg = []
+    for lvl, naam in SETNAAM.items():
+        xs = [l for l, ns in TOEZEGGING_PAST.items() if min(LVL[n] for n in ns) > lvl]
+        if xs:
+            leeg.append(f"in set {naam} {'raakt' if len(xs) == 1 else 'raken'} {lijst(xs)} niemand")
+    geraakt = {n for ns in TOEZEGGING_PAST.values() for n in ns}
+    zonder = [r["naam"] for r in sorted(DOELGROEP, key=lambda r: (r["lvl"], r["nr"])) if r["naam"] not in geraakt]
+    zin = "; ".join(leeg)
+    return (f"{zin[0].upper() + zin[1:]}. Bij {lijst(zonder)} past geen toezegging: "
+            "die moeten het hebben van gesprekken.")
+
+
 CSS = p_casus.CSS + r"""
+.set{font:700 10.5px/1 var(--fm);letter-spacing:.06em;border:1.5px solid var(--ink);padding:2px 4px;vertical-align:1px}
 .reken{display:grid;gap:12px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px}
 .reken label{font:700 13px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .reken input{font:800 28px/1 var(--f);width:5ch;padding:6px 8px;border:var(--bw) solid var(--ink);text-align:center}
@@ -29,7 +60,7 @@ CSS = p_casus.CSS + r"""
 .stap .m{background:var(--ink);color:var(--paper);display:grid;place-content:center;font:800 15px/1 var(--fm)}
 .stap>div:last-child{padding:12px 14px;display:grid;gap:4px}
 @media (max-width:640px){.keuze{grid-template-columns:1fr}.keuze>div{border-right:0;border-bottom:2px solid var(--ink)}}
-@media print{.reken{display:none}.stap{break-inside:avoid}}
+@media print{.reken{display:none}.stap{break-inside:avoid}section.tijdens{display:block}}
 """
 
 
@@ -92,7 +123,7 @@ def pagina():
   <p class="small muted">Staat de persoon naar wie iemand luistert niet in het spel, dan vervalt die regel op de rolkaart.</p>
 </section>
 
-<section>
+<section class="tijdens">
   <h2>Tijdens het spel</h2>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Waar let je op per fase">
     <table><thead><tr><th>Fase</th><th>Waar let je op?</th><th>Eventueel ingrijpen</th></tr></thead><tbody>
@@ -104,6 +135,14 @@ def pagina():
       <tr class="accent"><th scope="row">Eindmeting</th><td>Noteer de uitslag naast de tussenmeting.</td><td>–</td></tr>
     </tbody></table>
   </div>
+  <h3>Toezeggingen</h3>
+  <p>{TOEZEGGING_REGEL}</p>
+  <p>Net als bij een gesprek beoordeelt de doelgroep zelf of een toezegging raakt wat hen over de streep trekt. Noteer welke toezeggingen de sponsor doet en aan wie: ze komen terug in de nabespreking, bij „Werk en weerstand”.</p>
+  <p>Elke toezegging past bij wat bepaalde mensen over de streep trekt. Gebruik de tabel om het spel te volgen; in het spel beslist de doelgroep zelf. De letter achter een naam is de kleinste set waarin die persoon meedoet.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Bij wie past welke toezegging">
+    <table><thead><tr><th>Toezegging</th><th>Trekt over de streep</th></tr></thead><tbody>{toezegging_rijen()}</tbody></table>
+  </div>
+  <p class="small muted">{toezegging_noot()}</p>
   <h3>Welke gebeurteniskaart?</h3>
   <div class="keuze" role="list">
     <div role="listitem"><span class="als">Tussenmeting: veel {dot("groen")}groen</span><span class="dan">Kaart 2 · gerucht</span><span class="small">„De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”</span></div>

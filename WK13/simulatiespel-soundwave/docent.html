@@ -186,6 +186,7 @@ footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--
   .stat .getal{font-size:30px}
 }
 
+.set{font:700 10.5px/1 var(--fm);letter-spacing:.06em;border:1.5px solid var(--ink);padding:2px 4px;vertical-align:1px}
 .reken{display:grid;gap:12px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px}
 .reken label{font:700 13px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .reken input{font:800 28px/1 var(--f);width:5ch;padding:6px 8px;border:var(--bw) solid var(--ink);text-align:center}
@@ -204,7 +205,7 @@ footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--
 .stap .m{background:var(--ink);color:var(--paper);display:grid;place-content:center;font:800 15px/1 var(--fm)}
 .stap>div:last-child{padding:12px 14px;display:grid;gap:4px}
 @media (max-width:640px){.keuze{grid-template-columns:1fr}.keuze>div{border-right:0;border-bottom:2px solid var(--ink)}}
-@media print{.reken{display:none}.stap{break-inside:avoid}}
+@media print{.reken{display:none}.stap{break-inside:avoid}section.tijdens{display:block}}
 </style>
 </head>
 <body class="">
@@ -302,7 +303,7 @@ footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--
   <p class="small muted">Staat de persoon naar wie iemand luistert niet in het spel, dan vervalt die regel op de rolkaart.</p>
 </section>
 
-<section>
+<section class="tijdens">
   <h2>Tijdens het spel</h2>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Waar let je op per fase">
     <table><thead><tr><th>Fase</th><th>Waar let je op?</th><th>Eventueel ingrijpen</th></tr></thead><tbody>
@@ -314,6 +315,14 @@ footer.bron{font-size:13.5px;color:var(--grey);border-top:var(--bw) solid var(--
       <tr class="accent"><th scope="row">Eindmeting</th><td>Noteer de uitslag naast de tussenmeting.</td><td>–</td></tr>
     </tbody></table>
   </div>
+  <h3>Toezeggingen</h3>
+  <p>Alleen de sponsor doet toezeggingen, met de toezeggingskaarten: in ronde 2 en 3, en maximaal drie. Ze geeft de kaart aan de persoon of groep voor wie de toezegging is; die houdt hem. Een toezegging telt als concreet en geloofwaardig. Raakt ze wat iemand over de streep trekt, dan gaat die persoon één stap omhoog. Ook dan geldt hooguit één stap per ronde. De sponsor kan een toezegging niet terugnemen.</p>
+  <p>Net als bij een gesprek beoordeelt de doelgroep zelf of een toezegging raakt wat hen over de streep trekt. Noteer welke toezeggingen de sponsor doet en aan wie: ze komen terug in de nabespreking, bij „Werk en weerstand”.</p>
+  <p>Elke toezegging past bij wat bepaalde mensen over de streep trekt. Gebruik de tabel om het spel te volgen; in het spel beslist de doelgroep zelf. De letter achter een naam is de kleinste set waarin die persoon meedoet.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Bij wie past welke toezegging">
+    <table><thead><tr><th>Toezegging</th><th>Trekt over de streep</th></tr></thead><tbody><tr><th scope="row">A · Prestaties op teamniveau</th><td>Kim <span class="set">S</span>, Joyce <span class="set">S</span></td></tr><tr><th scope="row">B · Eerst een pilot</th><td>Sanne <span class="set">M</span></td></tr><tr><th scope="row">C · Training en buddy</th><td>Jan <span class="set">L</span>, Zoe <span class="set">L</span>, Noura <span class="set">XL</span></td></tr><tr><th scope="row">D · Werkgroep</th><td>Kees <span class="set">S</span></td></tr><tr><th scope="row">E · Baangarantie</th><td>Brigitte <span class="set">S</span></td></tr><tr><th scope="row">F · Zelf rouleren</th><td>Henk <span class="set">S</span>, Ingrid <span class="set">L</span></td></tr><tr><th scope="row">G · Lagere norm</th><td>Sven <span class="set">M</span>, Daan <span class="set">M</span></td></tr></tbody></table>
+  </div>
+  <p class="small muted">In set S raken B, C en G niemand; in set M raakt C niemand. Bij Peter, Marco, Milan, Willem, Bart, Lara, Anja, Fatima en Jens past geen toezegging: die moeten het hebben van gesprekken.</p>
   <h3>Welke gebeurteniskaart?</h3>
   <div class="keuze" role="list">
     <div role="listitem"><span class="als">Tussenmeting: veel <span class="dot groen" aria-hidden="true"></span>groen</span><span class="dan">Kaart 2 · gerucht</span><span class="small">„De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”</span></div>
