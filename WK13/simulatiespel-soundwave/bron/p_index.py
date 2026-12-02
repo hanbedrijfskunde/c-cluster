@@ -68,6 +68,6 @@ def pagina():
   <p class="small muted">Sets zijn cumulatief: set M bevat alle kaarten van set S plus vijf extra rollen.</p>
 </section>
 
-<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – docenteninstructie en studentendocument (Brightspace, Praktijkopdracht 5, 2026 P1N), omgezet naar deze site in de HAN-huisstijl.</span></footer>
+<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – docenteninstructie en studentendocument (Brightspace, Praktijkopdracht 5, 2026 P1N), omgezet naar deze site in de HAN-huisstijl. De casus is herschreven als verhaal, met een ander bedrijfsprofiel.</span></footer>
 """
     return page(title="Simulatiespel veranderrollen · SoundWave", current="index.html", body=body, css=CSS)

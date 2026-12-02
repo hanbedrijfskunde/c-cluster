@@ -4,7 +4,7 @@ from shell import page, pdfknop
 from p_kaarten import dot, kleuren
 import p_casus
 
-BRON = """<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – studenten (Brightspace, Praktijkopdracht 5, 2026 P1N).</span></footer>"""
+BRON = """<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – studenten (Brightspace, Praktijkopdracht 5, 2026 P1N). De casus is herschreven als verhaal, met een ander bedrijfsprofiel.</span></footer>"""
 
 
 def tijdbalk(fasen, accent=(), meet=()):

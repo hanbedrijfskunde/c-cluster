@@ -4,6 +4,7 @@ Bron: 'Simulatiespel veranderrollen - docenteninstructie' en '- studenten'
 (Brightspace, Praktijkopdracht 5, 2026 P1N). Teksten zijn letterlijk overgenomen, behalve het profiel van
 het bedrijf: SoundWave maakt hier oortjes en koptelefoons voor industrie, lucht- en ruimtevaart en defensie,
 en de klant die dreigt te vertrekken is een vliegtuigbouwer in plaats van Coolblue (ADR-WK13-BEC-TUT2, B23).
+Sanne knapt af op een invoering tijdens de jaarlijkse kwaliteitsaudit in plaats van de decemberperiode (B24).
 lvl = kleinste set waarin de rol meedoet: 1=S, 2=M, 3=L, 4=XL, 5=Alles.
 """
 
@@ -64,7 +65,7 @@ DOELGROEP = [
     dict(nr=9, naam="Sanne", functie="QC-medewerker", desc="Je controleert de kwaliteit.", houding="Medestander", start="groen", max="groen", lvl=2,
          denkt="Eindelijk minder fouten.",
          trekt="Blijf je 🟢 houden? Dan wil je een realistische planning voor de invoering.",
-         afknapper="Invoering midden in de drukke decemberperiode", afk="oranje", luistert="Lara."),
+         afknapper="Invoering midden in de drukke weken van de jaarlijkse kwaliteitsaudit", afk="oranje", luistert="Lara."),
     dict(nr=10, naam="Anja", functie="logistiek medewerker", desc="Je verwerkt de goederen.", houding="Medestander", start="groen", max="groen", lvl=5,
          denkt="Klinkt goed, maar laat maar zien.",
          trekt="Concrete voorbeelden van hoe het in de praktijk werkt.",
