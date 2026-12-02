@@ -151,6 +151,8 @@ NAV = [
     ("Docent", [("docent.html", "Docentinstructie"), ("kaarten.html", "Spelkaarten"), ("bord.html", "Bord")]),
     ("Student", [("student.html", "Spelinstructie"), ("werkblad.html", "Werkblad")]),
 ]
+# Studentversie (GitHub Pages): geen links naar de startpagina en het docentdeel, want die staan daar niet.
+NAV_STUDENT = [(None, [("student.html", "Spelinstructie"), ("werkblad.html", "Werkblad")])]
 
 DL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>'
 

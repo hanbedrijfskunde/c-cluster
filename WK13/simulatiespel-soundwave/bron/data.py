@@ -1,7 +1,9 @@
 """Inhoud van het simulatiespel veranderrollen (casus SoundWave BV).
 
 Bron: 'Simulatiespel veranderrollen - docenteninstructie' en '- studenten'
-(Brightspace, Praktijkopdracht 5, 2026 P1N). Teksten zijn letterlijk overgenomen.
+(Brightspace, Praktijkopdracht 5, 2026 P1N). Teksten zijn letterlijk overgenomen, behalve het profiel van
+het bedrijf: SoundWave maakt hier oortjes en koptelefoons voor industrie, lucht- en ruimtevaart en defensie,
+en de klant die dreigt te vertrekken is een vliegtuigbouwer in plaats van Coolblue (ADR-WK13-BEC-TUT2, B23).
 lvl = kleinste set waarin de rol meedoet: 1=S, 2=M, 3=L, 4=XL, 5=Alles.
 """
 
@@ -16,7 +18,7 @@ SETS = [  # naam, spelers, veranderteam (toegevoegd), doelgroep (toegevoegd)
 VERANDERTEAM = [
     dict(nr=1, emo="🎯", naam="Eva", functie="algemeen directeur", rol="Sponsor", lvl=1,
          taak="Je bent de hoogste baas en geeft de aanzet tot de verandering. Je presenteert de verandering in ronde 1 (max. 2 min) en sluit af in ronde 3. Jij beslist over de toezeggingen: je mag er maximaal drie gebruiken.",
-         weet="Zonder verbetering dreigt Coolblue orders weg te halen. Het systeem is al gekocht en gaat door; de vorm van de invoering ligt nog open.",
+         weet="Zonder verbetering dreigt de grootste klant, een vliegtuigbouwer, orders weg te halen. Het systeem is al gekocht en gaat door; de vorm van de invoering ligt nog open.",
          letop="Je wilt graag overtuigen en zenden. Lukt het je om eerst te luisteren?"),
     dict(nr=2, emo="🌟", naam="Sophie", functie="HR-directeur (managementteam)", rol="Champion", lvl=1,
          taak="Je onderschrijft de verandering openlijk vanuit het managementteam. Je let er vooral op dat zorgen van medewerkers serieus worden genomen.",
@@ -163,7 +165,7 @@ GEBEURTENISSEN = [
      "“De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”",
      "wie een afknapper rond controle of zichtbaarheid heeft, gaat één stap omlaag, tenzij het veranderteam binnen 3 minuten overtuigend reageert."),
     ("3", "Klant dreigt te vertrekken",
-     "Coolblue meldt: als de leveringen nog een maand te laat zijn, gaat 30% van de orders naar een concurrent.",
+     "De grootste klant, een vliegtuigbouwer, meldt: als de leveringen nog een maand te laat zijn, gaat 30% van de orders naar een concurrent.",
      "geen automatische verschuiving. Kijk hoe het veranderteam deze urgentie gebruikt."),
 ]
 

@@ -237,6 +237,7 @@ def pagina():
     <span><i style="background:var(--han)"></i>Toezegging</span><span><i style="background:var(--ink)"></i>Gebeurtenis</span>
   </div>
   <p class="small muted">Staat de persoon naar wie iemand luistert niet in het spel, dan vervalt die regel. Vier kaarten per A4; toezeggingen acht per A4; naambordjes vouwen in het midden.</p>
+  <p class="small muted">Het nummer rechtsboven op een rolkaart is het rolnummer uit de docenteninstructie. Een rol houdt dat nummer in elke set. Daarom loopt de reeks per groep niet door: bij het veranderteam volgen 24 en 28 op 7. In een kleinere set zijn de gaten groter, omdat niet elke rol meedoet.</p>
   <p><a class="knop zwart" id="pdfset2" href="pdf/Spelkaarten_SoundWave_set-Alles.pdf" download>Download pdf van deze set</a></p>
 </section>
 

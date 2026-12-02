@@ -4,8 +4,13 @@ from data import LESPLAN, SETS
 from shell import page, pdfknop
 from p_kaarten import dot
 from p_student import tijdbalk
+import p_casus
 
-CSS = r"""
+NOOT = ('<p class="small muted">Deze casus staat ook bovenaan de spelinstructie. Laat studenten hem lezen voordat je '
+        'de rolkaarten uitdeelt. De casus noemt bewust geen houdingen en geen veranderrol per persoon: die ontdekken '
+        'studenten in het spel.</p>')
+
+CSS = p_casus.CSS + r"""
 .reken{display:grid;gap:12px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px 18px}
 .reken label{font:700 13px/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .reken input{font:800 28px/1 var(--f);width:5ch;padding:6px 8px;border:var(--bw) solid var(--ink);text-align:center}
@@ -44,7 +49,7 @@ def pagina():
   <div class="meta"><span class="chip">Casus: SoundWave BV</span><span class="chip">Week 13 · projectdag 2 · blok 1</span><span class="chip">150 min, excl. pauze</span><span class="chip">10–30 spelers</span></div>
   <p class="lede">Studenten krijgen de <a href="student.html">spelinstructie</a> met de casus, de spelregels en het werkblad. Deze instructie is voor de docent; alle printmaterialen staan bij <a href="kaarten.html">spelkaarten</a>: rolkaarten, kaarten voor het adviesteam en de observatoren, de kijkwijzer, de toezeggingskaarten, de gebeurteniskaarten en de naambordjes.</p>
 </header>
-
+{p_casus.casus(NOOT)}
 <section>
   <h2>Plek in het lesplan</h2>
   <p>Dit spel past in blok 1 van projectdag 2 in week 13 (150 minuten, exclusief pauze).</p>
@@ -102,7 +107,7 @@ def pagina():
   <h3>Welke gebeurteniskaart?</h3>
   <div class="keuze" role="list">
     <div role="listitem"><span class="als">Tussenmeting: veel {dot("groen")}groen</span><span class="dan">Kaart 2 · gerucht</span><span class="small">„De prestatiedata worden straks gebruikt in de beoordelingsgesprekken.”</span></div>
-    <div role="listitem"><span class="als">Daartussen</span><span class="dan">Kaart 3 · klant</span><span class="small">Coolblue dreigt 30% van de orders weg te halen.</span></div>
+    <div role="listitem"><span class="als">Daartussen</span><span class="dan">Kaart 3 · klant</span><span class="small">De grootste klant, een vliegtuigbouwer, dreigt 30% van de orders weg te halen.</span></div>
     <div role="listitem"><span class="als">Tussenmeting: veel {dot("rood")}rood</span><span class="dan">Kaart 1 · resultaat</span><span class="small">Een vergelijkbaar bedrijf: 35% minder fouten binnen twee maanden.</span></div>
   </div>
 </section>

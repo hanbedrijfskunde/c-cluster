@@ -2,6 +2,7 @@
 from data import SPELVERLOOP
 from shell import page, pdfknop
 from p_kaarten import dot, kleuren
+import p_casus
 
 BRON = """<footer class="bron"><span><b>Bron:</b> Simulatiespel veranderrollen – studenten (Brightspace, Praktijkopdracht 5, 2026 P1N).</span></footer>"""
 
@@ -43,21 +44,7 @@ OPSTELLING_SVG = """<svg viewBox="0 0 640 410" role="img" aria-labelledby="svg4t
 </svg>"""
 
 
-CSS = r"""
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.stat{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:14px 16px;display:grid;gap:6px;align-content:start}
-.stat .getal{font:800 40px/1 var(--f);letter-spacing:-.03em;color:var(--han)}
-.stat .bar{height:14px;background:var(--han);border:2px solid var(--ink)}
-.stat .bar.ref{background:var(--panel2)}
-.stat .barlbl{font:700 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-.verandering{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
-.verandering>div{padding:14px;border-right:2px solid var(--ink);display:grid;gap:6px;align-content:start}
-.verandering>div:last-child{border-right:0}
-.verandering .n{justify-self:start;font:700 11px/1 var(--fm);letter-spacing:.12em;background:var(--han);color:var(--paper);padding:4px 7px}
-.veld{display:grid;grid-template-columns:1fr auto 1fr;border:var(--bw) solid var(--ink);box-shadow:var(--sh);background:var(--paper)}
-.veld>div{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.veld .vs{background:var(--ink);color:var(--paper);display:grid;place-content:center;font:800 14px/1 var(--fm);padding:0 10px;writing-mode:vertical-rl;letter-spacing:.2em}
-.veld .kans{background:#E5F4EB} .veld .zorg{background:#FBE3E1}
+CSS = p_casus.CSS + r"""
 .legrol{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .legrol>div{background:var(--paper);border:2px solid var(--ink);padding:10px 8px;text-align:center;font-weight:700;display:grid;gap:4px}
 .legrol .emo{font-size:26px}
@@ -70,8 +57,7 @@ CSS = r"""
 .regels>li::before{content:counter(r);position:absolute;left:0;top:0;bottom:0;width:42px;display:grid;place-content:center;background:var(--ink);color:var(--paper);font:800 16px/1 var(--fm)}
 figure{margin:0;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:16px;display:grid;gap:10px}
 figcaption{font-size:14px;color:var(--grey)}
-@media (max-width:640px){.veld{grid-template-columns:1fr}.veld .vs{writing-mode:horizontal-tb;padding:8px}}
-@media print{.stats{grid-template-columns:repeat(4,1fr)}.veld,.verandering,.ladder,.legrol,.stats{break-inside:avoid}.stat .getal{font-size:30px}.regels>li{padding:8px 10px 8px 46px}}
+@media print{.ladder,.legrol{break-inside:avoid}.regels>li{padding:8px 10px 8px 46px}}
 """
 
 
@@ -86,7 +72,7 @@ def pagina():
   <div class="meta"><span class="chip">Casus: SoundWave BV</span><span class="chip">55 minuten</span><span class="chip">Week 13 · projectdag 2</span></div>
   <p class="lede">In je implementatieplan moet je mensen meekrijgen. In dit spel ervaar je hoe verschillende mensen op een verandering reageren, en wat er gebeurt als je je communicatie wel of niet op hen afstemt.</p>
 </header>
-
+{p_casus.casus()}
 <section>
   <h2>Waarom dit spel?</h2>
   <p>Na afloop kun je:</p>
@@ -96,37 +82,6 @@ def pagina():
     <li>je communicatie afstemmen op die behoefte, en passende interventies kiezen om weerstand te verlagen;</li>
     <li>dit vertalen naar de betrokkenen bij je eigen opdrachtgever.</li>
   </ul>
-</section>
-
-<section>
-  <h2>Casus: SoundWave BV</h2>
-  <p>SoundWave BV is een snelgroeiend productiebedrijf dat draadloze oordopjes en koptelefoons maakt. De producten worden verkocht via webshops en elektronicawinkels, zoals bol.com en Coolblue. Er werken ongeveer 140 mensen, in twee ploegen. Door de snelle groei gaat er van alles mis:</p>
-  <div class="stats">
-    <div class="stat"><span class="getal">4,5%</span><span>van de producten komt retour door kwaliteitsfouten</span>
-      <span class="barlbl">SoundWave</span><div class="bar" style="width:100%"></div>
-      <span class="barlbl">gemiddeld in de branche: 1,5%</span><div class="bar ref" style="width:33%"></div></div>
-    <div class="stat"><span class="getal">1 op 5</span><span>orders wordt te laat geleverd</span></div>
-    <div class="stat"><span class="getal">?</span><span>er is weinig overzicht in de productie</span></div>
-    <div class="stat"><span class="getal">≠</span><span>ieder team werkt op zijn eigen manier</span></div>
-  </div>
-</section>
-
-<section>
-  <h2>De verandering</h2>
-  <p>Over drie maanden voert SoundWave een digitaal productiesysteem in. De investering is € 300.000.</p>
-  <div class="verandering">
-    <div><span class="n">1</span>Aan de lijn werk je met een tablet.</div>
-    <div><span class="n">2</span>Elke handeling wordt direct geregistreerd.</div>
-    <div><span class="n">3</span>De kwaliteitscontrole gaat automatisch.</div>
-    <div><span class="n">4</span>De prestaties per medewerker zijn zichtbaar op een scherm in de hal.</div>
-    <div><span class="n">5</span>Het systeem wijst iedereen per dienst een vaste werkplek en taak toe. Je doet dan bijvoorbeeld de hele dienst hetzelfde onderdeel. Onderling ruilen of rouleren kan niet meer.</div>
-  </div>
-  <h3>Spanningsveld</h3>
-  <div class="veld">
-    <div class="kans"><b>Sommigen zien kansen</b><span>minder fouten, meer overzicht, eindelijk duidelijkheid</span></div>
-    <div class="vs" aria-hidden="true">VERSUS</div>
-    <div class="zorg"><b>Anderen maken zich zorgen</b><span>over controle („ik word gemeten”), werkdruk, minder afwisseling en minder zeggenschap over hun eigen werk</span></div>
-  </div>
 </section>
 
 <section>
